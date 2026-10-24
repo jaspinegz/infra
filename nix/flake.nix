@@ -67,6 +67,9 @@
     weirdfish-server.inputs.nixpkgs.follows = "nixpkgs";
     weirdfish-server.url = "path:./vendor/weirdfish-server";
 
+    ## my projects
+    keylight.url = "git+https://git.weirdfi.sh/jaspine/keylight.git";
+
     import-tree.url = "github:vic/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };

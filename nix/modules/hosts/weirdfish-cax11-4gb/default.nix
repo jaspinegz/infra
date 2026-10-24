@@ -143,6 +143,13 @@ in
       };
       users.groups.cgit = { };
 
+      programs.git = {
+        enable = true;
+        config = {
+          safe.directory = [ "/data/git/*" ];
+        };
+      };
+
       by.websites =
         let
           domain = "git.weirdfi.sh";

@@ -210,6 +210,7 @@ in
         # Utilities
         wootility
         bitwarden-desktop
+        keylight
       ];
     });
 

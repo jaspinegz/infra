@@ -11,4 +11,6 @@ pkgs': pkgs: {
   dankMaterialShell = inputs.dankMaterialShell.packages.${pkgs.system}.default;
   #niri      = inputs.niri.packages.${pkgs.system}.niri-unstable;
   awww      = inputs.awww.packages.${pkgs.system}.awww;
+
+  keylight = inputs.keylight.packages.${pkgs.system}.default;
 }
