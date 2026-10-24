@@ -253,6 +253,7 @@ in
                       readme=:README.7
 
                       enable-blame=1
+                      section-from-path=1
 
                       scan-path=${git-root}
                     '';

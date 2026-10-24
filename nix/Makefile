@@ -132,14 +132,6 @@ show-flakegraph: render-flakegraph
 
 setup-remotes:
 	git remote add github git@github.com:jaspinegz/d1.git || true
-	git remote add srv jaspine@weirdfi.sh:/data/git/jaspine/infra.git || true
-	git fetch srv
-	git branch -u srv/master
-
-push:
-	git push github master
-	git push srv master
-
-force-push:
-	git push github master -f
-	git push srv master -f
+	git remote add weirdfish jaspine@weirdfi.sh:/data/git/jaspine/infra || true
+	git fetch weirdfish
+	git branch -u weirdfish/master
