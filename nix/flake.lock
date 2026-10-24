@@ -26,7 +26,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-5g1t5uOHWtEt2bH4fEjc/TtBaPyndmyzBQbzAdRUiG0=",
+        "narHash": "sha256-SNOX8+WZl8mo9xhsktx0+snwCEB6phiWyYSS/wzy8Sc=",
         "path": "./agenix-secrets",
         "type": "path"
       },
@@ -831,7 +831,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-/eQBDlWUWMQqR9ctYRABZMjMxhQQvNw02jiyY0yqTlc=",
+        "narHash": "sha256-cDuoa2nx98kaC2rVepDjxcLOebMsjYJtE7igCSN8kRw=",
         "path": "./vendor/mandoc",
         "type": "path"
       },

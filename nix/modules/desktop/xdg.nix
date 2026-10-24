@@ -60,6 +60,11 @@ in
         };
       };
 
+      home.sessionVariables = {
+        XDG_CACHE_HOME = "/home/${config.home.username}/.cache";
+        XDG_CONFIG_HOME = "/home/${config.home.username}/.config";
+      };
+
       home.packages = with pkgs; [
         xdg-utils
       ];
