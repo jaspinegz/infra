@@ -1,0 +1,35 @@
+div#cgit {
+  margin: 2em 10em;
+}
+
+div#cgit table.list:nth-child(2n+1) {
+  background-color: white !important;
+}
+
+.nohover-highlight {
+  background-color: white !important;
+}
+
+div#cgit table.list tr:nth-child(even) {
+	background: white !important;
+}
+
+div#cgit table.list tr:nth-child(odd) {
+	background: white !important;
+}
+
+div#cgit table.tabs {
+  border: none !important;
+}
+
+div#cgit div.content {
+  border: none !important;
+}
+
+div#cgit table#header td.sub {
+  border: none !important;
+}
+
+div#cgit a {
+  color: black;
+}

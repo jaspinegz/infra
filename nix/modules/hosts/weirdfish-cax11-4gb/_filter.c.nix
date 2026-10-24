@@ -22,9 +22,11 @@ int main(int argc, char *argv[]) {
     err(127, "md2html");
   } else {
     //TODO this is broken i guess
-    int c;
-    while((c = getchar()) != EOF) {
-      putchar(c);
+    char *line = NULL;
+    size_t len;
+    ssize_t read;
+    while ((read = getline(&line, &len, stdin)) != -1) {
+      printf("%s<br>", line);
     }
     return 0;
   }

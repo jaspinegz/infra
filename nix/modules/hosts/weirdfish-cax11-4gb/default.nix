@@ -225,6 +225,11 @@ in
                 }
               ))
               // {
+                "= /custom.css" = {
+                  alias = lib.mkDefault "${./custom.css}";
+                };
+              }
+              // {
                 "~ /.+/(info/refs|git-upload-pack)" = {
                   fastcgiParams = rec {
                     SCRIPT_FILENAME = "${pkgs.git}/libexec/git-core/git-http-backend";
@@ -252,8 +257,15 @@ in
                       readme=:README.md
                       readme=:README.7
 
+                      root-title=weirdfi.sh
+                      root-desc=Git server for weirdfi.sh and friends
+                      logo=
+
                       enable-blame=1
+                      enable-index-owner=0
                       section-from-path=1
+                      css=/cgit.css
+                      css=/custom.css
 
                       scan-path=${git-root}
                     '';
