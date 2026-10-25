@@ -1,0 +1,21 @@
+virtual-root=/
+
+about-filter=@about-filter'@/bin/filter
+readme=:README
+readme=:README.md
+readme=:README.7
+
+root-title=weirdfi.sh
+root-desc=Git server for weirdfi.sh and friends
+logo=
+
+clone-url=https://git.weirdfi.sh/$CGIT_REPO_URL.git
+
+css=/cgit.css
+css=/custom.css
+enable-blame=1
+enable-index-owner=0
+remove-suffix=1
+section-from-path=1
+
+scan-path=@git-root@

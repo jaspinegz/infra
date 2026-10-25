@@ -20,12 +20,12 @@ IPv4 address in your ~/.ssh/config file for convenience:
 To configure the weirdfi.sh Git server in your local Git project, run
 the following command:
 
-  git remote add weirdfish $USERNAME@$EXTERNAL_IP:/data/git/$USERNAME/<repo name>
+  git remote add weirdfish $USERNAME@$EXTERNAL_IP:/data/git/$USERNAME/<repo name>.git
 
 Alternatively, if you have configured an SSH host entry (e.g. weirdfish),
 you may use that instead:
 
-  git remote add weirdfish weirdfish:/data/git/$USERNAME/<repo name>
+  git remote add weirdfish weirdfish:/data/git/$USERNAME/<repo name>.git
 
 Afterwards, run these commands to fetch the Git server's history, and
 then configure it as your default Git remote.
@@ -37,13 +37,13 @@ The weirdfi.sh HTTP endpoint uses cgit to render a web interface. cgit
 will display any world-readable Git repository under /data/git. To
 create a new Git repository, run the following command:
 
-  git init --bare name
+  git init --bare name.git
 
 If you wish to create a private repository, you may change the permissions of
 the repository directory. Note that private repositories will not be visible in
 the weirdfi.sh web interface.
 
-  chmod -R 700 ./name
+  chmod -R 700 ./name.git
 
 cgit will display a description for the repository on the web interface
 by reading the .git/description file inside the Git repository. You can
@@ -54,9 +54,9 @@ MIRRORFILE should be stored at /data/git/$USERNAME/MIRRORFILE. Write a
 MIRRORFILE in the following format to clone and fetch an upstream repository
 URL once per day:
 
-  https://github.com/path/to/repo1.git ; name1 ; A short description of the repository.
-  https://github.com/path/to/repo2.git ; name2 ; A short description of the repository.
-  https://github.com/path/to/repo3.git ; subdirectory/name3 ; A short description of the repository.
+  https://github.com/path/to/repo1.git ; name1.git ; A short description of the repository.
+  https://github.com/path/to/repo2.git ; name2.git ; A short description of the repository.
+  https://github.com/path/to/repo3.git ; subdirectory/name3.git ; A short description of the repository.
   ...
 
 Note that, at the moment, repositories created by the MIRRORFILE are owned by

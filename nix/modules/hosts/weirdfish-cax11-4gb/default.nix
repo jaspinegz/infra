@@ -249,26 +249,9 @@ in
                     SCRIPT_FILENAME = "${cgit}/cgit/cgit.cgi";
                     PATH_INFO = "$uri";
                     QUERY_STRING = "$args";
-                    CGIT_CONFIG = pkgs.writeText "cgitrc" ''
-                      virtual-root=/
-                      
-                      about-filter=${about-filter'}/bin/filter
-                      readme=:README
-                      readme=:README.md
-                      readme=:README.7
-
-                      root-title=weirdfi.sh
-                      root-desc=Git server for weirdfi.sh and friends
-                      logo=
-
-                      enable-blame=1
-                      enable-index-owner=0
-                      section-from-path=1
-                      css=/cgit.css
-                      css=/custom.css
-
-                      scan-path=${git-root}
-                    '';
+                    CGIT_CONFIG = pkgs.replaceVars ./cgitrc {
+                      inherit about-filter' git-root;
+                    };
                   };
                   extraConfig = ''
                     fastcgi_pass unix:${config.services.fcgiwrap.instances."cgit-weirdfish".socket.address};

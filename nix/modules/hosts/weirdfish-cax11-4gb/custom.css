@@ -1,21 +1,45 @@
+:root {
+  --bg0: #cdcdcd;
+  --bg1: #bdbdbd;
+}
+
+html {
+  background-color: var(--bg0);
+}
+
+div#cgit table.list td a:hover {
+    color: black;
+}
+
 div#cgit {
-  margin: 2em 10em;
+  margin: 2em auto;
+  max-width: 120ch;
+  font-family: monospace;
+  background-color: var(--bg0);
+}
+
+div#cgit table.tabs td a.active {
+  background-color: var(--bg1);
 }
 
 div#cgit table.list:nth-child(2n+1) {
-  background-color: white !important;
+  background-color: var(--bg0);
 }
 
 .nohover-highlight {
-  background-color: white !important;
+  background-color: var(--bg1);
 }
 
 div#cgit table.list tr:nth-child(even) {
-	background: white !important;
+	background: var(--bg0);
 }
 
 div#cgit table.list tr:nth-child(odd) {
-	background: white !important;
+	background: var(--bg1);
+}
+
+div#cgit table.list td.reposection {
+    color: #2e2e2e;
 }
 
 div#cgit table.tabs {
