@@ -7,16 +7,18 @@ HOSTNAME="${1:-$HOSTNAME}"
 
 gpg-agent --daemon
 if [[ ! $(gpg --list-keys ${HOSTNAME}@curz.sh) ]]; then
-gpg --full-gen-key --batch <<EOF
-Key-Type: default
-Key-Curve: Ed25519
-Subkey-Type: default
-Subkey-Curve: Ed25519
+gpg --gen-key --batch <<EOF
+%no-protection
+Key-Type: EDDSA
+Key-Curve: ed25519
+Key-Usage: sign
+Subkey-Type: ECDH
+Subkey-Curve: cv25519
 Subkey-Usage: encrypt
 Name-Real: $HOSTNAME
 Name-Email: ${HOSTNAME}@curz.sh
 Expire-Date: 0
-%no-protection
+%commit
 EOF
 else
 echo "Key exists"
