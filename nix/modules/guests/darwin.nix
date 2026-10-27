@@ -39,7 +39,8 @@ in
           by.presets.authorized-keys = {
             groups = [
               {
-                keys = keys.ssh.hosts.miniberry.paths ++ keys.ssh.groups.privileged.paths;
+                #TODO
+                keys = keys.ssh.hosts.foo2berry.paths ++ keys.ssh.groups.privileged.paths;
                 users = [ "root" ];
               }
             ];

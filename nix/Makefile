@@ -7,7 +7,8 @@ BUILDER_OPTS := \
 BUILDERS_HB :=
 
 BUILDERS := \
-		ssh://builder@hyperberry x86_64-linux - 16 2 ;
+		ssh://builder@hyperberry x86_64-linux - 16 2 ; \
+		ssh://builder@hyperberry aarch64-linux - 8 2 ;
 
 BUILDERS_WIFI_OUT :=
 
@@ -102,7 +103,7 @@ else
 		-- \
 		$(BUILDER_OPTS) \
 		--builders '$(BUILDERS)' \
-		--max-jobs 0 \
+		--max-jobs 8 \
 		$(NOM) 
 	mv -v ./flake.lock "./lock-files/$(HOST).lock"
 endif

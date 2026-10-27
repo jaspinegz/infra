@@ -44,6 +44,8 @@ in
         by.presets.home-manager.user = "admin";
       }
       home-manager.foo2berry-hardware
+      # MicroVMs
+      darwin.foo2berry-vm-proxy
       # 3rd party modules
       inputs.nix-homebrew.darwinModules.nix-homebrew
     ];
@@ -100,7 +102,7 @@ in
   flake.deploy.nodes.foo2berry = {
     hostname = "foo2berry";
     sshUser = "admin";
-    remoteBuild = true;
+    remoteBuild = false;
     profiles.system = {
       user = "root";
       path = inputs.deploy-rs.lib.aarch64-darwin.activate.darwin flake.darwinConfigurations.foo2berry;
