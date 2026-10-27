@@ -16,7 +16,7 @@ HOME_MANAGER := home-manager --extra-experimental-features "nix-command flakes"
 NIX := nix --extra-experimental-features "nix-command flakes" --extra-deprecated-features url-literals
 NOM := --log-format internal-json -v 2>&1 | nom --json
 
-HOSTNAME := $(shell cat /etc/hostname)
+HOSTNAME := $(shell hostname -s)
 
 .PHONY: hyperberry piberry airberry update
 
@@ -81,7 +81,7 @@ bootstrap-publicproxy: update-local-inputs update-index
 deploy: update-index
 ifeq ($(HOSTNAME),hyperberry)
 	# build locally
-	deploy $(HOST) \
+	deploy .#$(HOST) \
 		--skip-checks \
 		--skip-offline \
 		--fast-connection true \
@@ -92,8 +92,9 @@ ifeq ($(HOSTNAME),hyperberry)
 		--builders '$(BUILDERS_HB)' \
 		--show-trace
 else
-	# build remotely
-	deploy $(HOST) \
+# build remotely
+	cp -v "./lock-files/$(HOST).lock" ./flake.lock || true
+	deploy .#$(HOST) \
 		--skip-checks \
 		--skip-offline \
 		--fast-connection false \
@@ -103,6 +104,7 @@ else
 		--builders '$(BUILDERS)' \
 		--max-jobs 0 \
 		$(NOM) 
+	mv -v ./flake.lock "./lock-files/$(HOST).lock"
 endif
 
 weirdfi.sh:
