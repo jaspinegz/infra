@@ -25,7 +25,7 @@ in
 
       networking = {
         hostName = "hyperberry";
-        enableIPv6 = false;
+        enableIPv6 = true;
         # ...nameservers are handled by the DNS aspect.
         firewall = {
           enable = true;

@@ -4,11 +4,11 @@
 } @args:
 let
   inherit (args.config) flake;
-  hostName = "miniberry";
+  hostName = "foo2berry";
 in
 
 {
-  flake.modules.darwin.miniberry-hardware = flake.lib.darwin.mkAspect []
+  flake.modules.darwin.foo2berry-hardware = flake.lib.darwin.mkAspect []
     ({
       lib,
       config,
@@ -19,7 +19,7 @@ in
       by.host-constants.hostName = hostName;
     });
 
-  flake.modules.home-manager.miniberry-hardware = flake.lib.home-manager.mkAspect []
+  flake.modules.home-manager.foo2berry-hardware = flake.lib.home-manager.mkAspect []
     ({
       lib,
       config,

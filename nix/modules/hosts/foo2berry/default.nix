@@ -11,7 +11,7 @@ let
   inherit (args.config.by) keys;
 in
 {
-  flake.darwinConfigurations.miniberry = inputs.self.lib.mkDarwin rec {
+  flake.darwinConfigurations.foo2berry = inputs.self.lib.mkDarwin rec {
     system = "aarch64-darwin";
     specialArgs = {
       pkgs = prebuiltPackages.${system};
@@ -21,14 +21,14 @@ in
         flake-default
         darwin-base
       ])
-      darwin.miniberry
-      darwin.miniberry-hardware
+      darwin.foo2berry
+      darwin.foo2berry-hardware
       darwin.authorized-keys
       {
         by.presets.authorized-keys = {
           groups = [
             {
-              users = [ "root" "jaspine" ];
+              users = [ "root" "admin" ];
               keys = keys.ssh.groups.privileged.paths;
             }
             {
@@ -41,18 +41,15 @@ in
       # Home-manager
       darwin.home-manager
       {
-        by.presets.home-manager.user = "jaspine";
+        by.presets.home-manager.user = "admin";
       }
-      #home-manager.miniberry
-      home-manager.miniberry-hardware
-      home-manager.alacritty
-      home-manager.fish
+      home-manager.foo2berry-hardware
       # 3rd party modules
       inputs.nix-homebrew.darwinModules.nix-homebrew
     ];
   };
 
-  flake.modules.darwin.miniberry = flake.lib.darwin.mkAspect (with flake.tags; [ hosts ])
+  flake.modules.darwin.foo2berry = flake.lib.darwin.mkAspect (with flake.tags; [ hosts ])
     ({
       lib,
       pkgs,
@@ -65,26 +62,7 @@ in
     in
     {
       nixpkgs.hostPlatform = "aarch64-darwin";
-      networking.hostName = "miniberry";
-
-      nix-homebrew = {
-        enable = true;
-        user = "jaspine";
-        autoMigrate = true;
-      };
-
-      homebrew.enable = true;
-      homebrew.onActivation.cleanup = "uninstall";
-
-      homebrew.taps = [
-        "deskflow/homebrew-tap"
-      ];
-      homebrew.brews = [
-        "watch"
-      ];
-      homebrew.casks = [
-        "deskflow"
-      ];
+      networking.hostName = "foo2berry";
 
       environment.systemPackages = [ ];
 
@@ -97,17 +75,11 @@ in
 
       services.openssh.enable = true;
 
-      system.primaryUser = "jaspine";
-      users.users.jaspine = {
-        name = "jaspine";
-        home = "/Users/jaspine";
+      system.primaryUser = "admin";
+      users.users.admin = {
+        name = "admin";
+        home = "/Users/admin";
         uid = 501;
-        gid = 20; # staff
-      };
-      users.users.joy = {
-        name = "joy";
-        home = "/Users/joy";
-        uid = 502;
         gid = 20; # staff
       };
       users.users.builder = {
@@ -120,18 +92,18 @@ in
 
       users.knownUsers = [ "builder" ];
 
-      nix.settings.trusted-users = [ "@admin" "jaspine" "builder" ];
+      nix.settings.trusted-users = [ "@admin" "admin" "builder" ];
 
       system.stateVersion = 6;
     });
 
-  flake.deploy.nodes.miniberry = {
-    hostname = "miniberry";
-    sshUser = "jaspine";
-    remoteBuild = false;
+  flake.deploy.nodes.foo2berry = {
+    hostname = "foo2berry";
+    sshUser = "admin";
+    remoteBuild = true;
     profiles.system = {
       user = "root";
-      path = inputs.deploy-rs.lib.aarch64-darwin.activate.darwin flake.darwinConfigurations.miniberry;
+      path = inputs.deploy-rs.lib.aarch64-darwin.activate.darwin flake.darwinConfigurations.foo2berry;
     };
   };
 }

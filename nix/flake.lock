@@ -25,15 +25,14 @@
     },
     "agenix-secrets": {
       "locked": {
-        "lastModified": 1,
-        "narHash": "sha256-5g1t5uOHWtEt2bH4fEjc/TtBaPyndmyzBQbzAdRUiG0=",
         "path": "./agenix-secrets",
         "type": "path"
       },
       "original": {
         "path": "./agenix-secrets",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "androidPkgs": {
       "inputs": {
@@ -848,15 +847,14 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1,
-        "narHash": "sha256-78kN4397qLSkvp8IpNE/XJKzaRHqXTJXB2jdpE93COc=",
         "path": "./vendor/mandoc",
         "type": "path"
       },
       "original": {
         "path": "./vendor/mandoc",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "microvm": {
       "inputs": {
@@ -931,15 +929,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1,
-        "narHash": "sha256-hfrRwxtHW9N+r/Lm2PENytTs+T4kTzsY8l70xcz0JHI=",
         "path": "./vendor/neoforge-1-21-1",
         "type": "path"
       },
       "original": {
         "path": "./vendor/neoforge-1-21-1",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "nfsm": {
       "inputs": {
@@ -1134,15 +1131,14 @@
     },
     "nix-time": {
       "locked": {
-        "lastModified": 1,
-        "narHash": "sha256-CmwZKPlhcySy0lxLyW/c7exgDb4evrzFyRrbERPAdDY=",
         "path": "./vendor/flockenzeit",
         "type": "path"
       },
       "original": {
         "path": "./vendor/flockenzeit",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "nixgl": {
       "inputs": {
@@ -2076,15 +2072,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1,
-        "narHash": "sha256-8RSR6bwh8L6pcyQC1fvU2ooDF9wJ+7nlcv6AOjgt+Qs=",
         "path": "./vendor/weirdfish-server",
         "type": "path"
       },
       "original": {
         "path": "./vendor/weirdfish-server",
         "type": "path"
-      }
+      },
+      "parent": []
     },
     "xwayland-satellite-stable": {
       "flake": false,
