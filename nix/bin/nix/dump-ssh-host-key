@@ -1,0 +1,7 @@
+#!/usr/bin/env nix-shell
+#! nix-shell -i bash --pure
+#! nix-shell -p bash gnupg hostname
+HOSTNAME=$(hostname -s)
+HOSTNAME="${1:-$HOSTNAME}"
+mkdir -p "./modules/keys/ssh/${HOSTNAME}"
+cat /etc/ssh/ssh_host_ed25519_key.pub > ./modules/keys/ssh/${HOSTNAME}/host_ed25519.pub

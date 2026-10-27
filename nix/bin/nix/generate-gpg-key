@@ -1,0 +1,24 @@
+#!/usr/bin/env nix-shell
+#! nix-shell -i bash --pure
+#! nix-shell -p bash gnupg hostname
+
+HOSTNAME=$(hostname -s)
+HOSTNAME="${1:-$HOSTNAME}"
+
+gpg-agent --daemon
+if [[ ! $(gpg --list-keys ${HOSTNAME}@curz.sh) ]]; then
+gpg --full-gen-key --batch <<EOF
+Key-Type: default
+Key-Curve: Ed25519
+Subkey-Type: default
+Subkey-Curve: Ed25519
+Name-Real: $HOSTNAME
+Name-Email: ${HOSTNAME}@curz.sh
+Expire-Date: 0
+%no-protection
+EOF
+else
+echo "Key exists"
+fi
+
+gpg --export --armor ${HOSTNAME}@curz.sh > ./modules/keys/gpg/${HOSTNAME}.asc
