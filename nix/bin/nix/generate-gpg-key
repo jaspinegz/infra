@@ -12,6 +12,7 @@ Key-Type: default
 Key-Curve: Ed25519
 Subkey-Type: default
 Subkey-Curve: Ed25519
+Subkey-Usage: encrypt
 Name-Real: $HOSTNAME
 Name-Email: ${HOSTNAME}@curz.sh
 Expire-Date: 0
