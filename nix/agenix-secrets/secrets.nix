@@ -22,7 +22,7 @@ with keys.ssh.hosts;
   "agenix/tailscale/hosts/publicproxy.age".publicKeys  = (withDefault publicproxy.keys);
   "agenix/tailscale/hosts/piberry.age".publicKeys      = (withDefault piberry.keys);
   "agenix/tailscale/hosts/tauberry.age".publicKeys     = (withDefault tauberry.keys);
-  "agenix/tailscale/hosts/fooberry.age".publicKeys     = (withDefault fooberry.keys);
+  "agenix/tailscale/hosts/foo2berry.age".publicKeys    = (withDefault foo2berry.keys);
   # guests
   "agenix/tailscale/guests/vm-gos-update-server.age".publicKeys = (withDefault vm-gos-update-server.keys);
   "agenix/tailscale/guests/vm-immich.age".publicKeys       = (withDefault vm-immich.keys);
@@ -35,9 +35,6 @@ with keys.ssh.hosts;
   "agenix/hyperberry/restic-envvars.age".publicKeys  = (withDefault hyperberry.keys);
   "agenix/hyperberry/jenkins-gpg-key.age".publicKeys = (withDefault hyperberry.keys);
   "agenix/hyperberry/jjb-token.age".publicKeys       = (withDefault hyperberry.keys);
-  # fooberry
-  "agenix/fooberry/cloudflare-key.age".publicKeys    = (withDefault fooberry.keys);
-  "agenix/fooberry/Wi-Fi.age".publicKeys             = (withDefault fooberry.keys);
   # piberry
   "agenix/piberry/cloudflare-key.age".publicKeys     = (withDefault wg.keys);
   # tauberry

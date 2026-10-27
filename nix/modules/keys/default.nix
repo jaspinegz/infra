@@ -52,10 +52,9 @@ let
     (mkSpecialKey "swiss")
     (mkSpecialKey "blueberry-nt")
 
-    (mkGroupHost "miniberry"  ["host" "jaspine"]    [g_WG])
     (mkGroupHost "piberry"    ["host" "piberry"]   [g_WG])
     (mkGroupHost "tauberry"   ["host" "tauberry"]  [g_WG])
-    (mkGroupHost "fooberry"   ["host" "root"]      [g_CRZ])
+    (mkGroupHost "foo2berry"  ["host"]      [g_CRZ])
 
     (mkGroupHost "weirdfish-cax11-4gb"   ["host"]      [g_EXT])
     (mkGroupHost "publicproxy"           ["host"]      [g_EXT])
