@@ -4,7 +4,7 @@
   inputs = {
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.url = "github:ryantm/agenix";
-    awww.url = "git+https://codeberg.org/LGFae/awww";
+    #awww.url = "git+https://codeberg.org/LGFae/awww";
     dankMaterialShell.inputs.dgop.follows = "dgop";
     dankMaterialShell.inputs.nixpkgs.follows = "nixpkgs";
     dankMaterialShell.url = "github:AvengeMedia/DankMaterialShell";
@@ -114,7 +114,7 @@
       }
       {
         inherit systems;
-        imports = (inputs.import-tree.withLib lib).leaves ./modules;
+        imports = (inputs.import-tree.withLib lib).leafs ./modules;
 
         perSystem = { system, ... }:
           let

@@ -4,11 +4,14 @@ BUILDER_OPTS := \
 		--option builders-use-substitutes true \
 		--option always-allow-substitutes true
 
-BUILDERS_HB :=
+BUILDERS_HB := \
+		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
 
+#TODO
 BUILDERS := \
 		ssh://builder@hyperberry x86_64-linux - 16 2 ; \
-		ssh://builder@hyperberry aarch64-linux - 8 2 ;
+		ssh://builder@hyperberry aarch64-linux - 8 2 ; \
+		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
 
 BUILDERS_WIFI_OUT :=
 

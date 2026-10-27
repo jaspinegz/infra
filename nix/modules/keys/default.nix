@@ -54,7 +54,7 @@ let
 
     (mkGroupHost "piberry"    ["host" "piberry"]   [g_WG])
     (mkGroupHost "tauberry"   ["host" "tauberry"]  [g_WG])
-    (mkGroupHost "foo2berry"  ["host" "root"]      [g_CRZ])
+    (mkGroupHost "foo2berry"  ["host" "root" "admin"]  [g_CRZ])
 
     (mkGroupHost "weirdfish-cax11-4gb"   ["host"]      [g_EXT])
     (mkGroupHost "publicproxy"           ["host"]      [g_EXT])

@@ -81,9 +81,13 @@ in
           hypervisor = lib.mkForce "vfkit";
           vmHostPackages = prebuiltPackages.aarch64-darwin;
           vfkit = {
+            # failed to install rosetta: Error Domain=VZErrorDomain Code=1 Description="Internal Virtualization error. Failed to install Rosetta." UserInfo={
+            #    NSLocalizedFailure = "Internal Virtualization error.";
+            #    NSLocalizedFailureReason = "Failed to install Rosetta.";
+            #}
             rosetta = {
-              enable = true;
-              install = true;
+              enable = false;
+              install = false;
             };
             extraArgs = [
               "--device"
@@ -93,20 +97,20 @@ in
             ];
           };
           volumes = [
-            {
-              image = "${microvm-home}/rw-store.img";
-              mountPoint = "/nix/.rw-store";
-              size = 1024 * 32;
-            }
+            #{
+            #  image = "${microvm-home}/rw-store.img";
+            #  mountPoint = "/nix/.rw-store";
+            #  size = 1024 * 32;
+            #}
           ];
           shares = [
-            #{
-            #  source = "/nix/store";
-            #  mountPoint = "/nix/.ro-store";
-            #  tag = "ro-store";
-            #  proto = "virtiofs";
-            #  readOnly = true;
-            #}
+            {
+              source = "/nix/store";
+              mountPoint = "/nix/.ro-store";
+              tag = "ro-store";
+              proto = "virtiofs";
+              readOnly = true;
+            }
             {
               source = "${microvm-home}/ssh-host-keys";
               mountPoint = "/var/lib/ssh-host-keys";
@@ -132,8 +136,10 @@ in
               proto = "virtiofs";
             }
           ];
-          writableStoreOverlay = "/nix/.rw-store";
-          storeDiskType = "squashfs";
+          #writableStoreOverlay = "/nix/.rw-store";
+          # should be ignored
+          #storeDiskType = "squashfs";
+          storeOnDisk = lib.mkForce false;
         };
 
         networking = {
@@ -173,6 +179,8 @@ in
         '';
 
         # This allows the Agenix module to decrypt secrets during early boot.
+        fileSystems."/nix/.ro-store".neededForBoot = true;
+        fileSystems."/nix/store".neededForBoot = true;
         fileSystems."/var/lib/ssh-host-keys".neededForBoot = true;
 
         age.secrets.tailscale-auth-key = lib.mkIf (vm.tailscale.enable && vm.tailscale.autologin) {
@@ -193,6 +201,7 @@ in
         ++ nixosModules
         ++ (builtins.map (aspect: aspect._module) (nixosAspects));
 
+      storeDiskContents = pkgs.writeClosure microvm.config.system.build.toplevel;
       microvm = inputs.nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         pkgs = pkgs';
