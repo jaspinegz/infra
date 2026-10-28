@@ -44,6 +44,7 @@ in
       home-manager.airberry-hardware
       home-manager.fish
       home-manager.alacritty
+      home-manager.vim
       # 3rd party modules
       inputs.nix-homebrew.darwinModules.nix-homebrew
     ];
