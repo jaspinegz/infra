@@ -75,6 +75,7 @@ let
     (mkGuest "vx-jupiter")
     (mkGuest "vm-gos-update-server")
     (mkGuest "vm-mb-build-aarch64")
+    (mkGuest "foo2berry-vm-proxy")
   ];
 
   options = lib.mkOption {
