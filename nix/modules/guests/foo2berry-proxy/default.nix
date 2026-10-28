@@ -5,6 +5,7 @@
 } @args:
 let
   inherit (args.config) flake;
+  inherit (args.config.by) keys;
   hostName = "foo2berry-vm-proxy";
 in
 {
@@ -12,7 +13,19 @@ in
     enable = true;
     inherit hostName;
     system = "aarch64-linux";
-    extraModules = [ ];
+    extraModules = with flake.modules; [
+      nixos.authorized-keys
+      {
+        by.presets.authorized-keys = {
+          groups = [
+            {
+              keys = keys.ssh.hosts.foo2berry.paths ++ keys.ssh.groups.privileged.paths;
+              users = [ "root" ];
+            }
+          ];
+        };
+      }
+    ];
     microvmConfig = {
       networking = {
         macAddress = "02:00:00:00:00:12";

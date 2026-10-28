@@ -114,7 +114,7 @@
       }
       {
         inherit systems;
-        imports = (inputs.import-tree.withLib lib).leafs ./modules;
+        imports = (inputs.import-tree.withLib lib).leaves ./modules;
 
         perSystem = { system, ... }:
           let

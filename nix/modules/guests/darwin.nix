@@ -29,23 +29,11 @@ in
           flake-default
           nixos-base
         ])
-        nixos.authorized-keys
       ];
       baseModules = [
         inputs.microvm.nixosModules.microvm
         # User config
         config'
-        {
-          by.presets.authorized-keys = {
-            groups = [
-              {
-                #TODO
-                keys = keys.ssh.hosts.foo2berry.paths ++ keys.ssh.groups.privileged.paths;
-                users = [ "root" ];
-              }
-            ];
-          };
-        }
       ];
 
       nixosAspects = builtins.filter (a: a.class == "nixos") (baseAspects ++ aspects);
