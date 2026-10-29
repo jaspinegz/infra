@@ -30,6 +30,12 @@ in
       networking = {
         macAddress = "02:00:00:00:00:12";
         ipAddress = "10.0.3.2";
+        forwardPorts = [
+          {
+            sourcePort = 80;
+            targetPort = 80;
+          }
+        ];
       };
       tailscale = {
         enable = true;
@@ -48,5 +54,17 @@ in
   {
     microvm.vcpu = 1;
     microvm.mem = 1024 * 4;
+
+    services.nginx = {
+      enable = true;
+      virtualHosts."test" = {
+        locations."/" = {
+          return = "200 '<html><body>It works</body></html>'";
+          extraConfig = ''
+            default_type text/html;
+          '';
+        };
+      };
+    };
   });
 }

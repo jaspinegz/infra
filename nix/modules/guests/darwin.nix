@@ -47,6 +47,7 @@ in
       microvmDefaults = {
         networking = {
           ipAddress = null;
+          forwardPorts = [ ];
         };
       };
     in
@@ -216,6 +217,19 @@ in
 
         wait -n
       '';
+      #ssh -L 0.0.0.0:3322:127.0.0.1:22 -N root@10.0.3.2
+      forward-ports-commands = (builtins.map (f: ''
+        ssh -L 0.0.0.0:${toString f.sourcePort}:127.0.0.1:${toString f.targetPort} -N root@${vm.networking.ipAddress} &
+      '') vm.networking.forwardPorts);
+      forward-ports-script = pkgs.writeShellScript "${hostName}-forward-ports" ''
+        trap terminate SIGINT
+        terminate() {
+          pkill -SIGINT -P $$
+          exit
+        }
+        ${builtins.concatStringsSep "\n" forward-ports-commands}
+        wait
+      '';
     in
     {
       config.services.vmnet-broker = {
@@ -236,8 +250,18 @@ in
           KeepAlive = true;
           RunAtLoad = true;
           WorkingDirectory = microvm-home;
-          StandardOutPath = "/tmp/${hostName}.stdio";
-          StandardErrorPath = "/tmp/${hostName}.stderr";
+          StandardOutPath = "/tmp/${hostName}.log";
+          StandardErrorPath = "/tmp/${hostName}.log";
+        };
+      };
+
+      config.launchd.daemons."${hostName}-forward-ports" = {
+        command = forward-ports-script;
+        serviceConfig = {
+          KeepAlive = true;
+          RunAtLoad = true;
+          StandardOutPath = "/tmp/${hostName}-forward-ports.log";
+          StandardErrorPath = "/tmp/${hostName}-forward-ports.log";
         };
       };
 
