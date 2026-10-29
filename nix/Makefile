@@ -5,12 +5,14 @@ BUILDER_OPTS := \
 		--option always-allow-substitutes true
 
 BUILDERS_HB := \
-		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
+		ssh://admin@foo2berry aarch64-darwin - 8 2 ; \
+		ssh://builder@publicproxy aarch64-linux - 4 2 ;
 
 #TODO
 BUILDERS := \
 		ssh://builder@hyperberry x86_64-linux - 16 2 ; \
 		ssh://builder@hyperberry aarch64-linux - 8 2 ; \
+		ssh://builder@publicproxy aarch64-linux - 8 20 ; \
 		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
 
 BUILDERS_WIFI_OUT :=
@@ -92,9 +94,9 @@ ifeq ($(HOSTNAME),hyperberry)
 		--rollback-succeeded false \
 		-- \
 		$(BUILDER_OPTS) \
-		--max-jobs 16 \
 		--builders '$(BUILDERS_HB)' \
-		--show-trace
+		--max-jobs 16 \
+		$(NOM) 
 else
 # build remotely
 	cp -v "./lock-files/$(HOST).lock" ./flake.lock || true
