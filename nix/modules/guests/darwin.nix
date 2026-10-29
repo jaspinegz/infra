@@ -194,7 +194,6 @@ in
         ++ nixosModules
         ++ (builtins.map (aspect: aspect._module) (nixosAspects));
 
-      storeDiskContents = pkgs.writeClosure microvm.config.system.build.toplevel;
       microvm = inputs.nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         pkgs = pkgs';

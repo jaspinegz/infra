@@ -20,9 +20,11 @@ in
       (with flake.tags; flake.lib.use [
         flake-default
         darwin-base
+        darwin-workstation
       ])
       darwin.foo2berry
       darwin.foo2berry-hardware
+      darwin.foo2berry-disk
       darwin.authorized-keys
       {
         by.presets.authorized-keys = {
@@ -48,8 +50,10 @@ in
       inputs.vmnet-broker.darwinModules.vmnet-broker
       darwin.foo2berry-vm-proxy
       darwin.foo2berry-vm-immich
+      darwin.foo2berry-vm-immich-disk-deps
       # 3rd party modules
       inputs.nix-homebrew.darwinModules.nix-homebrew
+      inputs.agenix.darwinModules.default
     ];
   };
 
@@ -67,6 +71,16 @@ in
     {
       nixpkgs.hostPlatform = "aarch64-darwin";
       networking.hostName = "foo2berry";
+
+      nix-homebrew = {
+        # Install Homebrew under the default prefix
+        enable = true;
+
+        # User owning the Homebrew prefix
+        user = "admin";
+
+        autoMigrate = true;
+      };
 
       environment.systemPackages = [ ];
 
@@ -93,7 +107,6 @@ in
         shell = pkgs.bashInteractive;
       };
       users.groups.builder.gid = 701;
-
       users.knownUsers = [ "builder" ];
 
       nix.settings.trusted-users = [ "@admin" "admin" "builder" ];

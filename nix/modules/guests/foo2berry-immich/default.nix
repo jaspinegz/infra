@@ -14,6 +14,22 @@ let
   immich_db = "/data/immich/db";
 in
 {
+  flake.modules.darwin."${hostName}-disk-deps" = flake.lib.darwin.mkAspect [ ]
+    ({
+      lib,
+      config,
+      ...
+    }:
+
+    {
+      foo2berry-disk.directories.data = {
+        ensureDirectories = [
+          "${immich_media}  root data 770"
+          "${immich_db}     root data 770"
+        ];
+      };
+    });
+
   flake.modules.darwin.${hostName} = flake.lib.darwin.mkMicroVM rec {
     enable = true;
     inherit hostName;
@@ -30,6 +46,7 @@ in
           ];
         };
       }
+      nixos.unix-groups
     ];
     microvmConfig = {
       networking = {
@@ -57,8 +74,8 @@ in
   }:
 
   {
-    microvm.vcpu = 4;
-    microvm.mem = 1024 * 4;
+    microvm.vcpu = 8;
+    microvm.mem = 1024 * 6 + 1;
 
     microvm.shares = [
       # Immich media storage

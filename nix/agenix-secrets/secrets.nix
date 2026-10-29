@@ -47,4 +47,6 @@ with keys.ssh.hosts;
   "agenix/weirdfi.sh/restic-envvars.age".publicKeys  = (withDefault weirdfish-cax11-4gb.keys);
   # wg
   "agenix/wg/Wi-Fi.age".publicKeys = (withDefault wg.keys);
+  # foo2berry
+  "agenix/foo2berry/foo2berry-data-key.age".publicKeys = (withDefault foo2berry.keys);
 }
