@@ -39,7 +39,7 @@
     nix-std.url = "github:chessai/nix-std";
     nixgl.url = "github:nix-community/nixGL";
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/26.05";
     nurpkgs.inputs.nixpkgs.follows = "nixpkgs";
     nurpkgs.url = "github:nix-community/NUR"; # Nix user repository
     robotnix.url = "github:mio-19/robotnix/gos17";
