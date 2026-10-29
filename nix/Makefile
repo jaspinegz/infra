@@ -99,7 +99,6 @@ ifeq ($(HOSTNAME),hyperberry)
 		$(NOM) 
 else
 # build remotely
-	cp -v "./lock-files/$(HOST).lock" ./flake.lock || true
 	deploy .#$(HOST) \
 		--skip-checks \
 		--skip-offline \
@@ -110,7 +109,6 @@ else
 		--builders '$(BUILDERS)' \
 		--max-jobs 8 \
 		$(NOM) 
-	mv -v ./flake.lock "./lock-files/$(HOST).lock"
 endif
 
 weirdfi.sh:

@@ -102,6 +102,7 @@ in
         enable = true;
         createDB = true;
       };
+      machine-learning.enable = false;
     };
 
     users.users.immich.extraGroups = [ "media" "data" ];
