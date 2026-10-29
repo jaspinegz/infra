@@ -45,7 +45,9 @@ in
       }
       home-manager.foo2berry-hardware
       # MicroVMs
+      inputs.vmnet-broker.darwinModules.vmnet-broker
       darwin.foo2berry-vm-proxy
+      darwin.foo2berry-vm-immich
       # 3rd party modules
       inputs.nix-homebrew.darwinModules.nix-homebrew
     ];

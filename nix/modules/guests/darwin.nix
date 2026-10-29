@@ -200,38 +200,13 @@ in
         inherit specialArgs modules;
       };
       microvm-runner = microvm.config.microvm.declaredRunner;
-      #service-script = pkgs.writeShellScript "${hostName}-runner" ''
-      #  rm -f ${vfkit-sock}
-
-      #  ${lib.getExe pkgs.gvproxy} \
-      #    --ssh-port 2222 \
-      #    --listen-vfkit "unixgram://${vfkit-sock}" \
-      #    >/tmp/${hostName}-gvproxy.log 2>&1 &
-      #  GVPROXY_PID=$!
-      #  trap 'kill $GVPROXY_PID' EXIT
-
-      #  until [ -S ${vfkit-sock} ]; do sleep 1; done;
-
-      #  ${lib.getExe pkgs.unixtools.script} -q "/tmp/${hostName}.log" ${lib.getExe microvm-runner} &
-
-      #  wait -n
-      #'';
-      network-name = "microvm";
-      broker-script = ''
-        ${pkgs.vmnet-broker}/bin/vmnet-broker \
-          --network \
-            --name ${network-name} \
-            --mode shared \
-            --subnet ${ipSubnet} \
-            --mask ${subnetMask}
-      '';
       service-script = pkgs.writeShellScript "${hostName}-runner" ''
         rm -rf ${vfkit-sock}
 
         ln -sfn ${microvm-runner} ${microvm-home}/current
         ${pkgs.vmnet-helper}/bin/vmnet-helper \
           --socket ${vfkit-sock} \
-          --network ${network-name} &
+          --network microvm &
         HELPER_PID=$!
         trap 'kill $HELPER_PID' EXIT
 
@@ -243,19 +218,16 @@ in
       '';
     in
     {
-      # maybe move this out
-      config.launchd.daemons.vmnet-broker = {
-        #command = broker-script;
-        command = broker-script;
-        serviceConfig = {
-          KeepAlive = true;
-          RunAtLoad = true;
-          StandardOutPath = "/tmp/${hostName}-vmnet-broker.stdio";
-          StandardErrorPath = "/tmp/${hostName}-vmnet-broker.stderr";
-          # ?
-          MachServices."com.github.nirs.vmnet-broker" = true;
-          EnableTransactions = true;
-        };
+      config.services.vmnet-broker = {
+        enable = lib.mkDefault true;
+        networks = lib.mkDefault [
+          {
+            name = "microvm";
+            mode = "shared";
+            subnetAddress = "10.0.3.1";
+            subnetMask    = "255.255.255.0";
+          }
+        ];
       };
 
       config.launchd.daemons.${hostName} = {
