@@ -13,4 +13,7 @@ pkgs': pkgs: {
   #awww      = inputs.awww.packages.${pkgs.system}.awww;
 
   keylight = inputs.keylight.packages.${pkgs.system}.default;
+
+  vmnet-broker = inputs.vmnet-broker.packages.${pkgs.system}.default;
+  vmnet-helper = inputs.vmnet-helper.packages.${pkgs.system}.default;
 }

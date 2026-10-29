@@ -16,8 +16,6 @@
     disko.url = "github:nix-community/disko/latest";
     flake-compat.flake = false;
     flake-compat.url = "github:NixOS/flake-compat";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager";
     isd.url = "github:kainctl/isd"; # systemd tui
     maccel.url = "github:Gnarus-G/maccel"; # mouse acceleration kernel driver
     microvm.inputs.nixpkgs.follows = "nixpkgs";
@@ -29,8 +27,6 @@
     #TODO:use epireyn fork while sodiboo is busy
     niri.inputs.nixpkgs.follows = "nixpkgs";
     niri.url = "github:epireyn/niri-flake";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
@@ -47,6 +43,18 @@
     stylix.url = "github:nix-community/stylix";
     sunsetr.inputs.nixpkgs.follows = "nixpkgs";
     sunsetr.url = "github:jaspinegz/sunsetr";
+
+    # On macOS, you should use either the `nixpkgs-unstable` or
+    # `nixpkgs-YY.MM-darwin` branches of Nixpkgs. These correspond to
+    # the `master` and `nix-darwin-YY.MM` branches of nix-darwin,
+    # respectively. Check <https://status.nixos.org/> for the currently
+    # supported Nixpkgs releases.
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager.url = "github:nix-community/home-manager/release-26.05";
 
     nixpkgs-immich.url = "github:nixos/nixpkgs?rev=0fd2db475afdde93c9e4b1625aafb8eb41b99807";
     nixpkgs-ollama.url = "github:nixos/nixpkgs?rev=9d29d5f667d7467f98efc31881e824fa586c927e";
@@ -70,6 +78,10 @@
     ## my projects
     keylight.url = "git+https://git.weirdfi.sh/jaspine/keylight.git";
 
+    ## forks
+    vmnet-helper.url = "git+https://git.weirdfi.sh/jaspine/vmnet-helper.git";
+    vmnet-broker.url = "git+https://git.weirdfi.sh/jaspine/vmnet-broker.git";
+
     import-tree.url = "github:vic/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
   };
@@ -81,13 +93,11 @@
         FLAKE_ROOT = ./.;
       };
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
-      prebuiltPackages =
-        let
-          mkPkgs = system: (import inputs.nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-            config.nvidia.acceptLicense = true;
-            config.android_sdk.accept_license = true;
+      mkNixpkgs = nixpkgs': system: (import nixpkgs' {
+        inherit system;
+        config.allowUnfree = true;
+        config.nvidia.acceptLicense = true;
+        config.android_sdk.accept_license = true;
             # bitwarden-desktop https://github.com/NixOS/nixpkgs/issues/526914
             config.permittedInsecurePackages = [
               "electron-39.8.10"
@@ -97,19 +107,34 @@
               inherit (inputs.nixpkgs) lib;
             } ++ [ inputs.nurpkgs.overlays.default ];
           });
-          attrsList = builtins.map (system: {
-            name = system;
-            value = mkPkgs system;
-          }) systems;
-          attrs = builtins.listToAttrs attrsList;
+      prebuiltPackages =
+        lib.genAttrs systems (system: mkNixpkgs inputs.nixpkgs system);
+      prebuiltPackageBranches =
+        let
+          branches = {
+            nixpkgs-stable = inputs.nixpkgs;
+            inherit (inputs)
+              nixpkgs-darwin
+              nixpkgs-immich
+              nixpkgs-ollama
+              nixpkgs-tailscale
+              nixpkgs-aesprite
+              ;
+          };
         in
-          attrs;
+          (builtins.mapAttrs (k: nixpkgs': 
+            lib.genAttrs systems (system: mkNixpkgs nixpkgs' system)) branches);
     in
     inputs.flake-parts.lib.mkFlake
       {
         inherit inputs;
         specialArgs = {
-          inherit globals prebuiltPackages;
+          inherit
+            globals
+            mkNixpkgs
+            prebuiltPackages
+            prebuiltPackageBranches
+            ;
         };
       }
       {

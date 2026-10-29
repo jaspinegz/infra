@@ -2,7 +2,7 @@
   inputs,
   lib,
   globals,
-  prebuiltPackages,
+  prebuiltPackageBranches,
   ...
 } @args:
 
@@ -14,7 +14,7 @@ in
   flake.darwinConfigurations.foo2berry = inputs.self.lib.mkDarwin rec {
     system = "aarch64-darwin";
     specialArgs = {
-      pkgs = prebuiltPackages.${system};
+      pkgs = prebuiltPackageBranches.nixpkgs-darwin.${system};
     };
     modules = with flake.modules; [
       (with flake.tags; flake.lib.use [

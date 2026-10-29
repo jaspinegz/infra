@@ -29,6 +29,7 @@ in
     microvmConfig = {
       networking = {
         macAddress = "02:00:00:00:00:12";
+        ipAddress = "10.0.3.2";
       };
       tailscale = {
         enable = true;

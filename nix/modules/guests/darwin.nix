@@ -3,6 +3,7 @@
   lib,
   globals,
   prebuiltPackages,
+  prebuiltPackageBranches,
   ...
 } @args:
 let
@@ -39,10 +40,13 @@ in
       nixosAspects = builtins.filter (a: a.class == "nixos") (baseAspects ++ aspects);
       nixosModules = baseModules ++ (lib.lists.subtractLists aspects flat);
 
+      # 10.0.3.1 - 10.0.3.254
+      ipSubnet = "10.0.3.1";
+      subnetMask = "255.255.255.0";
+
       microvmDefaults = {
         networking = {
-          ipSubnet = "24";
-          gateway = "10.0.0.1";
+          ipAddress = null;
         };
       };
     in
@@ -67,7 +71,7 @@ in
       primaryModule = ({ config, ... }: {
         microvm = {
           hypervisor = lib.mkForce "vfkit";
-          vmHostPackages = prebuiltPackages.aarch64-darwin;
+          vmHostPackages = prebuiltPackageBranches.nixpkgs-darwin.aarch64-darwin;
           vfkit = {
             # failed to install rosetta: Error Domain=VZErrorDomain Code=1 Description="Internal Virtualization error. Failed to install Rosetta." UserInfo={
             #    NSLocalizedFailure = "Internal Virtualization error.";
@@ -212,15 +216,24 @@ in
 
       #  wait -n
       #'';
+      network-name = "microvm";
+      broker-script = ''
+        ${pkgs.vmnet-broker}/bin/vmnet-broker \
+          --network \
+            --name ${network-name} \
+            --mode shared \
+            --subnet ${ipSubnet} \
+            --mask ${subnetMask}
+      '';
       service-script = pkgs.writeShellScript "${hostName}-runner" ''
         rm -rf ${vfkit-sock}
 
         ln -sfn ${microvm-runner} ${microvm-home}/current
-        ${pkgs.external.vmnet-helper}/bin/vmnet-helper \
+        ${pkgs.vmnet-helper}/bin/vmnet-helper \
           --socket ${vfkit-sock} \
-          --network shared &
-        BROKER_PID=$!
-        trap 'kill $BROKER_PID' EXIT
+          --network ${network-name} &
+        HELPER_PID=$!
+        trap 'kill $HELPER_PID' EXIT
 
         until [ -S ${vfkit-sock} ]; do sleep 1; done
 
@@ -232,10 +245,13 @@ in
     {
       # maybe move this out
       config.launchd.daemons.vmnet-broker = {
-        command = "${pkgs.external.vmnet-broker}/bin/vmnet-broker";
+        #command = broker-script;
+        command = broker-script;
         serviceConfig = {
           KeepAlive = true;
           RunAtLoad = true;
+          StandardOutPath = "/tmp/${hostName}-vmnet-broker.stdio";
+          StandardErrorPath = "/tmp/${hostName}-vmnet-broker.stderr";
           # ?
           MachServices."com.github.nirs.vmnet-broker" = true;
           EnableTransactions = true;

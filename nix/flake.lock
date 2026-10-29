@@ -660,15 +660,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793193205,
-        "narHash": "sha256-X6xa6sGA7RnJQuZGbFMC+K+KToWAlBDCCjJXfTwEPsw=",
+        "lastModified": 1792818383,
+        "narHash": "sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "095fef2f265c3c0da4fe315efba8f8a04495ab34",
+        "rev": "24f2190587513b9c2f73db112a17844ae912d965",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
+        "ref": "release-26.05",
         "repo": "home-manager",
         "type": "github"
       }
@@ -969,16 +970,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792737899,
-        "narHash": "sha256-P0/GhewcEQmAbzq3QunNWY2jLJaYH9F6c/5dEM/jQ4M=",
+        "lastModified": 1792800221,
+        "narHash": "sha256-53jIZEWNh96irEXhsMZFoNhLJgGSU3nYl1i4wFQHAsU=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "bb0b90dbd54e207100de72b5dcbe3188c98a4b69",
+        "rev": "d31953cf55f9027a56e9be938daf5db8c5655663",
         "type": "github"
       },
       "original": {
         "owner": "nix-darwin",
-        "ref": "master",
+        "ref": "nix-darwin-26.05",
         "repo": "nix-darwin",
         "type": "github"
       }
@@ -1183,6 +1184,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-darwin": {
+      "locked": {
+        "lastModified": 1793147889,
+        "narHash": "sha256-+//qXhkXCKTFoVCHAYhoEP1ZnPSx/b4IHdLI1ZMz3UU=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "36173dbc6ff2b383c4d03b002fd1ea58e2e4dbcd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-immich": {
       "locked": {
         "lastModified": 1772585379,
@@ -1292,6 +1309,32 @@
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "nixpkgs_11": {
+      "locked": {
+        "lastModified": 1793015021,
+        "narHash": "sha256-b5F1sFDgU/kyvmlntbK77aB9KAQn2z4E07Wz20ZVnPM=",
+        "rev": "718f670e845328e9c2cecdd832835712b2cbd065",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.12707.718f670e8453/nixexprs.tar.zst?lastModified=1793015021&rev=718f670e845328e9c2cecdd832835712b2cbd065"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_12": {
+      "locked": {
+        "lastModified": 1793015021,
+        "narHash": "sha256-b5F1sFDgU/kyvmlntbK77aB9KAQn2z4E07Wz20ZVnPM=",
+        "rev": "718f670e845328e9c2cecdd832835712b2cbd065",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.12707.718f670e8453/nixexprs.tar.zst?lastModified=1793015021&rev=718f670e845328e9c2cecdd832835712b2cbd065"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
       }
     },
     "nixpkgs_2": {
@@ -1572,6 +1615,7 @@
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_8",
         "nixpkgs-aseprite": "nixpkgs-aseprite",
+        "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-immich": "nixpkgs-immich",
         "nixpkgs-ollama": "nixpkgs-ollama",
         "nixpkgs-tailscale": "nixpkgs-tailscale",
@@ -1579,6 +1623,8 @@
         "robotnix": "robotnix",
         "stylix": "stylix",
         "sunsetr": "sunsetr",
+        "vmnet-broker": "vmnet-broker",
+        "vmnet-helper": "vmnet-helper",
         "weirdfish-server": "weirdfish-server"
       }
     },
@@ -1969,6 +2015,42 @@
         "owner": "pyproject-nix",
         "repo": "uv2nix",
         "type": "github"
+      }
+    },
+    "vmnet-broker": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_11"
+      },
+      "locked": {
+        "lastModified": 1793198947,
+        "narHash": "sha256-PscA6Glex0WgTEWjIbHbmQEgBt3xFJz9gy6zhytZG3I=",
+        "ref": "refs/heads/main",
+        "rev": "897b2a83c9bdd0ad6ad08e48f2ce8d6e280d247a",
+        "revCount": 254,
+        "type": "git",
+        "url": "https://git.weirdfi.sh/jaspine/vmnet-broker.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.weirdfi.sh/jaspine/vmnet-broker.git"
+      }
+    },
+    "vmnet-helper": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_12"
+      },
+      "locked": {
+        "lastModified": 1793274770,
+        "narHash": "sha256-47cqS3A0LIV3bVpXv4r0YuZYMMtdqTOyqr6LC8qoSbQ=",
+        "ref": "refs/heads/master",
+        "rev": "fc10ad7f6b62e4f8d42df50d1dbc69af42d653dd",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://git.weirdfi.sh/jaspine/vmnet-helper.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.weirdfi.sh/jaspine/vmnet-helper.git"
       }
     },
     "weirdfish-server": {
