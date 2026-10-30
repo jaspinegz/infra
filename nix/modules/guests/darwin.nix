@@ -30,6 +30,7 @@ in
           flake-default
           nixos-base
         ])
+        nixos.dns
       ];
       baseModules = [
         inputs.microvm.nixosModules.microvm
@@ -74,12 +75,9 @@ in
           hypervisor = lib.mkForce "vfkit";
           vmHostPackages = prebuiltPackageBranches.nixpkgs-darwin.aarch64-darwin;
           vfkit = {
-            # failed to install rosetta: Error Domain=VZErrorDomain Code=1 Description="Internal Virtualization error. Failed to install Rosetta." UserInfo={
-            #    NSLocalizedFailure = "Internal Virtualization error.";
-            #    NSLocalizedFailureReason = "Failed to install Rosetta.";
-            #}
             rosetta = {
-              enable = false;
+              # requires manual install: $ softwareupdate --install-rosetta
+              enable = true;
               install = false;
             };
             extraArgs = [
@@ -128,12 +126,60 @@ in
               tag = "root-home";
               proto = "virtiofs";
             }
+            # This is needed to prevent continuous registration of the same ACME account.
+            {
+              source = "/var/lib/microvms/${hostName}/acme";
+              mountPoint = "/shares/acme";
+              tag = "acme";
+              proto = "virtiofs";
+              socket = "acme.sock";
+            }
           ];
           #writableStoreOverlay = "/nix/.rw-store";
           # should be ignored
           #storeDiskType = "squashfs";
           storeOnDisk = lib.mkForce false;
         };
+
+        systemd.services.launch-defaults-bind-mounts = {
+          enable   = true;
+          wantedBy = [ "local-fs.target" ];
+          after    = [ "shares-acme.mount" ];
+          serviceConfig = {
+            User = "root";
+            Type = "forking";
+            ExecStart = pkgs'.writeShellScript "launch-default-bind-mounts.sh" ''
+              mkdir -p /var/lib/acme
+              ${pkgs'.bindfs}/bin/bindfs \
+                --force-user=acme \
+                --force-group=acme \
+                --perms=700 \
+                --chown-ignore \
+                --chgrp-ignore \
+                --chmod-ignore \
+                --xattr-none \
+                /shares/acme /var/lib/acme
+            '';
+          };
+        };
+
+        systemd.mounts = [{
+          enable  = true;
+          type    = "none";
+          what    = "/shares/acme";
+          where   = "/var/lib/acme";
+          options = builtins.concatStringsSep "," [
+            "bind"
+            "force-user=acme"
+            "force-group=acme"
+            "perms=700"
+            "chown-ignore"
+            "chgrp-ignore"
+            "chmod-ignore"
+            "xattr-node"
+          ];
+          after = [ "shares-acme.mount" ];
+        }];
 
         networking = {
           inherit hostName;
@@ -236,7 +282,7 @@ in
         networks = lib.mkDefault [
           {
             name = "microvm";
-            mode = "shared";
+            mode = "host";
             subnetAddress = "10.0.3.1";
             subnetMask    = "255.255.255.0";
           }
@@ -246,6 +292,7 @@ in
       config.launchd.daemons.${hostName} = {
         command = service-script;
         serviceConfig = {
+          GroupName = "data";
           KeepAlive = true;
           RunAtLoad = true;
           WorkingDirectory = microvm-home;
@@ -271,6 +318,8 @@ in
         mkdir -p "${microvm-home}/journal"
         mkdir -p "${microvm-home}/tailscale"
         mkdir -p "${microvm-home}/root-home"
+        mkdir -p "${microvm-home}/acme"
+        mkdir -p /run/acme #??
 
         if [ ! -f "${microvm-host-key}" ]; then
           ssh-keygen -t ed25519 -f ${microvm-host-key} -N ""

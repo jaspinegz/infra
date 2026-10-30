@@ -39,7 +39,7 @@ in
       config.launchd.daemons.mount-foo2berry-data =
         let
           keyPath = config.age.secrets.foo2berry-data-key.path;
-          disk = "F450F478-3E2C-4721-9D5D-F4107CC66C3E";
+          disk = "EA97F46E-8A9A-413A-BB32-EB117DC2BE3F";
           mountPoint = "/data";
           logFile = "/var/log/mount-foo2berry-data.log";
 

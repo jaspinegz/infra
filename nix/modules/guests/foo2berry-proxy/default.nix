@@ -30,12 +30,6 @@ in
       networking = {
         macAddress = "02:00:00:00:00:12";
         ipAddress = "10.0.3.2";
-        forwardPorts = [
-          {
-            sourcePort = 80;
-            targetPort = 80;
-          }
-        ];
       };
       tailscale = {
         enable = true;

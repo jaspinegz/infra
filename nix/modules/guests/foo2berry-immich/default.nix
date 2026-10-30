@@ -12,6 +12,11 @@ let
   immich_port = 8903;
   immich_media = "/data/immich/media";
   immich_db = "/data/immich/db";
+
+  mountPoints = {
+    immich = "/shares/immich";
+    postgresql = "/shares/postgresql";
+  };
 in
 {
   flake.modules.darwin."${hostName}-disk-deps" = flake.lib.darwin.mkAspect [ ]
@@ -57,6 +62,10 @@ in
             sourcePort = 80;
             targetPort = 80;
           }
+          {
+            sourcePort = 443;
+            targetPort = 443;
+          }
         ];
       };
       tailscale = {
@@ -73,6 +82,9 @@ in
     ...
   }:
 
+  let
+    secrets = config.by.git-secrets;
+  in
   {
     microvm.vcpu = 8;
     microvm.mem = 1024 * 6 + 1;
@@ -81,7 +93,7 @@ in
       # Immich media storage
       {
         source = immich_media;
-        mountPoint = "/var/lib/immich";
+        mountPoint = mountPoints.immich;
         tag = "immich-media";
         proto = "virtiofs";
         socket = "immich-media.sock";
@@ -89,7 +101,7 @@ in
       # PostgreSQL database storage
       {
         source = immich_db;
-        mountPoint = "/var/lib/postgresql";
+        mountPoint = mountPoints.postgresql;
         tag = "immich-db";
         proto = "virtiofs";
         socket = "immich-db.sock";
@@ -104,14 +116,52 @@ in
       }
     ];
 
+    # Virtualization.framework Shared Directories always set uid=0,gid=0 in the
+    # guest on virtiofs mounts. However, systemd services require chmod
+    # permission for their execution directories, and many other services need
+    # it as well (postgresql to manage its own database directory). Setup a
+    # bindfs mount for the relevant directories to work around this.
+    systemd.services.launch-immich-bind-mounts = {
+      enable   = true;
+      wantedBy = [ "local-fs.target" ];
+      after    = [ "shares-postgresql.mount" "shares-immich.mount" ];
+      serviceConfig = {
+        User = "root";
+        Type = "forking";
+        ExecStart = pkgs.writeShellScript "launch-immich-bind-mounts.sh" ''
+          mkdir -p /var/lib/postgresql
+          mkdir -p /var/lib/immich
+          ${pkgs.bindfs}/bin/bindfs \
+            --force-user=postgres \
+            --force-group=postgres \
+            --perms=700 \
+            --chown-ignore \
+            --chgrp-ignore \
+            --chmod-ignore \
+            --xattr-none \
+            /shares/postgresql /var/lib/postgresql
+          ${pkgs.bindfs}/bin/bindfs \
+            --force-user=immich \
+            --force-group=immich \
+            --perms=700 \
+            --chown-ignore \
+            --chgrp-ignore \
+            --chmod-ignore \
+            --xattr-none \
+            /shares/immich /var/lib/immich
+        '';
+      };
+    };
+
     environment.systemPackages = with pkgs; [
       immich-cli
+      bindfs
     ];
 
     # Immich service configuration
     services.immich = {
       enable = true;
-      package = builtins.break prebuiltPackageBranches.nixpkgs-immich.${pkgs.system}.immich;
+      package = prebuiltPackageBranches.nixpkgs-immich.${pkgs.system}.immich;
       openFirewall = true;
       host = "0.0.0.0";
       port = immich_port;
@@ -122,15 +172,16 @@ in
       machine-learning.enable = false;
     };
 
+    #services.postgresql.dataDir = "/var/lib/postgresql.db";
+
     users.users.immich.extraGroups = [ "media" "data" ];
     users.users.postgres.extraGroups = [ "data" ];
 
     # Nginx reverse proxy with SSL
     services.nginx =
       let
-        secrets = config.by.git-secrets;
         tailscale_address = secrets.hosts.foo2berry-vm-immich.ssh.hostName;
-        local_address = "immich.${secrets.foo2berry-proxy.domain}";
+        local_address = "immich.${secrets.foo2berry.domain}";
         locations."/" = {
           proxyPass = "http://localhost:${toString immich_port}";
           proxyWebsockets = true;
@@ -149,12 +200,25 @@ in
           inherit locations;
         };
         virtualHosts."${local_address}" = {
-          default = true;
-          sslCertificate = "/etc/ssl/certs/${local_address}.crt";
-          sslCertificateKey = "/etc/ssl/certs/${local_address}.key";
+          forceSSL = true;
+          enableACME = true;
+          acmeRoot = null;
           inherit locations;
         };
       };
+
+    age.secrets.cloudflare-key.file = "${inputs.agenix-secrets}/agenix/foo2berry/cloudflare-key.age";
+
+    security.acme = {
+      acceptTerms = true;
+      defaults.email = secrets.foo2berry.acme.email;
+      certs."immich.${secrets.foo2berry.domain}" = {
+        domain = "*.${secrets.foo2berry.domain}";
+        group = "nginx";
+        dnsProvider = "cloudflare";
+        environmentFile = config.age.secrets.cloudflare-key.path;
+      };
+    };
 
     users.users.nginx.extraGroups = [ "data" ];
 

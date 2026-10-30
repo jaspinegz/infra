@@ -49,4 +49,5 @@ with keys.ssh.hosts;
   "agenix/wg/Wi-Fi.age".publicKeys = (withDefault wg.keys);
   # foo2berry
   "agenix/foo2berry/foo2berry-data-key.age".publicKeys = (withDefault foo2berry.keys);
+  "agenix/foo2berry/cloudflare-key.age".publicKeys     = (withDefault foo2berry-vm-immich.keys);
 }
