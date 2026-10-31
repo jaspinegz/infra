@@ -12,9 +12,11 @@ let
   immich_port = 8903;
   immich_media = "/data/immich/media";
   immich_db = "/data/immich/db";
+  immich_external = "/data/immich/external";
 
   mountPoints = {
     immich = "/shares/immich";
+    immich_external = "/shares/external";
     postgresql = "/shares/postgresql";
   };
 in
@@ -29,8 +31,9 @@ in
     {
       foo2berry-disk.directories.data = {
         ensureDirectories = [
-          "${immich_media}  root data 770"
-          "${immich_db}     root data 770"
+          "${immich_media}        root staff 770"
+          "${immich_db}           root staff 770"
+          "${immich_external}     root staff 770"
         ];
       };
     });
@@ -106,6 +109,14 @@ in
         proto = "virtiofs";
         socket = "immich-db.sock";
       }
+      # Immich external media libraries
+      {
+        source = immich_external;
+        mountPoint = mountPoints.immich_external;
+        tag = "immich-external";
+        proto = "virtiofs";
+        socket = "immich-external.sock";
+      }
       # SSL certificates
       {
         source = "/etc/ssl/certs";
@@ -130,7 +141,6 @@ in
         Type = "forking";
         ExecStart = pkgs.writeShellScript "launch-immich-bind-mounts.sh" ''
           mkdir -p /var/lib/postgresql
-          mkdir -p /var/lib/immich
           ${pkgs.bindfs}/bin/bindfs \
             --force-user=postgres \
             --force-group=postgres \
@@ -140,6 +150,8 @@ in
             --chmod-ignore \
             --xattr-none \
             /shares/postgresql /var/lib/postgresql
+
+          mkdir -p /var/lib/immich
           ${pkgs.bindfs}/bin/bindfs \
             --force-user=immich \
             --force-group=immich \
@@ -149,6 +161,17 @@ in
             --chmod-ignore \
             --xattr-none \
             /shares/immich /var/lib/immich
+
+          mkdir -p /media
+          ${pkgs.bindfs}/bin/bindfs \
+            --force-user=immich \
+            --force-group=immich \
+            --perms=0700 \
+            --chown-ignore \
+            --chgrp-ignore \
+            --chmod-ignore \
+            --xattr-none \
+            /shares/external /media
         '';
       };
     };
