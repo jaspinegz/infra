@@ -82,9 +82,7 @@ in
             };
             extraArgs = [
               "--device"
-              "virtio-net,unixSocketPath=${vfkit-sock},mac=5a:94:ef:e4:0c:ee"
-              # vmnet-helper requires fd=4
-              #"virtio-net,fd=4,mac=${vm.networking.macAddress}"
+              "virtio-net,unixSocketPath=${vfkit-sock},mac=${vm.networking.macAddress}"
             ];
           };
           volumes = [
