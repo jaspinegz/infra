@@ -117,7 +117,7 @@ in
       programs.niri.settings.layout.default-column-width = { proportion = 1. / 2.; };
       programs.niri.settings.layout.border.enable = false;
 
-      programs.niri.settings.input.warp-mouse-to-focus = true;
+      programs.niri.settings.input.warp-mouse-to-focus = { mode = "center-xy-always"; };
       programs.niri.settings.input.focus-follows-mouse.enable = true;
       programs.niri.settings.input.focus-follows-mouse.max-scroll-amount = "0%";
       programs.niri.settings.input.keyboard.xkb.layout = "gb";

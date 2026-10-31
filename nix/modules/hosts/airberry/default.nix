@@ -14,7 +14,7 @@ in
   flake.darwinConfigurations.airberry = inputs.self.lib.mkDarwin rec {
     system = "aarch64-darwin";
     specialArgs = {
-      pkgs = prebuiltPackageBranches.nix-darwin.${system};
+      pkgs = prebuiltPackageBranches.nixpkgs-darwin.${system};
     };
     modules = with flake.modules; [
       (with flake.tags; flake.lib.use [
