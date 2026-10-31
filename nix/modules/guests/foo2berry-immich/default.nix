@@ -134,7 +134,7 @@ in
           ${pkgs.bindfs}/bin/bindfs \
             --force-user=postgres \
             --force-group=postgres \
-            --perms=700 \
+            --perms=0700 \
             --chown-ignore \
             --chgrp-ignore \
             --chmod-ignore \
@@ -143,7 +143,7 @@ in
           ${pkgs.bindfs}/bin/bindfs \
             --force-user=immich \
             --force-group=immich \
-            --perms=700 \
+            --perms=0700 \
             --chown-ignore \
             --chgrp-ignore \
             --chmod-ignore \
@@ -213,7 +213,7 @@ in
       acceptTerms = true;
       defaults.email = secrets.foo2berry.acme.email;
       certs."immich.${secrets.foo2berry.domain}" = {
-        domain = "*.${secrets.foo2berry.domain}";
+        domain = "immich.${secrets.foo2berry.domain}";
         group = "nginx";
         dnsProvider = "cloudflare";
         environmentFile = config.age.secrets.cloudflare-key.path;

@@ -152,8 +152,8 @@ in
               mkdir -p /var/lib/acme
               ${pkgs'.bindfs}/bin/bindfs \
                 --force-user=acme \
-                --force-group=acme \
-                --perms=700 \
+                --force-group=nginx \
+                --perms=0750 \
                 --chown-ignore \
                 --chgrp-ignore \
                 --chmod-ignore \
@@ -162,24 +162,6 @@ in
             '';
           };
         };
-
-        systemd.mounts = [{
-          enable  = true;
-          type    = "none";
-          what    = "/shares/acme";
-          where   = "/var/lib/acme";
-          options = builtins.concatStringsSep "," [
-            "bind"
-            "force-user=acme"
-            "force-group=acme"
-            "perms=700"
-            "chown-ignore"
-            "chgrp-ignore"
-            "chmod-ignore"
-            "xattr-node"
-          ];
-          after = [ "shares-acme.mount" ];
-        }];
 
         networking = {
           inherit hostName;
@@ -282,7 +264,7 @@ in
         networks = lib.mkDefault [
           {
             name = "microvm";
-            mode = "host";
+            mode = "shared";
             subnetAddress = "10.0.3.1";
             subnetMask    = "255.255.255.0";
           }
