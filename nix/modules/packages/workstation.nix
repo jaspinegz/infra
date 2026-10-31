@@ -11,6 +11,7 @@ let
   mkPackages = system: pkgs: with pkgs; [
     # File tools
     exiftool
+    diffoscope
     # Python
     python313
     uv

@@ -51,6 +51,7 @@ let
     speedtest-cli
     sshfs
     tcpdump
+    iperf
     # System
     btop
     fastfetch
