@@ -45,19 +45,41 @@ in
     ...
   }:
 
+  let
+    inherit (config.by) git-secrets;
+  in
   {
-    microvm.vcpu = 1;
-    microvm.mem = 1024 * 4;
+    microvm.vcpu = 2;
+    microvm.mem = 1024 * 1;
 
-    services.nginx = {
-      enable = true;
-      virtualHosts."test" = {
-        locations."/" = {
-          return = "200 '<html><body>It works</body></html>'";
-          extraConfig = ''
-            default_type text/html;
-          '';
+    services.nginx =
+      let
+        destination = "100.91.239.123";
+      in
+      {
+        enable = true;
+        recommendedProxySettings = true;
+        virtualHosts."jellyfin.${git-secrets.foo2berry.domain}" = {
+          forceSSL = false;
+          enableACME = true;
+          acmeRoot = null;
+          locations."/" = {
+            proxyPass = "http://${destination}";
+            proxyWebsockets = true;
+          };
         };
+      };
+
+    age.secrets.cloudflare-key.file = "${inputs.agenix-secrets}/agenix/foo2berry/cloudflare-key.age";
+
+    security.acme = {
+      acceptTerms = true;
+      defaults.email = git-secrets.foo2berry.acme.email;
+      certs."jellyfin.${git-secrets.foo2berry.domain}" = {
+        domain = "jellyfin.${git-secrets.foo2berry.domain}";
+        group = "nginx";
+        dnsProvider = "cloudflare";
+        environmentFile = config.age.secrets.cloudflare-key.path;
       };
     };
   });

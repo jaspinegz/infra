@@ -151,8 +151,8 @@ in
                 target = "/var/lib/tailscale";
                 service.after = [ "shares-tailscale.mount" ];
                 ownership = {
-                  force-user  = "tailscale";
-                  force-group = "tailscale";
+                  force-user  = "root";
+                  force-group = "root";
                   perms       = "0700";
                 };
                 inherit policy;

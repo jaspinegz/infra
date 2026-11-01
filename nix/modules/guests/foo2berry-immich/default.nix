@@ -89,8 +89,8 @@ in
     secrets = config.by.git-secrets;
   in
   {
-    microvm.vcpu = 8;
-    microvm.mem = 1024 * 6 + 1;
+    microvm.vcpu = 4;
+    microvm.mem = 1024 * 3;
 
     microvm.shares = [
       # Immich media storage

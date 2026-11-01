@@ -134,7 +134,7 @@ in
         {
           enable = true;
           recommendedProxySettings = true;
-          virtualHosts."${secrets.fooberry-proxy.subdomain}" = {
+          virtualHosts."${secrets.foo2berry-proxy.domain}" = {
             forceSSL = false;
             enableACME = true;
             acmeRoot = null;
