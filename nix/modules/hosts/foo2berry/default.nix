@@ -66,7 +66,8 @@ in
     }:
 
     let
-      keys = config.by.keys;
+      inherit (config.by) keys git-secrets;
+      localAddress = git-secrets.foo2berry.domain;
     in
     {
       nixpkgs.hostPlatform = "aarch64-darwin";
@@ -110,6 +111,31 @@ in
       users.knownUsers = [ "builder" ];
 
       nix.settings.trusted-users = [ "@admin" "admin" "builder" ];
+
+      services.nginx = {
+        enable = true;
+        streamConfig = ''
+          map $ssl_preread_server_name $name {
+              jellyfin.${localAddress} jellyfin;
+              immich.${localAddress} immich;
+              default immich;
+          }
+
+          upstream jellyfin {
+              server 10.0.3.2:443;
+          }
+
+          upstream immich {
+              server 10.0.3.3:443;
+          }
+
+          server {
+              listen 0.0.0.0:443;
+              proxy_pass $name;
+              ssl_preread on;
+          }
+        '';
+      };
 
       system.stateVersion = 6;
     });
