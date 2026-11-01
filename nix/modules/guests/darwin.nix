@@ -50,6 +50,8 @@ in
           ipAddress = null;
           forwardPorts = [ ];
         };
+        shares = [
+        ];
       };
     in
 
@@ -85,13 +87,7 @@ in
               "virtio-net,unixSocketPath=${vfkit-sock},mac=${vm.networking.macAddress}"
             ];
           };
-          volumes = [
-            #{
-            #  image = "${microvm-home}/rw-store.img";
-            #  mountPoint = "/nix/.rw-store";
-            #  size = 1024 * 32;
-            #}
-          ];
+          volumes = [ ];
           shares = [
             {
               source = "/nix/store";
@@ -113,15 +109,18 @@ in
               proto = "virtiofs";
             }
             {
-              source = "/var/lib/microvms/${hostName}/tailscale";
-              mountPoint = "/var/lib/tailscale";
-              tag = "tailscale";
-              proto = "virtiofs";
-            }
-            {
               source = "/var/lib/microvms/${hostName}/root-home";
               mountPoint = "/root";
               tag = "root-home";
+              proto = "virtiofs";
+            }
+            # For directories where user/group needs to be particular, we need
+            # to bindfs mount due to Virtualization.framework Shared Directory
+            # limitations.
+            {
+              source = "/var/lib/microvms/${hostName}/tailscale";
+              mountPoint = "/shares/tailscale";
+              tag = "tailscale";
               proto = "virtiofs";
             }
             # This is needed to prevent continuous registration of the same ACME account.
@@ -130,36 +129,47 @@ in
               mountPoint = "/shares/acme";
               tag = "acme";
               proto = "virtiofs";
-              socket = "acme.sock";
             }
           ];
-          #writableStoreOverlay = "/nix/.rw-store";
-          # should be ignored
-          #storeDiskType = "squashfs";
           storeOnDisk = lib.mkForce false;
         };
 
-        systemd.services.launch-defaults-bind-mounts = {
-          enable   = true;
-          wantedBy = [ "local-fs.target" ];
-          after    = [ "shares-acme.mount" ];
-          serviceConfig = {
-            User = "root";
-            Type = "forking";
-            ExecStart = pkgs'.writeShellScript "launch-default-bind-mounts.sh" ''
-              mkdir -p /var/lib/acme
-              ${pkgs'.bindfs}/bin/bindfs \
-                --force-user=acme \
-                --force-group=nginx \
-                --perms=0750 \
-                --chown-ignore \
-                --chgrp-ignore \
-                --chmod-ignore \
-                --xattr-none \
-                /shares/acme /var/lib/acme
-            '';
+        by.programs.bindfs = {
+          enable = true;
+          mounts =
+            let
+              policy = {
+                chown = "ignore";
+                chgrp = "ignore";
+                chmod = "ignore";
+                xattr = "none";
+              };
+            in
+            {
+              tailscale = {
+                source = "/shares/tailscale";
+                target = "/var/lib/tailscale";
+                service.after = [ "shares-tailscale.mount" ];
+                ownership = {
+                  force-user  = "tailscale";
+                  force-group = "tailscale";
+                  perms       = "0700";
+                };
+                inherit policy;
+              };
+              acme = {
+                source = "/shares/acme";
+                target = "/var/lib/acme";
+                service.after = [ "shares-acme.mount" ];
+                ownership = {
+                  force-user  = "acme";
+                  force-group = "nginx";
+                  perms       = "0750";
+                };
+                inherit policy;
+              };
+            };
           };
-        };
 
         networking = {
           inherit hostName;
@@ -242,7 +252,6 @@ in
 
         wait -n
       '';
-      #ssh -L 0.0.0.0:3322:127.0.0.1:22 -N root@10.0.3.2
       forward-ports-commands = (builtins.map (f: ''
         ssh -L 0.0.0.0:${toString f.sourcePort}:127.0.0.1:${toString f.targetPort} -N root@${vm.networking.ipAddress} &
       '') vm.networking.forwardPorts);

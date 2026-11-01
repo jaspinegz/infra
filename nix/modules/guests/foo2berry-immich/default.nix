@@ -10,14 +10,14 @@ let
   hostName = "foo2berry-vm-immich";
 
   immich_port = 8903;
-  immich_media = "/data/immich/media";
-  immich_db = "/data/immich/db";
-  immich_external = "/data/immich/external";
+  immich-media    = "/data/immich/media";
+  immich-db       = "/data/immich/db";
+  immich-external = "/data/immich/external";
 
   mountPoints = {
-    immich = "/shares/immich";
-    immich_external = "/shares/external";
-    postgresql = "/shares/postgresql";
+    immich          = "/shares/immich-media";
+    postgresql      = "/shares/immich-db";
+    immich-external = "/shares/immich-external";
   };
 in
 {
@@ -31,9 +31,9 @@ in
     {
       foo2berry-disk.directories.data = {
         ensureDirectories = [
-          "${immich_media}        root staff 770"
-          "${immich_db}           root staff 770"
-          "${immich_external}     root staff 770"
+          "${immich-media}    admin wheel 770"
+          "${immich-db}       admin wheel 770"
+          "${immich-external} admin wheel 770"
         ];
       };
     });
@@ -95,7 +95,7 @@ in
     microvm.shares = [
       # Immich media storage
       {
-        source = immich_media;
+        source = immich-media;
         mountPoint = mountPoints.immich;
         tag = "immich-media";
         proto = "virtiofs";
@@ -103,7 +103,7 @@ in
       }
       # PostgreSQL database storage
       {
-        source = immich_db;
+        source = immich-db;
         mountPoint = mountPoints.postgresql;
         tag = "immich-db";
         proto = "virtiofs";
@@ -111,8 +111,8 @@ in
       }
       # Immich external media libraries
       {
-        source = immich_external;
-        mountPoint = mountPoints.immich_external;
+        source = immich-external;
+        mountPoint = mountPoints.immich-external;
         tag = "immich-external";
         proto = "virtiofs";
         socket = "immich-external.sock";
@@ -132,48 +132,52 @@ in
     # permission for their execution directories, and many other services need
     # it as well (postgresql to manage its own database directory). Setup a
     # bindfs mount for the relevant directories to work around this.
-    systemd.services.launch-immich-bind-mounts = {
-      enable   = true;
-      wantedBy = [ "local-fs.target" ];
-      after    = [ "shares-postgresql.mount" "shares-immich.mount" ];
-      serviceConfig = {
-        User = "root";
-        Type = "forking";
-        ExecStart = pkgs.writeShellScript "launch-immich-bind-mounts.sh" ''
-          mkdir -p /var/lib/postgresql
-          ${pkgs.bindfs}/bin/bindfs \
-            --force-user=postgres \
-            --force-group=postgres \
-            --perms=0700 \
-            --chown-ignore \
-            --chgrp-ignore \
-            --chmod-ignore \
-            --xattr-none \
-            /shares/postgresql /var/lib/postgresql
-
-          mkdir -p /var/lib/immich
-          ${pkgs.bindfs}/bin/bindfs \
-            --force-user=immich \
-            --force-group=immich \
-            --perms=0700 \
-            --chown-ignore \
-            --chgrp-ignore \
-            --chmod-ignore \
-            --xattr-none \
-            /shares/immich /var/lib/immich
-
-          mkdir -p /media
-          ${pkgs.bindfs}/bin/bindfs \
-            --force-user=immich \
-            --force-group=immich \
-            --perms=0700 \
-            --chown-ignore \
-            --chgrp-ignore \
-            --chmod-ignore \
-            --xattr-none \
-            /shares/external /media
-        '';
-      };
+    by.programs.bindfs = {
+      enable = true;
+      mounts =
+        let
+          policy = {
+            chown = "ignore";
+            chgrp = "ignore";
+            chmod = "ignore";
+            xattr = "none";
+          };
+        in
+        {
+          postgresql = {
+            source = "/shares/immich-db";
+            target = "/var/lib/postgresql";
+            service.after = [ "shares-postgresql.mount" ];
+            ownership = {
+              force-user  = "postgres";
+              force-group = "postgres";
+              perms       = "0700";
+            };
+            inherit policy;
+          };
+          immich = {
+            source = "/shares/immich-media";
+            target = "/var/lib/immich";
+            service.after = [ "shares-immich.mount" ];
+            ownership = {
+              force-user  = "immich";
+              force-group = "immich";
+              perms       = "0700";
+            };
+            inherit policy;
+          };
+          external = {
+            source = "/shares/immich-external";
+            target = "/media";
+            service.after = [ "shares-external.mount" ];
+            ownership = {
+              force-user  = "immich";
+              force-group = "immich";
+              perms       = "0700";
+            };
+            inherit policy;
+          };
+        };
     };
 
     environment.systemPackages = with pkgs; [
