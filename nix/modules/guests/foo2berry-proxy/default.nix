@@ -52,21 +52,59 @@ in
     microvm.vcpu = 2;
     microvm.mem = 1024 * 1;
 
+    microvm.shares = [
+      # SSL certificates
+      {
+        source = "/etc/ssl/certs";
+        mountPoint = "/shares/certs";
+        tag = "shares-certs";
+        proto = "virtiofs";
+      }
+    ];
+
+    by.programs.bindfs = {
+      enable = true;
+      mounts.certs = {
+        source = "/shares/certs";
+        target = "/etc/ssl/certs";
+        ownership = {
+          force-user  = "root";
+          force-group = "nginx";
+          perms       = "0750";
+        };
+        policy = {
+          chown = "ignore";
+          chgrp = "ignore";
+          chmod = "ignore";
+        };
+      };
+    };
+
     services.nginx =
       let
         destination = "100.91.239.123";
+        tailscaleAddress = git-secrets.hosts.foo2berry-vm-proxy.ssh.hostName;
+        localAddress = "jellyfin.${git-secrets.foo2berry.domain}";
+
+        locations."/" = {
+          proxyPass = "http://${destination}";
+          proxyWebsockets = true;
+        };
       in
       {
         enable = true;
         recommendedProxySettings = true;
-        virtualHosts."jellyfin.${git-secrets.foo2berry.domain}" = {
-          forceSSL = false;
+        virtualHosts."${tailscaleAddress}" = {
+          forceSSL = true;
+          sslCertificate = "/etc/ssl/certs/${tailscaleAddress}.crt";
+          sslCertificateKey = "/etc/ssl/certs/${tailscaleAddress}.key";
+          inherit locations;
+        };
+        virtualHosts."${localAddress}" = {
+          forceSSL = true;
           enableACME = true;
           acmeRoot = null;
-          locations."/" = {
-            proxyPass = "http://${destination}";
-            proxyWebsockets = true;
-          };
+          inherit locations;
         };
       };
 
@@ -82,5 +120,11 @@ in
         environmentFile = config.age.secrets.cloudflare-key.path;
       };
     };
+
+    networking.firewall.allowedTCPPorts = [
+      22
+      80
+      443
+    ];
   });
 }

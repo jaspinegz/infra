@@ -177,7 +177,9 @@ in
             enable = lib.mkDefault true;
             allowPing = lib.mkDefault true;
             allowedTCPPorts = [ 22 ];
+            checkReversePath = "loose";
           };
+          nftables.enable = true;
         };
 
         nix.nixPath = [

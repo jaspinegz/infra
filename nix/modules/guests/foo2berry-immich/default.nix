@@ -120,7 +120,7 @@ in
       # SSL certificates
       {
         source = "/etc/ssl/certs";
-        mountPoint = "/etc/ssl/certs";
+        mountPoint = "/shares/certs";
         tag = "ssl-certs";
         proto = "virtiofs";
         socket = "ssl-certs.sock";
@@ -144,6 +144,16 @@ in
           };
         in
         {
+          certs = {
+            source = "/shares/certs";
+            target = "/etc/ssl/certs";
+            ownership = {
+              force-user  = "root";
+              force-group = "nginx";
+              perms       = "0750";
+            };
+            inherit policy;
+          };
           postgresql = {
             source = "/shares/immich-db";
             target = "/var/lib/postgresql";
