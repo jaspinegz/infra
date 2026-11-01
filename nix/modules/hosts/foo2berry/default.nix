@@ -68,6 +68,8 @@ in
     let
       inherit (config.by) keys git-secrets;
       localAddress = git-secrets.foo2berry.domain;
+
+      nginx' = pkgs.nginx.override { withStream = true; };
     in
     {
       nixpkgs.hostPlatform = "aarch64-darwin";
@@ -82,8 +84,6 @@ in
 
         autoMigrate = true;
       };
-
-      environment.systemPackages = [ ];
 
       system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
@@ -112,9 +112,17 @@ in
 
       nix.settings.trusted-users = [ "@admin" "admin" "builder" ];
 
-      services.nginx = {
-        enable = true;
-        streamConfig = ''
+      environment.systemPackages = with pkgs; [ nginx' ];
+
+      environment.etc."nginx/conf/nginx.conf".text = ''
+        daemon off;
+        worker_processes auto;
+
+        events {
+          worker_connections  1024;
+        }
+
+        stream {
           map $ssl_preread_server_name $name {
               jellyfin.${localAddress} jellyfin;
               immich.${localAddress} immich;
@@ -134,7 +142,39 @@ in
               proxy_pass $name;
               ssl_preread on;
           }
-        '';
+        }
+      '';
+
+      launchd = {
+        daemons = {
+          nginx = {
+            script = ''
+              #!${pkgs.bash}/bin/bash
+              if ! test -e /etc/nginx; then
+                  mkdir -p /etc/nginx
+                  cp -R ${nginx'}/conf/* /etc/nginx/conf/
+              fi
+
+              if ! test -e /etc/nginx/vhosts; then
+                  mkdir -p /etc/nginx/vhosts
+              fi
+
+              if ! test -e /var/log/nginx; then
+                mkdir /var/log/nginx
+              fi
+
+              ${nginx'}/bin/nginx -c /etc/nginx/conf/nginx.conf
+              ${nginx'}/bin/nginx -s reload
+            '';
+            serviceConfig = {
+              RunAtLoad = true;
+              KeepAlive = true;
+              EnableTransactions = true;
+              StandardOutPath = "/var/log/nginx.launchd.log";
+              StandardErrorPath = "/var/log/nginx.launchd.log";
+            };
+          };
+        };
       };
 
       system.stateVersion = 6;
