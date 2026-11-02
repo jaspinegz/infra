@@ -23,7 +23,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-qHw2XCUb3Ruot8UxdyUsxIIDjj4giW8rQ/3LpmzZfmE=",
+        "narHash": "sha256-12AK4VQStQuzeXAIP3zWyZtvstYSnP+M/+F98SgUW3Q=",
         "path": "./agenix-secrets",
         "type": "path"
       },
@@ -790,7 +790,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-/eQBDlWUWMQqR9ctYRABZMjMxhQQvNw02jiyY0yqTlc=",
+        "narHash": "sha256-78kN4397qLSkvp8IpNE/XJKzaRHqXTJXB2jdpE93COc=",
         "path": "./vendor/mandoc",
         "type": "path"
       },
@@ -873,7 +873,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-hfrRwxtHW9N+r/Lm2PENytTs+T4kTzsY8l70xcz0JHI=",
+        "narHash": "sha256-bn45r6ry064KM6lJnY/oEdid38eejAdqOR/d3Hw6D2c=",
         "path": "./vendor/neoforge-1-21-1",
         "type": "path"
       },
@@ -1076,7 +1076,7 @@
     "nix-time": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-CmwZKPlhcySy0lxLyW/c7exgDb4evrzFyRrbERPAdDY=",
+        "narHash": "sha256-B3hdQtg/9/DFeYxl3SEjA5qqmKBmFnk6yBU3GlaH23k=",
         "path": "./vendor/flockenzeit",
         "type": "path"
       },
@@ -1202,17 +1202,17 @@
     },
     "nixpkgs-immich": {
       "locked": {
-        "lastModified": 1772585379,
-        "narHash": "sha256-zomLtA51H/qXAcjczveQFXPi/GuJUkPdpDeyu5bGI4M=",
+        "lastModified": 1793540411,
+        "narHash": "sha256-fiPJ88izTVucjeo2EQ3jk4aWmLg03I1D4vxnX2QjEgE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0fd2db475afdde93c9e4b1625aafb8eb41b99807",
+        "rev": "0bb2eedc20e4739f29e8045034f2828ad7054f8f",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0fd2db475afdde93c9e4b1625aafb8eb41b99807",
+        "rev": "0bb2eedc20e4739f29e8045034f2828ad7054f8f",
         "type": "github"
       }
     },
@@ -2063,7 +2063,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-8RSR6bwh8L6pcyQC1fvU2ooDF9wJ+7nlcv6AOjgt+Qs=",
+        "narHash": "sha256-Ol7GfuqSsH1T4isIAK6tM9/ghI4e9yKZQfvepXFkXNg=",
         "path": "./vendor/weirdfish-server",
         "type": "path"
       },
