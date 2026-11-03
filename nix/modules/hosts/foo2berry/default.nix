@@ -133,21 +133,30 @@ in
         in
         {
           backups = {
-            foo2berry-data-immich = mkBackup {
-              paths = [ "/data/immich" ];
-              pruneOpts = [
-                # Limit ForgetGroup to this backup
-                "--path=/data/immich"
-                # Set keep parameters
-                "--keep-daily=8"
-                "--keep-weekly=8"
-                "--keep-monthly=6"
-              ];
-              timerConfig = {
-                # 6 AM daily
-                Hour = 6; Minute = 0;
+            foo2berry-data-immich =
+              let
+                paths = [ "/data/immich" ];
+                tag = "foo2berry-immich";
+              in
+              mkBackup {
+                inherit paths;
+                extraBackupArgs = [
+                  # Decorate with tag for pruning
+                  "--tag=${tag}"
+                ];
+                pruneOpts = [
+                  # Limit ForgetGroup to this backup
+                  "--tag=${tag}"
+                  # Set keep parameters
+                  "--keep-daily=8"
+                  "--keep-weekly=8"
+                  "--keep-monthly=6"
+                ];
+                timerConfig = {
+                  # 6 AM daily
+                  Hour = 6; Minute = 0;
+                };
               };
-            };
           };
         };
 
