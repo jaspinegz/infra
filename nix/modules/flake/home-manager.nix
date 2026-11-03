@@ -18,7 +18,7 @@ in
     let
       inherit (_classArgs) modules;
       flat = lib.lists.flatten modules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
       homeManagerAspects = builtins.filter (aspect: aspect.class == "home-manager") aspects;
 
       cfg = config.by.presets.home-manager;
@@ -45,7 +45,7 @@ in
           home.stateVersion = "25.05";
           programs.home-manager.enable = true;
         };
-        home-manager.sharedModules = builtins.map (aspect: aspect._module) homeManagerAspects;
+        home-manager.sharedModules = builtins.map (aspect: aspect.module) homeManagerAspects;
       };
     });
 
@@ -60,7 +60,7 @@ in
     let
       inherit (_classArgs) modules;
       flat = lib.lists.flatten modules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
       homeManagerAspects = builtins.filter (aspect: aspect.class == "home-manager") aspects;
 
       cfg = config.by.presets.home-manager;
@@ -87,7 +87,7 @@ in
           home.stateVersion = "25.05";
           programs.home-manager.enable = true;
         };
-        home-manager.sharedModules = builtins.map (aspect: aspect._module) homeManagerAspects;
+        home-manager.sharedModules = builtins.map (aspect: aspect.module) homeManagerAspects;
       };
     });
 }

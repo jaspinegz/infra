@@ -22,7 +22,7 @@ let
   
     let
       flat = lib.lists.flatten modules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
       nixosAspects = builtins.filter (a: a.class == "nixos") aspects;
       baseModules = [
         {
@@ -36,7 +36,7 @@ let
     in
       inputs.nixos-raspberrypi.lib.nixosSystem {
         inherit system;
-        modules = baseModules ++ nixosModules ++ (builtins.map (aspect: aspect._module) nixosAspects);
+        modules = baseModules ++ nixosModules ++ (builtins.map (aspect: aspect.module) nixosAspects);
         specialArgs = specialArgs // { _classArgs = args; };
       };
 in

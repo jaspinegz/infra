@@ -1,0 +1,62 @@
+{
+  inputs,
+  lib,
+  config,
+  ...
+}:
+
+let
+  lib' = config.flake.lib;
+in
+{
+  config.flake.lib.v2 = {
+    # an aspect can be:
+    # - a function (module definition), or;
+    # - an attrset of aspect arguments.
+    types.aspect = opts:
+      let
+        evaluated = lib.evalModules {
+          modules = [
+            {
+              options = {
+                exports = lib.mkOption {
+                  type = lib.types.attrsOf lib.types.raw;
+                  default = { };
+                  description = "Export these fields to other flake modules.";
+                };
+                tags = lib.mkOption {
+                  type = lib.types.listOf lib'.types.tag;
+                  default = [ ];
+                  description = "A list of tags to describe this module.";
+                };
+                class = lib.mkOption {
+                  type = lib.types.str;
+                  description = "A module class.";
+                };
+                module = lib.mkOption {
+                  type = lib.types.deferredModule;
+                  description = "A module definition.";
+                };
+              };
+            }
+            opts
+          ];
+        };
+      in
+      {
+        _type = "v2__aspect";
+        inherit (evaluated.config) exports tags class module;
+      };
+
+      generic.mkAspect = opts:
+        lib'.v2.types.aspect (opts // { class = "generic"; });
+      nixos.mkAspect = opts:
+        lib'.v2.types.aspect (opts // { class = "nixos"; });
+      darwin.mkAspect = opts:
+        lib'.v2.types.aspect (opts // { class = "darwin"; });
+      home-manager.mkAspect = opts:
+        lib'.v2.types.aspect (opts // { class = "home-manager"; });
+      android.mkAspect = opts:
+        lib'.v2.types.aspect (opts // { class = "android"; });
+    };
+}

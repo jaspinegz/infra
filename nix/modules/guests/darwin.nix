@@ -23,7 +23,7 @@ in
 
     let
       flat = lib.lists.flatten extraModules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
 
       baseAspects = with flake.modules; lib.lists.flatten [
         (with flake.tags; flake.lib.use [
@@ -230,7 +230,7 @@ in
       modules =
         [ primaryModule ]
         ++ nixosModules
-        ++ (builtins.map (aspect: aspect._module) (nixosAspects));
+        ++ (builtins.map (aspect: aspect.module) (nixosAspects));
 
       microvm = inputs.nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";

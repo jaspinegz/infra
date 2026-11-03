@@ -9,6 +9,8 @@
 let
   inherit (args.config) flake;
   inherit (args.config.by) keys;
+
+  hostName = "foo2berry";
 in
 {
   flake.darwinConfigurations.foo2berry = inputs.self.lib.mkDarwin rec {
@@ -113,6 +115,41 @@ in
       nix.settings.trusted-users = [ "@admin" "admin" "builder" ];
 
       environment.systemPackages = with pkgs; [ nginx' ];
+
+      age.secrets = {
+        restic-password.file = "${inputs.agenix-secrets}/agenix/${hostName}/restic-password.age";
+        restic-envvars.file = "${inputs.agenix-secrets}/agenix/${hostName}/restic-envvars.age";
+      };
+
+      services.restic =
+        let
+          mkBackup = opts: {
+            initialize = true;
+            repository = "s3:s3.eu-central-1.s4.mega.io/restic-foo2berry-data";
+            passwordFile = config.age.secrets.restic-password.path;
+            environmentFile = config.age.secrets.restic-envvars.path;
+            progressFps = 0.5;
+          } // opts;
+        in
+        {
+          backups = {
+            foo2berry-data-immich = mkBackup {
+              paths = [ "/data/immich" ];
+              pruneOpts = [
+                # Limit ForgetGroup to this backup
+                "--path=/data/immich"
+                # Set keep parameters
+                "--keep-daily=8"
+                "--keep-weekly=8"
+                "--keep-monthly=6"
+              ];
+              timerConfig = {
+                # 6 AM daily
+                Hour = 6; Minute = 0;
+              };
+            };
+          };
+        };
 
       environment.etc."nginx/conf/nginx.conf".text = ''
         daemon off;

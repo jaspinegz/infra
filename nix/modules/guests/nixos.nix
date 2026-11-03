@@ -84,7 +84,7 @@ in
 
     let
       flat = lib.lists.flatten extraModules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
 
       baseAspects = with flake.modules; lib.lists.flatten [
         (with flake.tags; flake.lib.use [
@@ -156,7 +156,7 @@ in
           pkgs = pkgs';
           specialArgs = specialArgs // { inherit inputs; };
           extraModules = lib.lists.unique
-            (nixosModules ++ (builtins.map (aspect: aspect._module) (nixosAspects)));
+            (nixosModules ++ (builtins.map (aspect: aspect.module) (nixosAspects)));
           config = { config, ... }: {
             microvm.hypervisor = lib.mkDefault "cloud-hypervisor";
             system.stateVersion = lib.mkDefault "24.11";

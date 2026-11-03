@@ -1,29 +1,31 @@
 {
   inputs,
+  lib,
   config,
   ...
 }:
 
 let
-  inherit (config.flake) lib;
+  lib' = config.flake.lib;
 in
 
 with lib;
 {
+  flake.lib.types.tag = lib.mkOptionType {
+    name = "tag";
+  };
+
   flake.tags = {
-    flake-default = mkTag "flake-default";
-
-    hosts = mkTag "hosts";
-
-    nixos-base         = mkTag "nixos-base";
-    nixos-desktop      = mkTag "nixos-desktop";
-    nixos-workstation  = mkTag "nixos-workstation";
-    nixos-privileged   = mkTag "nixos-privileged";
-    darwin-base        = mkTag "darwin-base";
-    darwin-desktop     = mkTag "darwin-desktop";
-    darwin-workstation = mkTag "darwin-workstation";
-    darwin-privileged  = mkTag "darwin-privileged";
-
-    raspberry-pi = mkTag "raspberry-pi";
+    darwin-base        = lib'.mkTag "darwin-base";
+    darwin-desktop     = lib'.mkTag "darwin-desktop";
+    darwin-privileged  = lib'.mkTag "darwin-privileged";
+    darwin-workstation = lib'.mkTag "darwin-workstation";
+    flake-default      = lib'.mkTag "flake-default";
+    hosts              = lib'.mkTag "hosts";
+    nixos-base         = lib'.mkTag "nixos-base";
+    nixos-desktop      = lib'.mkTag "nixos-desktop";
+    nixos-privileged   = lib'.mkTag "nixos-privileged";
+    nixos-workstation  = lib'.mkTag "nixos-workstation";
+    raspberry-pi       = lib'.mkTag "raspberry-pi";
   };
 }

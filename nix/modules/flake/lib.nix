@@ -26,9 +26,6 @@ in
   options.flake.lib = lib.mkOption { type = lib.types.attrsOf lib.types.unspecified; };
 
   config.flake.lib = {
-    #mkNixOS = args: inputs.nixpkgs.lib.nixosSystem args;
-    #mkDarwin = args: inputs.nix-darwin.lib.darwinSystem args;
-
     mkTag = tagName: {
       _type = "tag";
       name = tagName;
@@ -40,13 +37,13 @@ in
         tags ? [],
       } @args:
 
-      (module: (args // { _type = "aspect"; _module = module; }));
+      (module: (args // { _type = "v1__aspect"; module = module; }));
 
     use = useTags: lib.pipe flake.modules [
       (builtins.attrValues)
       (builtins.map builtins.attrValues)
       (lib.lists.flatten)
-      (builtins.filter (v: (v ? _type) && (v._type == "aspect")))
+      (builtins.filter (v: (v ? _type) && (v._type == "v1__aspect" || v._type == "v2__aspect")))
       (builtins.filter (v: builtins.any (t: lib.lists.elem t useTags) v.tags))
     ];
 
@@ -71,14 +68,18 @@ in
 
       let
         flat = lib.lists.flatten modules;
-        aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+        aspects = builtins.filter (a:
+          builtins.isAttrs a &&
+          a ? "_type" &&
+          (a._type == "v1__aspect" || a._type == "v2__aspect")
+        ) flat;
         nixosAspects = builtins.filter (a: a.class == "nixos") aspects;
         nixosModules = lib.lists.subtractLists aspects flat;
       in
         inputs.nixpkgs.lib.nixosSystem {
           inherit system;
           modules = lib.lists.unique
-            (nixosModules ++ (builtins.map (aspect: aspect._module) nixosAspects));
+            (nixosModules ++ (builtins.map (aspect: aspect.module) nixosAspects));
           specialArgs = specialArgs // { _classArgs = args; };
         };
 
@@ -91,14 +92,18 @@ in
 
       let
         flat = lib.lists.flatten modules;
-        aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+        aspects = builtins.filter (a:
+          builtins.isAttrs a &&
+          a ? "_type" &&
+          (a._type == "v1__aspect" || a._type == "v2__aspect")
+        ) flat;
         darwinAspects = builtins.filter (a: a.class == "darwin") aspects;
         darwinModules = lib.lists.subtractLists aspects flat;
       in
         inputs.nix-darwin.lib.darwinSystem {
           inherit system;
           modules = lib.lists.unique
-            (darwinModules ++ (builtins.map (aspect: aspect._module) darwinAspects));
+            (darwinModules ++ (builtins.map (aspect: aspect.module) darwinAspects));
           specialArgs = specialArgs // { _classArgs = args; };
         };
 
@@ -109,12 +114,16 @@ in
 
       let
         flat = lib.lists.flatten modules;
-        aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "aspect") flat;
+        aspects = builtins.filter (a:
+          builtins.isAttrs a &&
+          a ? "_type" &&
+          (a._type == "v1__aspect" || a._type == "v2__aspect")
+        ) flat;
         androidAspects = builtins.filter (a: a.class == "android") aspects;
         robotnixModules = lib.lists.subtractLists aspects flat;
       in
         inputs.robotnix.lib.robotnixSystem {
-          imports = robotnixModules ++ (builtins.map (aspect: aspect._module) androidAspects);
+          imports = robotnixModules ++ (builtins.map (aspect: aspect.module) androidAspects);
         };
   };
 }
