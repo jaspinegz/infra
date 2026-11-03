@@ -50,4 +50,6 @@ with keys.ssh.hosts;
   # foo2berry
   "agenix/foo2berry/foo2berry-data-key.age".publicKeys = (withDefault foo2berry.keys);
   "agenix/foo2berry/cloudflare-key.age".publicKeys     = (withDefault foo2berry-vm-immich.keys ++ foo2berry-vm-proxy.keys);
+  "agenix/foo2berry/restic-password.age".publicKeys    = (withDefault foo2berry.keys);
+  "agenix/foo2berry/restic-envvars.age".publicKeys     = (withDefault foo2berry.keys);
 }
