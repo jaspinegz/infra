@@ -52,7 +52,6 @@ in
       nixos.vx-jupiter
       nixos.vm-gos-update-server
       # Services
-      nixos.ollama
       nixos.hyperberry-jenkins
       # Packages
       nixos.packages-android
@@ -149,93 +148,122 @@ in
         restic-envvars.file = "${inputs.agenix-secrets}/agenix/${hostName}/restic-envvars.age";
       };
 
-      by.restic.enable = true;
-      by.restic.defaults = {
-        initialize = true;
-        pruneOpts = [
-          "--keep-daily=2"
-          "--keep-weekly=2"
-        ];
-        timerConfig = {
-          OnCalendar = "*-*-* 06:00:00";
-          Persistent = true;
+      services.restic =
+        let
+          defaults = {
+            initialize = true;
+            timerConfig = {
+              OnCalendar = "*-*-* 06:00:00";
+              Persistent = true;
+            };
+            repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-data";
+            passwordFile = config.age.secrets.restic-password.path;
+            environmentFile = config.age.secrets.restic-envvars.path;
+            progressFps = 0.5;
+          };
+          mkBackup = opts: defaults // opts;
+        in
+        {
+          backups = {
+            hyperberry-media-photos = mkBackup {
+              paths = [ "/media/photos" ];
+              repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-media";
+              pruneOpts = [
+                "--path=/media/photos"
+                "--keep-daily=8"
+                "--keep-weekly=8"
+                "--keep-monthly=6"
+              ];
+              timerConfig.OnCalendar = "*-*-* 06:00:00";
+            };
+            hyperberry-data-immich = mkBackup {
+              paths = [
+                "/data/immich"
+                "/data/immich-db"
+              ];
+              pruneOpts = [
+                "--path=/data/immich"
+                "--path=/data/immich-db"
+                "--keep-daily=8"
+                "--keep-weekly=8"
+                "--keep-monthly=6"
+              ];
+              timerConfig.OnCalendar = "*-*-* 06:15:00";
+            };
+            hyperberry-data-jellyfin = mkBackup {
+              paths = [
+                "/data/jellyfin-data"
+              ];
+              pruneOpts = [
+                "--path=/data/jellyfin-data"
+                "--keep-daily=3"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 06:35:00";
+            };
+            hyperberry-data-openwebui = mkBackup {
+              paths = [
+                "/data/openwebui"
+              ];
+              pruneOpts = [
+                "--path=/data/openwebui"
+                "--keep-daily=3"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 06:45:00";
+            };
+            hyperberry-data-mc-slime = mkBackup {
+              paths = [
+                "/data/minecraft-slime"
+              ];
+              pruneOpts = [
+                "--path=/data/minecraft-slime"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 07:00:00";
+            };
+            hyperberry-data-mc-wg-0 = mkBackup {
+              paths = [
+                "/data/minecraft-wg-0"
+              ];
+              pruneOpts = [
+                "--path=/data/minecraft-wg-0"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 07:14:00";
+            };
+            hyperberry-data-mc-leedlemon = mkBackup {
+              paths = [
+                "/data/minecraft-leedlemon"
+              ];
+              pruneOpts = [
+                "--path=/data/minecraft-leedlemon"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 07:16:00";
+            };
+            hyperberry-data-teamspeak = mkBackup {
+              paths = [
+                "/data/teamspeak"
+              ];
+              pruneOpts = [
+                "--path=/data/teamspeak"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 07:30:00";
+            };
+            hyperberry-data-trilium = mkBackup {
+              paths = [
+                "/data/trilium-data"
+              ];
+              pruneOpts = [
+                "--path=/data/trilium-data"
+                "--keep-weekly=3"
+              ];
+              timerConfig.OnCalendar = "*-*-* 07:35:00";
+            };
+          };
         };
-        repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-data";
-        passwordFile = config.age.secrets.restic-password.path;
-        environmentFile = config.age.secrets.restic-envvars.path;
-        progressFps = 0.5;
-      };
-      # TODO: WARNING: pruneOpts are currently global
-      by.restic.backups = {
-        hyperberry-media-photos = {
-          paths = [ "/media/photos" ];
-          repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-media";
-          timerConfig.OnCalendar = "*-*-* 06:00:00";
-        };
-        hyperberry-media-content = {
-          paths = [ "/media/content" ];
-          repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-media";
-          timerConfig.OnCalendar = "*-*-* 06:05:00";
-        };
-        hyperberry-data-immich = {
-          paths = [
-            "/data/immich"
-            "/data/immich-db"
-          ];
-          timerConfig.OnCalendar = "*-*-* 06:15:00";
-        };
-        hyperberry-data-jellyfin = {
-          paths = [
-            "/data/jellyfin-data"
-          ];
-          timerConfig.OnCalendar = "*-*-* 06:35:00";
-        };
-        hyperberry-data-openwebui = {
-          paths = [
-            "/data/openwebui"
-          ];
-          timerConfig.OnCalendar = "*-*-* 06:45:00";
-        };
-        hyperberry-data-mc-slime = {
-          paths = [
-            "/data/minecraft-slime"
-          ];
-          timerConfig.OnCalendar = "*-*-* 07:00:00";
-        };
-        hyperberry-data-mc-wg-0 = {
-          paths = [
-            "/data/minecraft-wg-0"
-          ];
-          timerConfig.OnCalendar = "*-*-* 07:14:00";
-        };
-        hyperberry-data-mc-leedlemon-daily = {
-          paths = [
-            "/data/minecraft-leedlemon"
-          ];
-          timerConfig.OnCalendar = "*-*-* 07:16:00";
-        };
-        hyperberry-data-mc-leedlemon-hourly = {
-          paths = [
-            "/data/minecraft-leedlemon"
-          ];
-          pruneOpts = [
-            "--keep-last=24"
-          ];
-          timerConfig.OnCalendar = "*-*-* *:00:00";
-        };
-        hyperberry-data-teamspeak = {
-          paths = [
-            "/data/teamspeak"
-          ];
-          timerConfig.OnCalendar = "*-*-* 07:30:00";
-        };
-        hyperberry-data-trilium = {
-          paths = [
-            "/data/trilium-data"
-          ];
-          timerConfig.OnCalendar = "*-*-* 07:35:00";
-        };
-      };
 
       users.users.jaspine = {
         isNormalUser = true;
