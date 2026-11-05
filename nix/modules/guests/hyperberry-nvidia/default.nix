@@ -8,6 +8,7 @@
 
 let
   inherit (args.config) flake;
+  inherit (args.config.by) keys;
 
   hostName = "vm-nvidia";
   dataDir = "/data/nvidia";
@@ -16,6 +17,18 @@ let
   guestModules = [
     ## 3rd party modules
     inputs.agenix.nixosModules.default
+    ## Extra SSH keys
+    {
+      by.presets.authorized-keys = {
+        groups = [
+          {
+            keys = keys.ssh.friends.natter.paths;
+            users = [ "root" ];
+          }
+        ];
+      };
+    }
+    # Main module
     ({
       config,
       pkgs,
