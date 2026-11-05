@@ -214,14 +214,14 @@ in
         fileSystems."/nix/store".neededForBoot = true;
         fileSystems."/var/lib/ssh-host-keys".neededForBoot = true;
 
-        age.secrets.tailscale-auth-key = lib.mkIf (vm.tailscale.enable && vm.tailscale.autologin) {
+        age.secrets.tailscale-auth-key = lib.mkIf (vm.tailscale.enable && vm.tailscale.autologin.enable) {
           file = "${inputs.agenix-secrets}/agenix/tailscale/guests/${hostName}.age";
           mode = "0440";
         };
 
         services.tailscale = lib.mkIf (vm.tailscale.enable) {
           enable = true;
-          authKeyFile = lib.mkIf (vm.tailscale.autologin) config.age.secrets.tailscale-auth-key.path;
+          authKeyFile = lib.mkIf (vm.tailscale.autologin.enable) config.age.secrets.tailscale-auth-key.path;
         };
 
         system.stateVersion = lib.mkDefault "24.11";

@@ -5,9 +5,9 @@
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.url = "github:ryantm/agenix";
     #awww.url = "git+https://codeberg.org/LGFae/awww";
-    dankMaterialShell.inputs.dgop.follows = "dgop";
-    dankMaterialShell.inputs.nixpkgs.follows = "nixpkgs";
-    dankMaterialShell.url = "github:AvengeMedia/DankMaterialShell";
+    #dankMaterialShell.inputs.dgop.follows = "dgop";
+    #dankMaterialShell.inputs.nixpkgs.follows = "nixpkgs";
+    #dankMaterialShell.url = "github:AvengeMedia/DankMaterialShell";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
     deploy-rs.url = "github:jaspinegz/deploy-rs/dcurgz/add-skip-offline";
     dgop.inputs.nixpkgs.follows = "nixpkgs";

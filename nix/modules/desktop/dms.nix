@@ -17,17 +17,17 @@ in
 
     {
       imports = [
-        inputs.dankMaterialShell.homeModules.dank-material-shell
-        inputs.dankMaterialShell.homeModules.niri
+        #inputs.dankMaterialShell.homeModules.dank-material-shell
+        #inputs.dankMaterialShell.homeModules.niri
       ];
 
-      programs.dankMaterialShell = {
-        enable = true;
-        settings = builtins.fromJSON (builtins.readFile ./dms.settings.json);
-        niri = {
-          enableKeybinds = true;
-          enableSpawn = true;
-        };
-      };
+      #programs.dankMaterialShell = {
+      #  enable = true;
+      #  settings = builtins.fromJSON (builtins.readFile ./dms.settings.json);
+      #  niri = {
+      #    enableKeybinds = true;
+      #    enableSpawn = true;
+      #  };
+      #};
     });
 }

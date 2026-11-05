@@ -310,26 +310,40 @@ in
         restic-envvars.file = "${inputs.agenix-secrets}/agenix/${hostName}/restic-envvars.age";
       };
 
-      by.restic.enable = true;
-      by.restic.defaults = {
-        initialize = true;
-        pruneOpts = [
-          "--keep-monthly=28"
-        ];
-        timerConfig = {
-          OnCalendar = "*-*-* 06:00:00";
-          Persistent = true;
-        };
-        repository = "s3:s3.eu-central-1.s4.mega.io/restic-git.weirdfi.sh";
-        passwordFile = config.age.secrets.restic-password.path;
-        environmentFile = config.age.secrets.restic-envvars.path;
-        progressFps = 0.5;
-      };
-      # TODO: WARNING: pruneOpts are currently global
-      by.restic.backups = {
-        git-weirdfish = {
-          paths = [ "/data/git" ];
-        };
+      services.restic =
+        let
+          defaults = {
+            initialize = true;
+            timerConfig = {
+              OnCalendar = "*-*-* 06:00:00";
+              Persistent = true;
+            };
+            repository = "s3:s3.eu-central-1.s4.mega.io/restic-git.weirdfi.sh";
+            passwordFile = config.age.secrets.restic-password.path;
+            environmentFile = config.age.secrets.restic-envvars.path;
+            progressFps = 0.5;
+          };
+          mkBackup = opts: defaults // opts;
+        in
+        {
+          backups = {
+            git-weirdfish = 
+              let
+                paths = [ "/data/git" ];
+                tag   = "weirdfish-data-git";
+              in
+              mkBackup {
+                inherit paths;
+                extraBackupArgs = [
+                  "--tag=${tag}"
+                ];
+                pruneOpts = [
+                  "--tag=${tag}"
+                  "--keep-daily=28"
+                  "--keep-monthly=12"
+                ];
+              };
+          };
       };
 
       system.stateVersion = "24.05";
@@ -338,7 +352,7 @@ in
     flake.deploy.nodes.weirdfish-cax11-4gb = {
       hostname = "weirdfi.sh";
       sshUser = "root";
-      remoteBuild = true;
+      remoteBuild = false;
       profiles.system = {
         user = "root";
         path = inputs.deploy-rs.lib.aarch64-linux.activate.nixos flake.nixosConfigurations.weirdfish-cax11-4gb;
