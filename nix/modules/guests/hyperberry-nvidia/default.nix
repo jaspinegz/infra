@@ -2,6 +2,7 @@
   inputs,
   lib,
   globals,
+  prebuiltPackages,
   ...
 } @args:
 
@@ -12,8 +13,8 @@ let
   dataDir = "/data/nvidia";
   internal_port = 8901;
 
-  modules = [
-    ### 3rd party modules
+  guestModules = [
+    ## 3rd party modules
     inputs.agenix.nixosModules.default
     ({
       config,
@@ -131,28 +132,33 @@ let
      };
      writableNixStore = true;
    };
+
+   microvmArgs = {
+    enable = true;
+    system = "x86_64-linux";
+    tags = with flake.tags; [ ];
+    extraModules = guestModules;
+    inherit hostName microvmConfig;
+   };
 in
 {
   ## This module has two definitions to allow rebuilding internal to the VM.
   # Host module
-  flake.nixosConfigurations.${hostName} = flake.lib.mkNixOS {
+  flake.nixosConfigurations.${hostName} = flake.lib.mkNixOS rec {
     system = "x86_64-linux";
-    modules = with flake.modules; modules ++ [
+    specialArgs = {
+      pkgs = prebuiltPackages.${system};
+    };
+    modules = with flake.modules; guestModules ++ [
       # We need to apply MicroVM defaults for this explicit NixOS configuration.
       nixos.microvm-guest-defaults
       # We also need to set the MicroVM config for the guest module.
       {
-        by.microvm = microvmConfig;
+        by.microvm = microvmArgs;
       }
     ];
   };
 
   # Guest module
-  flake.modules.nixos.${hostName} = flake.lib.v2.nixos.mkMicroVM {
-    enable = true;
-    system = "x86_64-linux";
-    tags = with flake.tags; [ ];
-    extraModules = modules;
-    inherit hostName microvmConfig;
-  };
+  flake.modules.nixos.${hostName} = flake.lib.v2.nixos.mkMicroVM microvmArgs;
 }

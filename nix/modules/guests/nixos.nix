@@ -72,6 +72,12 @@ let
       default = null;
     };
   };
+  guestDefaults = args: {
+    microvmConfig.tailscale.autologin.keyPath = lib.mkDefault 
+      "${inputs.agenix-secrets}/agenix/tailscale/guests/${args.hostName}.age";
+    pkgs = lib.mkDefault prebuiltPackages.${args.system};
+    module = lib.mkDefault (_args: { });
+  };
 in
 {
   flake.lib.nixos.mkMicroVM = 
@@ -108,13 +114,7 @@ in
           {
             options = guestOptions;
           }
-          # Set defaults
-          (args: {
-            microvmConfig.tailscale.autologin.keyPath = lib.mkDefault 
-              "${inputs.agenix-secrets}/agenix/tailscale/guests/${hostName}.age";
-            pkgs = lib.mkDefault prebuiltPackages.${args.config.system};
-            module = lib.mkDefault (_args: { });
-          })
+          (args: guestDefaults args.config)
           # User arguments
           opts
         ];
@@ -136,7 +136,7 @@ in
       ];
 
       flat = lib.lists.flatten (defaultModules ++ extraModules);
-      flat' = lib.lists.flatten (builtins.map flake.lib.mkModuleTree flat);
+      flat' = lib.lists.flatten (builtins.map (m: flake.lib.mkModuleTree m [ ]) flat);
       aspects = builtins.filter (
         a: builtins.isAttrs a && 
         a ? "_type" &&
@@ -183,6 +183,7 @@ in
       ])
       # 3rd party modules
       inputs.agenix.nixosModules.default
+      inputs.microvm.nixosModules.microvm
       # Module definitions
       nixos.authorized-keys
       {
@@ -206,7 +207,7 @@ in
 
       {
         options.by.microvm = guestOptions;
-  
+
         config =
           let
             args = config.by.microvm;
@@ -214,6 +215,8 @@ in
             pkgs' = args.pkgs;
           in
           {
+            by.microvm = guestDefaults args;
+
             microvm.hypervisor = lib.mkDefault "cloud-hypervisor";
             system.stateVersion = lib.mkDefault "24.11";
 

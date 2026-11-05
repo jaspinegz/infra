@@ -26,8 +26,8 @@ in
   options.flake.lib = lib.mkOption {
     type = lib.types.lazyAttrsOf (
       lib.types.either
-      (lib.types.lazyAttrsOf lib.types.unspecified)
-      lib.types.unspecified);
+        (lib.types.lazyAttrsOf lib.types.unspecified)
+        lib.types.unspecified);
     default = { };
   };
 
@@ -65,9 +65,17 @@ in
     android.mkAspect =
       tags: (flake.lib.mkAspect { class = "android"; inherit tags; });
 
-    mkModuleTree = module:
+    mkModuleTree = module: path:
+      # Skip duplicates, which would cause infinite recursion
+      if builtins.elem module path then
+        [ ]
+      else
+      let 
+        path' = [ module ] ++ path;
+      in
+      # Recurse
       if module ? "_type" && module._type == "v2__aspect" then
-        [ module ] ++ (builtins.concatMap mkModuleTree module.extraModules)
+        [ module ] ++ (builtins.concatMap (m: mkModuleTree m path') module.extraModules)
       else
         [ module ];
 
@@ -79,7 +87,7 @@ in
       } @args:
 
       let
-        flat = lib.lists.flatten (builtins.map mkModuleTree modules);
+        flat = lib.lists.flatten (builtins.map (m: mkModuleTree m [ ]) modules);
         aspects = builtins.filter (a:
           builtins.isAttrs a &&
           a ? "_type" &&
