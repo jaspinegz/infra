@@ -217,6 +217,8 @@ in
           {
             by.microvm = guestDefaults args;
 
+            boot.loader.systemd-boot.enable = lib.mkForce false;
+
             microvm.hypervisor = lib.mkDefault "cloud-hypervisor";
             system.stateVersion = lib.mkDefault "24.11";
 
@@ -323,9 +325,6 @@ in
               file = microvmConfig.tailscale.autologin.keyPath;
               mode = "0440"; 
             };
-
-            boot.loader.systemd-boot.enable = lib.mkDefault true;
-            boot.loader.timeout = lib.mkDefault 1;
 
             services.tailscale = lib.mkIf (microvmConfig.tailscale.enable) {
               enable = true;
