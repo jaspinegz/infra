@@ -88,6 +88,8 @@ let
          ];
        };
 
+       programs.nix-ld.enable = true;
+
        hardware.graphics.enable = true;
        services.xserver.videoDrivers = [ "nvidia" ];
 
