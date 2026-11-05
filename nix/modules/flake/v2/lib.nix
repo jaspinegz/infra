@@ -9,10 +9,7 @@ let
   lib' = config.flake.lib;
 in
 {
-  config.flake.lib.v2 = {
-    # an aspect can be:
-    # - a function (module definition), or;
-    # - an attrset of aspect arguments.
+  flake.lib.v2 = {
     types.aspect = opts:
       let
         evaluated = lib.evalModules {
@@ -37,16 +34,23 @@ in
                   type = lib.types.deferredModule;
                   description = "A module definition.";
                 };
+                extraModules = lib.mkOption {
+                  #TODO
+                  type = lib.types.listOf lib.types.unspecified;
+                  default = [ ];
+                };
               };
             }
             opts
           ];
         };
+        result = 
+          {
+            _type = "v2__aspect";
+            inherit (evaluated.config) exports tags class module extraModules;
+          };
       in
-      {
-        _type = "v2__aspect";
-        inherit (evaluated.config) exports tags class module;
-      };
+      result;
 
       generic.mkAspect = opts:
         lib'.v2.types.aspect (opts // { class = "generic"; });

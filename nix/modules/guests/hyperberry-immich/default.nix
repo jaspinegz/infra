@@ -31,7 +31,7 @@ in
         };
         tailscale = {
           enable = true;
-          autologin = true;
+          autologin.enable = true;
         };
       };
       specialArgs = {

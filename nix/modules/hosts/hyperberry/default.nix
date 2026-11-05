@@ -51,6 +51,7 @@ in
       nixos.vm-trilium
       nixos.vx-jupiter
       nixos.vm-gos-update-server
+      nixos.vm-nvidia
       # Services
       nixos.hyperberry-jenkins
       # Packages

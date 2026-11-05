@@ -23,9 +23,15 @@ let
 in
 {
   # Define options to merge downstream flake lib contributions.
-  options.flake.lib = lib.mkOption { type = lib.types.attrsOf lib.types.unspecified; };
+  options.flake.lib = lib.mkOption {
+    type = lib.types.lazyAttrsOf (
+      lib.types.either
+      (lib.types.lazyAttrsOf lib.types.unspecified)
+      lib.types.unspecified);
+    default = { };
+  };
 
-  config.flake.lib = {
+  config.flake.lib = rec {
     mkTag = tagName: {
       _type = "tag";
       name = tagName;
@@ -59,6 +65,12 @@ in
     android.mkAspect =
       tags: (flake.lib.mkAspect { class = "android"; inherit tags; });
 
+    mkModuleTree = module:
+      if module ? "_type" && module._type == "v2__aspect" then
+        [ module ] ++ (builtins.concatMap mkModuleTree module.extraModules)
+      else
+        [ module ];
+
     mkNixOS =
       {
         system,
@@ -67,7 +79,7 @@ in
       } @args:
 
       let
-        flat = lib.lists.flatten modules;
+        flat = lib.lists.flatten (builtins.map mkModuleTree modules);
         aspects = builtins.filter (a:
           builtins.isAttrs a &&
           a ? "_type" &&

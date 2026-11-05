@@ -9,63 +9,67 @@ let
   inherit (args.config.by) keys;
 
   guestOptions = {
-    networking = {
-      macAddress = lib.mkOption {
-        type = lib.types.str;
-        description = "MAC address for the VM's TAP interface";
-        example = "02:00:00:01:01:01";
-      };
-
-      ipAddress = lib.mkOption {
-        type = lib.types.str;
-        description = "IP address for the VM";
-        example = "10.0.0.10";
-      };
-
-      ipSubnet = lib.mkOption {
-        type = lib.types.str;
-        description = "The IP subnet that the IP address belongs in.";
-        default = "24";
-      };
-
-      gateway = lib.mkOption {
-        type = lib.types.str;
-        description = "Gateway IP address for the virtual interface";
-        default = "10.0.0.1";
-      };
-
-      forwardPorts = lib.mkOption {
-        type = lib.types.listOf (lib.types.submodule {
-          options = {
-            source = lib.mkOption {
-              type = lib.types.int;
-              example = 8080;
-            };
-            target = lib.mkOption {
-              type = lib.types.int;
-              example = 80;
-            };
-            proto = lib.mkOption {
-              type = lib.types.enum [ "udp" "tcp" ];
-              example = "udp";
-            };
-          };
-        });
-        description = "A list of port forwarding configurations.";
-        default = [ ];
-      };
+    enable = lib.mkEnableOption "Enable this MicroVM";
+    hostName = lib.mkOption {
+      type = lib.types.str;
     };
-    tailscale = {
-      enable = lib.mkEnableOption "Enable Tailscale daemon inside the guest.";
-      autologin = lib.mkOption {
+    system = lib.mkOption {
+      type = lib.types.enum [
+        "aarch64-linux"
+        "aarch64-darwin"
+        "x86_64-linux"
+        "x86_64-darwin"
+      ];
+    };
+    extraModules = lib.mkOption {
+      #TODO
+      type = lib.types.listOf lib.types.unspecified;
+    };
+    pkgs = lib.mkOption {
+      type = lib.types.unspecified;
+    };
+    specialArgs = lib.mkOption {
+      type = lib.types.attrs;
+      default = { };
+    };
+    microvmConfig = {
+      networking = {
+        macAddress = lib.mkOption {
+          type = lib.types.str;
+        };
+        ipAddress = lib.mkOption {
+          type = lib.types.str;
+        };
+        ipSubnet = lib.mkOption {
+          type = lib.types.str;
+          default = "24";
+        };
+        gateway = lib.mkOption {
+          type = lib.types.str;
+          default = "10.0.0.1";
+        };
+      };
+      tailscale = {
+        enable = lib.mkEnableOption "Enable Tailscale for this MicroVM";
+        autologin = {
+          enable = lib.mkEnableOption "Login to Tailscale using a declarative secret.";
+          keyPath = lib.mkOption {
+            type = lib.types.path;
+          };
+        };
+      };
+      writableNixStore = lib.mkOption {
         type = lib.types.bool;
         default = false;
-        description = ''
-          Use a Tailscale auth key in the flake root to automatically login to Tailscale.
-
-          Expects agenix/tailscale/guests/$${hostName}.age to exist in the agenix-secrets flake input.
-        '';
       };
+    };
+    tags = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+    };
+    module = lib.mkOption {
+      type = lib.types.deferredModule;
+      default = null;
     };
   };
 in
@@ -82,54 +86,71 @@ in
       enable ? false,
     }: config':
 
+    flake.lib.v2.nixos.mkMicroVM {
+      inherit
+        enable
+        hostName
+        system 
+        extraModules
+        specialArgs
+        microvmConfig
+        tags
+      ;
+      module = config';
+    } // lib.optionalAttrs (pkgs != null) {
+      inherit pkgs; 
+    };
+
+  flake.lib.v2.nixos.mkMicroVM = opts:
     let
-      flat = lib.lists.flatten extraModules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
+      evaluated = lib.evalModules {
+        modules = [
+          {
+            options = guestOptions;
+          }
+          # Set defaults
+          (args: {
+            microvmConfig.tailscale.autologin.keyPath = lib.mkDefault 
+              "${inputs.agenix-secrets}/agenix/tailscale/guests/${hostName}.age";
+            pkgs = lib.mkDefault prebuiltPackages.${args.config.system};
+            module = lib.mkDefault (_args: { });
+          })
+          # User arguments
+          opts
+        ];
+      };
 
-      baseAspects = with flake.modules; lib.lists.flatten [
-        (with flake.tags; flake.lib.use [
-          flake-default
-          nixos-base
-        ])
-        nixos.authorized-keys
+      inherit (evaluated.config)
+        enable
+        hostName
+        system
+        extraModules
+        specialArgs
+        microvmConfig
+        tags
+        module
+      ;
+
+      defaultModules = with flake.modules; [
+        nixos.microvm-guest-defaults
       ];
-      baseModules = [
-        {
-          by.presets.authorized-keys = {
-            groups = [
-              {
-                keys = keys.ssh.hosts.hyperberry.paths ++ keys.ssh.groups.privileged.paths;
-                users = [ "root" ];
-              }
-            ];
-          };
-        }
-        # User config
-        config'
-        # 3rd party modules
-        inputs.agenix.nixosModules.default
-      ];
 
-      nixosAspects = builtins.filter (a: a.class == "nixos") (baseAspects ++ aspects);
-      nixosModules = baseModules ++ (lib.lists.subtractLists aspects flat);
-    in
+      flat = lib.lists.flatten (defaultModules ++ extraModules);
+      flat' = lib.lists.flatten (builtins.map flake.lib.mkModuleTree flat);
+      aspects = builtins.filter (
+        a: builtins.isAttrs a && 
+        a ? "_type" &&
+        (a._type == "v1__aspect" || a._type == "v2__aspect")) flat';
 
-    flake.lib.nixos.mkAspect tags 
-    ({
-      config,
-      ...
-    }:
+      nixosAspects = builtins.filter (a: a.class == "nixos") aspects;
+      nixosModules = [ module ] ++ (lib.lists.subtractLists aspects flat');
 
-    let
-      pkgs' = lib.trivial.defaultTo
-        prebuiltPackages.${system}
-        pkgs;
+      modules = lib.lists.unique
+        (nixosModules ++ (builtins.map (aspect: aspect.module) (nixosAspects)));
+
+      pkgs' = evaluated.config.pkgs;
     in
     {
-      # Use module system to set MicroVM config defaults.
-      options.by.guests.${hostName} = guestOptions;
-      config.by.guests.${hostName} = microvmConfig;
-
       # Host-level tmpfiles configuration
       config.systemd.tmpfiles.rules = [
         "d /var/lib/microvms/${hostName}                0750 microvm kvm"
@@ -146,18 +167,53 @@ in
           User root
       '';
 
-      # TODO: forwardPorts
+      config.microvm.vms.${hostName} = lib.mkIf (enable) {
+        pkgs = pkgs';
+        specialArgs = specialArgs // { inherit inputs; };
+        extraModules = modules;
+        config = _: { by.microvm = evaluated.config; };
+      };
+    };
 
-      config.microvm.vms.${hostName} = lib.mkIf (enable)
-        (let
-          vm = config.by.guests.${hostName};
-        in
-        {
-          pkgs = pkgs';
-          specialArgs = specialArgs // { inherit inputs; };
-          extraModules = lib.lists.unique
-            (nixosModules ++ (builtins.map (aspect: aspect.module) (nixosAspects)));
-          config = { config, ... }: {
+  flake.modules.nixos.microvm-guest-defaults = flake.lib.v2.nixos.mkAspect {
+    extraModules = with flake.modules; [
+      (with flake.tags; flake.lib.use [
+        flake-default
+        nixos-base
+      ])
+      # 3rd party modules
+      inputs.agenix.nixosModules.default
+      # Module definitions
+      nixos.authorized-keys
+      {
+        by.presets.authorized-keys = {
+          groups = [
+            {
+              keys = keys.ssh.hosts.hyperberry.paths ++ keys.ssh.groups.privileged.paths;
+              users = [ "root" ];
+            }
+          ];
+        };
+      }
+    ];
+    module =
+      # Main module
+      ({
+        config,
+        lib,
+        ...
+      }:
+
+      {
+        options.by.microvm = guestOptions;
+  
+        config =
+          let
+            args = config.by.microvm;
+            inherit (args) hostName system microvmConfig;
+            pkgs' = args.pkgs;
+          in
+          {
             microvm.hypervisor = lib.mkDefault "cloud-hypervisor";
             system.stateVersion = lib.mkDefault "24.11";
 
@@ -170,8 +226,8 @@ in
             microvm.interfaces = lib.mkDefault [
               {
                 type = "tap";
-                id = lib.strings.substring 0 15 hostName;
-                mac = vm.networking.macAddress;
+                id = lib.strings.substring 0 15 args.hostName;
+                mac = microvmConfig.networking.macAddress;
               }
             ];
 
@@ -186,8 +242,8 @@ in
             systemd.network.networks."20-lan" = {
               matchConfig.Type = "ether";
               networkConfig = {
-                Address = "${vm.networking.ipAddress}/${vm.networking.ipSubnet}";
-                Gateway = "${vm.networking.gateway}";
+                Address = "${microvmConfig.networking.ipAddress}/${microvmConfig.networking.ipSubnet}";
+                Gateway = "${microvmConfig.networking.gateway}";
               };
             };
 
@@ -203,30 +259,36 @@ in
                 mountPoint = "/var/log/journal";
                 tag = "journal";
                 proto = "virtiofs";
-                socket = "journal.sock";
               }
               {
                 source = "/var/lib/microvms/${hostName}/tailscale";
                 mountPoint = "/var/lib/tailscale";
                 tag = "tailscale";
                 proto = "virtiofs";
-                socket = "tailscale.sock";
               }
               {
                 source = "/var/lib/microvms/${hostName}/ssh-host-keys";
                 mountPoint = "/var/lib/ssh-host-keys";
                 tag = "ssh-host-keys";
                 proto = "virtiofs";
-                socket = "ssh-host-keys.sock";
               }
               {
                 source = "/var/lib/microvms/${hostName}/root-home";
                 mountPoint = "/root";
                 tag = "root-home";
                 proto = "virtiofs";
-                socket = "root-home.sock";
+              }
+            ] ++ lib.optionals (microvmConfig.writableNixStore) [
+              {
+                source = "/var/lib/microvms/${hostName}/rw-store";
+                mountPoint = "/nix/.rw-store";
+                tag = "rw-store";
+                proto = "virtiofs";
               }
             ];
+
+            microvm.writableStoreOverlay =
+              lib.mkIf (microvmConfig.writableNixStore) "/nix/.rw-store";
 
             services.openssh = {
               enable = lib.mkDefault true;
@@ -254,19 +316,19 @@ in
               };
             };
 
-            boot.loader.systemd-boot.enable = lib.mkDefault true;
-            boot.loader.timeout = lib.mkDefault 1;
-
-            age.secrets.tailscale-auth-key = lib.mkIf (vm.tailscale.enable && vm.tailscale.autologin) {
-              file = "${inputs.agenix-secrets}/agenix/tailscale/guests/${hostName}.age";
+            age.secrets.tailscale-auth-key = lib.mkIf (microvmConfig.tailscale.enable && microvmConfig.tailscale.autologin.enable) {
+              file = microvmConfig.tailscale.autologin.keyPath;
               mode = "0440"; 
             };
 
-            services.tailscale = lib.mkIf (vm.tailscale.enable) {
+            boot.loader.systemd-boot.enable = lib.mkDefault true;
+            boot.loader.timeout = lib.mkDefault 1;
+
+            services.tailscale = lib.mkIf (microvmConfig.tailscale.enable) {
               enable = true;
-              authKeyFile = lib.mkIf (vm.tailscale.autologin) config.age.secrets.tailscale-auth-key.path;
+              authKeyFile = lib.mkIf (microvmConfig.tailscale.autologin.enable) config.age.secrets.tailscale-auth-key.path;
             };
           };
       });
-    });
+  };
 }
