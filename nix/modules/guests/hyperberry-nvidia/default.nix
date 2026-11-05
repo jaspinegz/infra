@@ -41,7 +41,7 @@ let
      in
      {
        microvm.vcpu = 4;
-       microvm.mem = 1024 * 8 + 1;
+       microvm.mem = 1024 * 36 + 1;
        microvm.shares = [
          {
            source = "/etc/ssl/certs";
