@@ -9,6 +9,7 @@ GUESTS=(
   'vm-mc-slime-1'
   'vm-mc-wg-0'
   'vm-mc-wg-1'
+  'vm-nvidia'
   'vm-openwebui'
   'vm-teamspeak'
   'vm-trilium'

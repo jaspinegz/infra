@@ -68,6 +68,7 @@ let
     (mkGuest "vm-mc-slime-1")
     (mkGuest "vm-mc-wg-0")
     (mkGuest "vm-mc-wg-1")
+    (mkGuest "vm-nvidia")
     (mkGuest "vm-openwebui")
     (mkGuest "vm-teamspeak")
     (mkGuest "vm-trilium")
