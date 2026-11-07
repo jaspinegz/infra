@@ -88,22 +88,24 @@ in
       homebrew.enable = true;
       homebrew.onActivation.cleanup = "uninstall";
 
-      homebrew.brews = [
-        # command-line tools
-        "gdb"
-        "binutils" # gobjdump
-        # software
-        "tiger-vnc"
-      ];
-
-      homebrew.casks = [
-        "alacritty"
-        "firefox"
-        "prismlauncher"
-        "tailscale-app"
-        "tidal"
-        "zed"
-      ];
+      homebrew = {
+        taps = [ ];
+        brews = [
+          # command-line tools
+          "gdb"
+          "binutils" # gobjdump
+          # software
+          "tiger-vnc"
+        ];
+        casks = [
+          "alacritty"
+          "firefox"
+          "prismlauncher"
+          "tailscale-app"
+          "tidal"
+          "zed"
+        ];
+      };
 
       environment.systemPackages = with pkgs; [
         nix-output-monitor
