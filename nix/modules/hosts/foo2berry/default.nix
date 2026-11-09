@@ -42,11 +42,8 @@ in
           ];
         };
       }
-      # Home-manager
       darwin.home-manager
-      {
-        by.presets.home-manager.user = "admin";
-      }
+      home-manager.foo2berry
       home-manager.foo2berry-hardware
       # MicroVMs
       inputs.vmnet-broker.darwinModules.vmnet-broker
@@ -160,6 +157,12 @@ in
           };
         };
 
+      environment.etc."bashrc.nix-darwin".text = ''
+        if [ -z "$__NIX_DARWIN_SET_ENVIRONMENT_DONE" ]; then
+        . ${config.system.build.setEnvironment}
+        fi 
+      '';
+
       environment.etc."nginx/conf/nginx.conf".text = ''
         daemon off;
         worker_processes auto;
@@ -225,6 +228,33 @@ in
 
       system.stateVersion = 6;
     });
+
+  flake.modules.home-manager.foo2berry = flake.lib.v2.home-manager.mkAspect {
+    extraModules = with flake.modules; [ 
+      # Home-manager
+      darwin.home-manager
+      {
+        by.presets.home-manager.user = "admin";
+      }
+    ];
+    module =
+      {
+        pkgs,
+        lib,
+        config,
+        ...
+      }:
+
+      {
+        home.file.".bashrc".text =
+          let
+            env = "/etc/bashrc.nix-darwin";
+          in
+          ''
+            if [ -f ${env} ] then; . ${env}; fi
+          '';
+      };
+  };
 
   flake.deploy.nodes.foo2berry = {
     hostname = "foo2berry";

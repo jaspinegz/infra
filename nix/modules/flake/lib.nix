@@ -111,7 +111,7 @@ in
       } @args:
 
       let
-        flat = lib.lists.flatten modules;
+        flat = lib.lists.flatten (builtins.map (m: mkModuleTree m [ ]) modules);
         aspects = builtins.filter (a:
           builtins.isAttrs a &&
           a ? "_type" &&
@@ -133,7 +133,7 @@ in
       } @args:
 
       let
-        flat = lib.lists.flatten modules;
+        flat = lib.lists.flatten (builtins.map (m: mkModuleTree m [ ]) modules);
         aspects = builtins.filter (a:
           builtins.isAttrs a &&
           a ? "_type" &&

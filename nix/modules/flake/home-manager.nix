@@ -59,8 +59,11 @@ in
 
     let
       inherit (_classArgs) modules;
-      flat = lib.lists.flatten modules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
+      flat = lib.lists.flatten (builtins.map (m: flake.lib.mkModuleTree m [ ]) modules);
+      aspects = builtins.filter (a:
+        builtins.isAttrs a &&
+        a ? "_type" &&
+        (a._type == "v1__aspect" || a._type == "v2_aspect")) flat;
       homeManagerAspects = builtins.filter (aspect: aspect.class == "home-manager") aspects;
 
       cfg = config.by.presets.home-manager;
