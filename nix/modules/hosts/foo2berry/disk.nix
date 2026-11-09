@@ -52,8 +52,8 @@ in
               GROUP=$(echo "$DIRLINE" | ${pkgs.gawk}/bin/awk '{ print $3 }')
               MODE=$(echo "$DIRLINE"  | ${pkgs.gawk}/bin/awk '{ print $4 }')
               ${pkgs.coreutils}/bin/mkdir -p "$PATH"
-              ${pkgs.coreutils}/bin/chown -R "$OWNER":"$GROUP" "$PATH"
-              ${pkgs.coreutils}/bin/chmod -R "$MODE" "$PATH"
+              ${pkgs.coreutils}/bin/chown -fR "$OWNER":"$GROUP" "$PATH"
+              ${pkgs.coreutils}/bin/chmod -fR "$MODE" "$PATH"
             '') v.ensureDirectories)
           ) (builtins.attrValues cfg.directories);
         in

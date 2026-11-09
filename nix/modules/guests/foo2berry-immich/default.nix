@@ -31,9 +31,9 @@ in
     {
       foo2berry-disk.directories.data = {
         ensureDirectories = [
-          "${immich-media}    admin wheel 770"
-          "${immich-db}       admin wheel 770"
-          "${immich-external} admin wheel 770"
+          "${immich-media}    root wheel 770"
+          "${immich-db}       root wheel 770"
+          "${immich-external} root wheel 770"
         ];
       };
     });
@@ -206,7 +206,7 @@ in
         enable = true;
         createDB = true;
       };
-      machine-learning.enable = false;
+      machine-learning.enable = true;
     };
 
     #services.postgresql.dataDir = "/var/lib/postgresql.db";
