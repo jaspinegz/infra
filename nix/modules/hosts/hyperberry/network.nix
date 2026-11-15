@@ -25,6 +25,7 @@ in
 
       networking = {
         hostName = "hyperberry";
+        useDHCP = true;
         enableIPv6 = true;
         # ...nameservers are handled by the DNS aspect.
         firewall = {
@@ -41,10 +42,10 @@ in
           ];
         };
         interfaces."${by.hardware.interfaces.ethernet}" = {
-          ipv4.addresses = [{
-            address = "192.168.1.10";
-            prefixLength = 24;
-          }];
+          #ipv4.addresses = [{
+          #  address = "192.168.1.10";
+          #  prefixLength = 24;
+          #}];
         };
         defaultGateway = {
           address = "192.168.1.1";
