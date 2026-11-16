@@ -23,7 +23,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-o+XRKgN9LGS3Ppuk+EDno3+nim9GMwr6ODsjscQ2tcg=",
+        "narHash": "sha256-4G2vyAL1FKHYAyn53pP6hRYnyx8R2/CRn6p3GKGROlQ=",
         "path": "./agenix-secrets",
         "type": "path"
       },
