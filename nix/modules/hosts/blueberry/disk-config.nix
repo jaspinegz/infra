@@ -25,27 +25,27 @@ in
         "/boot" = {
           fsType = "vfat";
           device = mkLabel "BBY_BOOT";
-	};
+        };
         "/" = {
           fsType = "ext4";
           device = mkLabel "NIXOS_ROOT";
-	};
+        };
         "/mnt/shared" = {
           fsType = "ext4";
           device = mkLabel "BBY_SHARED";
-	};
-	"/home" = {
+        };
+        "/home" = {
           depends = [ "/mnt/shared" ];
           fsType = "none";
           device = "/mnt/shared/nixos/home";
           options = [ "bind" ];
-	};
+        };
         "/media" = {
           depends = [ "/mnt/shared" ];
           fsType = "none";
           device = "/mnt/shared/nixos/media";
           options = [ "bind" ];
-	};
+        };
       };
     });
-}
+  }
