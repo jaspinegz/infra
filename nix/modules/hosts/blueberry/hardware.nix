@@ -16,8 +16,12 @@ in
       ...
     }:
 
+    let
+      # Switch for bootstrapping
+      secureBoot = false;
+    in
     {
-      boot.loader.systemd-boot.enable = lib.mkForce false;
+      boot.loader.systemd-boot.enable = lib.mkForce (! secureBoot);
       boot.loader.efi.canTouchEfiVariables = true;
       # blueberry is configured as follows:
       # two distinct 2 TB SSDs are installed, where both have their own ESP
@@ -28,7 +32,7 @@ in
       # (2) Windows IoT LTSC edition, with the default ESP partition untouched.
       #   - secure boot works per `sbctl`'s option to install the microsoft platform keys.
       boot.loader.limine = {
-        enable = true;
+        enable = secureBoot;
         maxGenerations = 5;
         secureBoot.enable = true;
         # this special entry tells limine to chainboot the ESP partition on the Windows 11 SSD.

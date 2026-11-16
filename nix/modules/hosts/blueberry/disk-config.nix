@@ -33,13 +33,11 @@ in
         "/mnt/shared" = {
           fsType = "ext4";
           device = mkLabel "BBY_SHARED";
-        };
-        "/home" = {
-          depends = [ "/mnt/shared" ];
-          fsType = "none";
-          device = "/mnt/shared/nixos/home";
-          options = [ "bind" ];
-        };
+	};
+	"/home" = {
+          fsType = "ext4";
+          device = mkLabel "NIXOS_HOME";
+	};
         "/media" = {
           depends = [ "/mnt/shared" ];
           fsType = "none";

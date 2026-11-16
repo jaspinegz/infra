@@ -17,13 +17,16 @@ in
 
     let
       inherit (_classArgs) modules;
-      flat = lib.lists.flatten modules;
-      aspects = builtins.filter (a: builtins.isAttrs a && a ? "_type" && a._type == "v1__aspect") flat;
+      flat = lib.lists.flatten (builtins.map (m: flake.lib.mkModuleTree m [ ]) modules);
+      aspects = builtins.filter (a:
+	      builtins.isAttrs a &&
+	      a ? "_type" &&
+	      (a._type == "v1__aspect" || a._type == "v2__aspect")) flat;
       homeManagerAspects = builtins.filter (aspect: aspect.class == "home-manager") aspects;
 
       cfg = config.by.presets.home-manager;
     in
-    {
+    builtins.break {
       imports = [
         inputs.home-manager.nixosModules.home-manager
       ];
@@ -42,7 +45,7 @@ in
         home-manager.users.${cfg.user} = {
           home.username = "${cfg.user}";
           home.homeDirectory = "/home/${cfg.user}";
-          home.stateVersion = "25.05";
+          home.stateVersion = lib.mkForce "26.05";
           programs.home-manager.enable = true;
         };
         home-manager.sharedModules = builtins.map (aspect: aspect.module) homeManagerAspects;
@@ -87,7 +90,7 @@ in
         home-manager.users.${cfg.user} = {
           home.username = "${cfg.user}";
           home.homeDirectory = "/Users/${cfg.user}";
-          home.stateVersion = "25.05";
+          home.stateVersion = lib.mkForce "26.05";
           programs.home-manager.enable = true;
         };
         home-manager.sharedModules = builtins.map (aspect: aspect.module) homeManagerAspects;
