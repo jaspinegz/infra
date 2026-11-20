@@ -70,6 +70,7 @@ let
     iproute2
     powertop
     bubblewrap
+    isd # systemd TUI
   ]) ++ (lib.optionals pkgs.stdenv.isDarwin [
     # Darwin-specific packages
     libiconv

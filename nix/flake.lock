@@ -23,7 +23,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-4G2vyAL1FKHYAyn53pP6hRYnyx8R2/CRn6p3GKGROlQ=",
+        "narHash": "sha256-phr55sCOu+x4ERhrzSOXGtDdNEp5xLUx1ulbWG/tLxo=",
         "path": "./agenix-secrets",
         "type": "path"
       },
@@ -736,7 +736,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-78kN4397qLSkvp8IpNE/XJKzaRHqXTJXB2jdpE93COc=",
+        "narHash": "sha256-/eQBDlWUWMQqR9ctYRABZMjMxhQQvNw02jiyY0yqTlc=",
         "path": "./vendor/mandoc",
         "type": "path"
       },
@@ -819,7 +819,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-bn45r6ry064KM6lJnY/oEdid38eejAdqOR/d3Hw6D2c=",
+        "narHash": "sha256-hfrRwxtHW9N+r/Lm2PENytTs+T4kTzsY8l70xcz0JHI=",
         "path": "./vendor/neoforge-1-21-1",
         "type": "path"
       },
@@ -1022,7 +1022,7 @@
     "nix-time": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-B3hdQtg/9/DFeYxl3SEjA5qqmKBmFnk6yBU3GlaH23k=",
+        "narHash": "sha256-CmwZKPlhcySy0lxLyW/c7exgDb4evrzFyRrbERPAdDY=",
         "path": "./vendor/flockenzeit",
         "type": "path"
       },
@@ -1238,6 +1238,22 @@
         "owner": "nixos",
         "repo": "nixpkgs",
         "rev": "7aaa00e7cc9be6c316cb5f6617bd740dd435c59d",
+        "type": "github"
+      }
+    },
+    "nixpkgs-trilium": {
+      "locked": {
+        "lastModified": 1795095985,
+        "narHash": "sha256-DOTZsOOoEtOY0ysY9L6JzyDHZm4lGBr6P1bt1mFXcRw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "19cfded70b91ca0981373973c5b1efffdd4d6647",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -1564,6 +1580,7 @@
         "nixpkgs-immich": "nixpkgs-immich",
         "nixpkgs-ollama": "nixpkgs-ollama",
         "nixpkgs-tailscale": "nixpkgs-tailscale",
+        "nixpkgs-trilium": "nixpkgs-trilium",
         "nurpkgs": "nurpkgs",
         "robotnix": "robotnix",
         "stylix": "stylix",
@@ -2008,7 +2025,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-Ol7GfuqSsH1T4isIAK6tM9/ghI4e9yKZQfvepXFkXNg=",
+        "narHash": "sha256-8RSR6bwh8L6pcyQC1fvU2ooDF9wJ+7nlcv6AOjgt+Qs=",
         "path": "./vendor/weirdfish-server",
         "type": "path"
       },

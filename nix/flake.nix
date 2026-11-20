@@ -61,6 +61,8 @@
     nixpkgs-tailscale.url = "github:nixos/nixpkgs?rev=7aaa00e7cc9be6c316cb5f6617bd740dd435c59d";
     nixpkgs-aseprite.url = "github:nixos/nixpkgs?rev=49a4bd0573c376468dd7996ddb6f9fa31d8c4d97";
 
+    nixpkgs-trilium.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+
     # friends
     keys-natter = { url = "https://github.com/Naterjack.keys"; flake = false; };
     keys-citrus = { url = "https://github.com/citrus-tree.keys"; flake = false; };
@@ -119,6 +121,7 @@
               nixpkgs-ollama
               nixpkgs-tailscale
               nixpkgs-aesprite
+              nixpkgs-trilium
               ;
           };
         in

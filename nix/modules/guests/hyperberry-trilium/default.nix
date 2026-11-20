@@ -2,6 +2,7 @@
   inputs,
   lib,
   globals,
+  prebuiltPackageBranches,
   ...
 } @args:
 
@@ -11,6 +12,8 @@ let
   hostName = "vm-trilium";
   trilium_data = "/data/trilium-data";
   trilium_http = 8096;
+  
+  inherit (prebuiltPackageBranches) nixpkgs-trilium;
 in
 {
   flake.modules.nixos.${hostName} = flake.lib.nixos.mkMicroVM
@@ -75,6 +78,7 @@ in
 
       services.trilium-server = {
         enable = true;
+        package = nixpkgs-trilium.${pkgs.system}.trilium-server;
         dataDir = trilium_data;
         host = "127.0.0.1";
         port = trilium_http;
