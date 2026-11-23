@@ -10,12 +10,20 @@ let
   inherit (args.config.by) keys;
 
   hostName = "hyperberry";
+
+  system = "x86_64-linux";
+  pkgs = prebuiltPackages.${system};
+
+  gitrev = inputs.self.shortRev
+    or inputs.self.dirtyShortRev
+    or inputs.self.lastModified
+    or "unknown";
 in
 {
   flake.nixosConfigurations.hyperberry = flake.lib.mkNixOS rec {
-    system = "x86_64-linux";
+    inherit system;
     specialArgs = {
-      pkgs = prebuiltPackages.${system};
+      inherit pkgs;
     };
     modules = with flake.modules; [
       (with flake.tags; flake.lib.use [
@@ -54,6 +62,31 @@ in
       nixos.vm-nvidia
       # Services
       nixos.hyperberry-jenkins
+      nixos.daily-discord-bio
+      {
+        config.by.socials.discord = {
+          enable = true;
+          bio.script = pkgs.writeShellScript "bio.sh" ''
+            #!/${pkgs.bash}/bin/bash
+            STORE=${inputs.self}
+            DAYS=$(( (`date -d "00:00" +%s` - `date -d 20001221 +%s`) / (24*3600) ))
+
+            echo "$STORE/bin/jasper"
+            echo ""
+            echo "jasper: plant-based computer enthusiast (v$DAYS)"
+            echo ""
+            echo "Usage: jasper [OPTIONS...]"
+            echo ""
+            echo "  -W, --website"
+            echo "    https://weirdfi.sh"
+            echo ""
+            echo "  -C, --code"
+            echo "    https://git.weirdfi.sh"
+            echo
+            echo "Generated with NixOS (${gitrev})"
+          '';
+        };
+      }
       # Packages
       nixos.packages-android
       # Robotnix impurity
