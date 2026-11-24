@@ -49,7 +49,7 @@ in
                 instanceOptions = lib.mkOption {
                   type = lib.types.attrs;
                   default = {
-                    DIFFICULTY = 4;
+                    DIFFICULTY = 5;
                   };
                   description = ''
                     An attribute set of options to pass to Anubis instance-specific config.

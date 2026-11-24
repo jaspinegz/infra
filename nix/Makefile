@@ -111,10 +111,10 @@ else
 endif
 
 weirdfi.sh:
-	HOST=.#weirdfish-cax11-4gb make deploy 
+	HOST=weirdfish-cax11-4gb make deploy 
 
 publicproxy:
-	HOST=.#publicproxy-cax11-4gb make deploy 
+	HOST=publicproxy-cax11-4gb make deploy 
 
 midnight:
 	nix build .#robotnixConfigurations.midnight.img $(NOM)
