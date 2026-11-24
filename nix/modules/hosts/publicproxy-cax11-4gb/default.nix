@@ -7,7 +7,7 @@
 
 let
   inherit (args.config) flake;
-  inherit (args.config.by) keys;
+  inherit (args.config.by) keys git-secrets;
 in
 {
   flake.nixosConfigurations.publicproxy-cax11-4gb = flake.lib.mkNixOS rec {
@@ -68,6 +68,33 @@ in
 
       services.fail2ban.enable = true;
 
+      services.nginx =
+        let
+          destination = "100.124.221.25";
+          domain = git-secrets.foo2berry.domain;
+          subdomain = "hyperberry.immich.${domain}";
+
+          locations."/" = {
+            proxyPass = "https://${destination}";
+            proxyWebsockets = true;
+          };
+        in
+        {
+          enable = true;
+          recommendedProxySettings = true;
+          virtualHosts."${subdomain}" = {
+            serverName = subdomain;
+            forceSSL = true;
+            enableACME = true;
+            inherit locations;
+          };
+        };
+
+      security.acme = {
+        email = git-secrets.publicproxy-acme.email;
+        acceptTerms = true;
+      };
+
       networking = {
         hostName = "publicproxy-cax11-4gb";
         enableIPv6 = true;
@@ -75,6 +102,8 @@ in
           enable = true;
           allowedTCPPorts = [
             22
+            80
+            443
             25595 # mc-leedlemon
           ];
           allowedUDPPorts = [
