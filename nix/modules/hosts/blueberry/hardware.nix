@@ -5,6 +5,13 @@
 let
   inherit (args.config) flake;
   hostName = "blueberry";
+
+  host-constants = {
+    inherit hostName;
+    hardware = {
+      interfaces.ethernet = "enp13s0";
+    };
+  };
 in
 
 {
@@ -56,11 +63,8 @@ in
       boot.extraModulePackages = [ ];
 
       # Expose some constants for the main configuration.
-      by.host-constants = {
-        inherit hostName;
-        hardware = {
-          interfaces.ethernet = "enp14s0";
-        };
+      by = {
+        inherit host-constants;
       };
 
       networking.useDHCP = lib.mkDefault true;
@@ -77,6 +81,8 @@ in
     }:
 
     {
-      config.by.host-constants.hostName = hostName;
+      config.by = {
+        inherit host-constants;
+      };
     });
 }

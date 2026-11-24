@@ -45,8 +45,8 @@ in
         home-manager.blueberry
         home-manager.blueberry-hardware
         # Desktop environment
-        home-manager.dank-material-shell
         home-manager.desktop-xdg
+        home-manager.firefox
         home-manager.niri
         home-manager.way-displays
         # Programs
@@ -163,7 +163,7 @@ in
       # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
       # In the vast majority of cases, do not change this version.
       ##########################################################################################
-      system.stateVersion = "25.05";
+      system.stateVersion = "26.05";
     });
 
   flake.modules.home-manager.blueberry = flake.lib.home-manager.mkAspect []
@@ -181,7 +181,7 @@ in
       };
     in
     {
-      home.stateVersion = "25.05";
+      home.stateVersion = "26.05";
       home.packages = with pkgs; [
         # Socials
         vesktop

@@ -119,9 +119,52 @@ let
 
         settings = {
           # Enable userChrome.css
-      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           # Enable vertical tabs
           "sidebar.verticalTabs" = true;
+
+          "browser.uiCustomization.state" =
+            let
+              bitwarden = "_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action";
+              privacy-badger = "jid1-mnnxcxisbpnsxq_jetpack-browser-action";
+              ublock-origin = "ublock0_raymondhill_net-browser-action";
+              view-image = "_287dcf75-bec6-4eec-b4f6-71948a2eea29_-browser-action";
+              wappalyzer = "wappalyzer_crunchlabz_com-browser-action";
+            in
+            {
+              "placements" = {
+                "widget-overflow-fixed-list" = [ ];
+                "nav-bar" = [
+                  "back-button"
+                  "forward-button"
+                  "stop-reload-button"
+                  "urlbar-container"
+                  "downloads-button"
+                  bitwarden
+                ];
+                "toolbar-menubar" = [ "menubar-items" ];
+                "TabsToolbar" = [
+                  "tabbrowser-tabs"
+                  "alltabs-button"
+                ];
+                "PersonalToolbar" = [ "personal-bookmarks" ];
+              };
+              "seen" = [
+                bitwarden
+                privacy-badger
+                ublock-origin
+                "developer-button"
+              ];
+              "dirtyAreaCache" = [
+                "nav-bar"
+                "toolbar-menubar"
+                "TabsToolbar"
+                "PersonalToolbar"
+              ];
+
+              "currentVersion" = 18;
+              "newElementCount" = 0;
+            };
         };
       };
     };

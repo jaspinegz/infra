@@ -23,6 +23,8 @@ in
       sound-manager = "pavucontrol";
       terminal = "alacritty";
       app-launcher = "fuzzel";
+      
+      inherit (config.by) host-constants;
     in
     {
       imports = [
@@ -42,6 +44,9 @@ in
         qiv
         wlsunset
         xwayland-satellite
+        #bar
+        i3status-rust
+        i3bar-river
       ];
 
       programs.niri.enable = true;
@@ -94,6 +99,7 @@ in
       };
 
       programs.niri.settings.spawn-at-startup = [
+        { argv = ["i3bar-river"]; }
         { argv = ["nfsm"]; }
         { argv = ["awww-daemon"]; }
         { argv = ["way-displays"]; }
@@ -105,10 +111,10 @@ in
 
       programs.niri.settings.layout.gaps = 8;
       programs.niri.settings.layout.struts = {
-        left   = 16;
-        right  = 16;
-        top    = 16;
-        bottom = 16;
+        left   = 4;
+        right  = 4;
+        top    = 4;
+        bottom = 4;
       };
       programs.niri.settings.layout.preset-column-widths = [
         { proportion = 1. / 3.; }
@@ -131,5 +137,96 @@ in
           opacity = 0.95;
         }
       ];
+
+      home.file.".config/i3bar-river/config.toml".source =
+        let
+          toml = pkgs.formats.toml { };
+          settings = {
+            command = "i3status-rs";
+            font = "Maple Mono";
+            height = 20;
+          };
+        in
+          toml.generate "config.toml" settings;
+
+      home.file.".config/i3status-rust/config.toml".source =
+        let
+          toml = pkgs.formats.toml { };
+          settings = {
+            icons_format = "{icon}";
+            theme = {
+              theme = "native";
+              overrides = {
+                idle_fg = "#ebdbb2";
+                info_fg = "#458588";
+                good_fg = "#8ec07c";
+                warning_fg = "#fabd2f";
+                critical_fg = "#fb4934";
+              };
+            };
+            icons = {
+              icons = "awesome4";
+            };
+            block = [
+              {
+                block = "net";
+                device = host-constants.hardware.interfaces.ethernet;
+                format = " $icon $ip ";
+              }
+              {
+                block = "net";
+                device = "tailscale0";
+                format = " $icon $ip ";
+              }
+              {
+                block = "vpn";
+                driver = "tailscale";
+                interval = 10;
+                format_connected = "VPN: $icon ";
+                format_disconnected = "VPN: $icon ";
+                format_connecting = "VPN: $icon ";
+                state_connected = "good";
+                state_disconnected = "warning";
+              }
+              {
+                block = "cpu";
+                interval = 1;
+                info_cpu = 20;
+                critical_cpu = 95;
+                format = " CPU $utilization ";
+              }
+              {
+                block = "memory";
+                format = " MEM $mem_total_used_percents.eng(w:2) ";
+                format_alt = " MEM $swap_used_percents.eng(w:2) ";
+              }
+              {
+                block = "disk_space";
+                path = "/";
+                info_type = "available";
+                alert_unit = "GB";
+                interval = 20;
+                alert = 10.0;
+                format = " $icon  root: $available.eng(w:2) / $total.eng(w:2) ";
+              }
+              {
+                block = "sound";
+                click = [
+                  {
+                    button = "left";
+                    cmd = "pavucontrol";
+                  }
+                ];
+                format = " $icon  $volume ";
+              }
+              {
+                block = "time";
+                interval = 1;
+                format = " $timestamp.datetime(f:'%a %d/%m %R') ";
+              }
+            ];
+          };
+        in
+          toml.generate "config.toml" settings;
     });
 }
