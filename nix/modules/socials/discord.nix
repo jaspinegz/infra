@@ -29,7 +29,6 @@ in
         enable = true;
         bio.script = pkgs.writeShellScript "bio.sh" ''
           #!/${pkgs.bash}/bin/bash
-          STORE=${inputs.self}
           DAYS=$(( (`date -d "00:00" +%s` - `date -d 20001221 +%s`) / (24*3600) ))
 
           echo "plant-based computer enthusiast (v$DAYS)"
