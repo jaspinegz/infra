@@ -10,6 +10,43 @@ let
 in
 
 {
+  flake.modules.nixos.daily-discord-bio-jaspine = flake.lib.nixos.mkAspect []
+    ({
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
+
+    let
+      gitrev = inputs.self.shortRev
+        or inputs.self.dirtyShortRev
+        or inputs.self.lastModified
+        or "unknown";
+    in
+    {
+      config.by.socials.discord = {
+        enable = true;
+        bio.script = pkgs.writeShellScript "bio.sh" ''
+          #!/${pkgs.bash}/bin/bash
+          STORE=${inputs.self}
+          DAYS=$(( (`date -d "00:00" +%s` - `date -d 20001221 +%s`) / (24*3600) ))
+
+          echo "plant-based computer enthusiast (v$DAYS)"
+          echo ""
+          echo "Usage: jasper [OPTIONS]"
+          echo ""
+          echo "Options:"
+          echo "  -W, --website   My personal website, where I overshare on the internet."
+          echo "    https://weirdfi.sh"
+          echo "  -C, --code   Self-hosted code repository for myself and friends."
+          echo "    https://git.weirdfi.sh"
+          echo ""
+          echo "${gitrev}"
+        '';
+      };
+    });
+
   flake.modules.nixos.daily-discord-bio = flake.lib.nixos.mkAspect []
     ({
       lib,
@@ -56,6 +93,10 @@ in
               ExecStart = pkgs.writeScript "daily-discord-bio.sh" ''
                 #!${pkgs.bash}/bin/bash
                 BIO="$(${pkgs.bash}/bin/bash ${cfg.bio.script})"
+                if (( $(cat "$BIO" | wc -c) > 300 )); then
+                  echo "E: bio is too many characters!"
+                  exit 1
+                fi
                 ${pkgs.curl}/bin/curl -v 'https://discord.com/api/v9/users/%40me/profile' \
                   --compressed \
                   -X PATCH \
