@@ -110,12 +110,12 @@ in
 
       programs.niri.settings.prefer-no-csd = true;
 
-      programs.niri.settings.layout.gaps = 8;
+      programs.niri.settings.layout.gaps = 16;
       programs.niri.settings.layout.struts = {
-        left   = 4;
-        right  = 4;
-        top    = 4;
-        bottom = 4;
+        left   = 16;
+        right  = 16;
+        top    = 16;
+        bottom = 16;
       };
       programs.niri.settings.layout.preset-column-widths = [
         { proportion = 1. / 3.; }
@@ -136,6 +136,10 @@ in
         {
           matches = [{ app-id = "Alacritty"; }];
           opacity = 0.95;
+        }
+        {
+          geometry-corner-radius = 12.0;
+          clip-to-geometry = true;
         }
       ];
 
