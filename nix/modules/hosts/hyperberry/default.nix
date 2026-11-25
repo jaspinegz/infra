@@ -128,6 +128,7 @@ in
         enable = true;
         settings.PasswordAuthentication = false;
       };
+      programs.mosh.enable = true;
 
       services.fail2ban.enable = true;
 
@@ -165,7 +166,7 @@ in
             repository = "s3:s3.eu-central-1.s4.mega.io/restic-hyperberry-data";
             passwordFile = config.age.secrets.restic-password.path;
             environmentFile = config.age.secrets.restic-envvars.path;
-            progressFps = 0.5;
+           progressFps = 0.5;
           };
           mkBackup = opts: defaults // opts;
         in
@@ -268,6 +269,53 @@ in
               ];
               timerConfig.OnCalendar = "*-*-* 07:35:00";
             };
+            # Backup to foo2berry
+            hyperberry-data-foo2berry =
+              let
+                tag = "hyperberry-data-foo2berry";
+              in
+              mkBackup {
+                paths = [
+                  "/data"
+                ];
+                repository = "sftp:foo2berry:/data/hyperberry-backups/hyperberry-data";
+                extraBackupArgs = [
+                  # Decorate with tag for pruning
+                  "--tag=${tag}"
+                ];
+                pruneOpts = [
+                  # Limit ForgetGroup to this backup
+                  "--tag=${tag}"
+                  # Set keep parameters
+                  "--keep-daily=8"
+                  "--keep-weekly=8"
+                  "--keep-monthly=6"
+                ];
+                timerConfig.OnCalendar = "*-*-* 04:00:00";
+              };
+            hyperberry-photos-foo2berry =
+              let
+                tag = "hyperberry-photos-foo2berry";
+              in
+              mkBackup {
+                paths = [
+                  "/media/photos"
+                ];
+                repository = "sftp:foo2berry:/data/hyperberry-backups/hyperberry-photos";
+                extraBackupArgs = [
+                  # Decorate with tag for pruning
+                  "--tag=${tag}"
+                ];
+                pruneOpts = [
+                  # Limit ForgetGroup to this backup
+                  "--tag=${tag}"
+                  # Set keep parameters
+                  "--keep-daily=8"
+                  "--keep-weekly=8"
+                  "--keep-monthly=6"
+                ];
+                timerConfig.OnCalendar = "*-*-* 06:00:00";
+              };
           };
         };
 
