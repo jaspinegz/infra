@@ -12,6 +12,8 @@ let
     # File tools
     exiftool
     diffoscope
+    # Video
+    ffmpeg
     # Python
     python313
     uv

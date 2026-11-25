@@ -7,14 +7,11 @@ BUILDER_OPTS := \
 BUILDERS_HB := \
 		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
 
-#TODO
 BUILDERS := \
 		ssh://builder@hyperberry x86_64-linux - 16 2 ; \
 		ssh://builder@hyperberry aarch64-linux - 8 2 ; \
 		ssh://builder@publicproxy aarch64-linux - 8 20 ; \
 		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
-
-BUILDERS_WIFI_OUT :=
 
 HOME_MANAGER := home-manager --extra-experimental-features "nix-command flakes"
 
@@ -68,6 +65,7 @@ tauberry-sdcard: update-local-inputs update-index
 airberry: update-local-inputs update-index
 	sudo darwin-rebuild switch \
 		$(BUILDER_OPTS) \
+		--option builders '$(BUILDERS)' \
 		--flake .#airberry 
 
 miniberry: update-local-inputs update-index

@@ -94,6 +94,7 @@ in
           # command-line tools
           "gdb"
           "binutils" # gobjdump
+          "mosh"
           # software
           "tiger-vnc"
         ];
