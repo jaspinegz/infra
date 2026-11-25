@@ -48,6 +48,7 @@ in
         home-manager.desktop-xdg
         home-manager.firefox
         home-manager.niri
+        home-manager.waybar
         home-manager.way-displays
         # Programs
         home-manager.alacritty
