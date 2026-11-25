@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-### This bash utility, `m`, is a thin wrapper to run GNU Make in any subtree of
-### a Make project. For example, where ./ contains a Makefile, running `m` in
+### This bash utility, `b`, is a thin wrapper to run GNU Make in any subtree of
+### a Make project. For example, where ./ contains a Makefile, running `b` in
 ### ./a/b/c is equivalent to running `make` under `./`
 MAKE="/usr/bin/env make"
 
