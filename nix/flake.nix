@@ -53,12 +53,13 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
 
-    nixpkgs-immich.url = "github:nixos/nixpkgs?rev=0bb2eedc20e4739f29e8045034f2828ad7054f8f";
-    nixpkgs-ollama.url = "github:nixos/nixpkgs?rev=9d29d5f667d7467f98efc31881e824fa586c927e";
+    nixpkgs-immich.url    = "github:nixos/nixpkgs?rev=0bb2eedc20e4739f29e8045034f2828ad7054f8f";
+    nixpkgs-ollama.url    = "github:nixos/nixpkgs?rev=9d29d5f667d7467f98efc31881e824fa586c927e";
     nixpkgs-tailscale.url = "github:nixos/nixpkgs?rev=7aaa00e7cc9be6c316cb5f6617bd740dd435c59d";
-    nixpkgs-aseprite.url = "github:nixos/nixpkgs?rev=49a4bd0573c376468dd7996ddb6f9fa31d8c4d97";
+    nixpkgs-aseprite.url  = "github:nixos/nixpkgs?rev=49a4bd0573c376468dd7996ddb6f9fa31d8c4d97";
 
     nixpkgs-trilium.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-nvidia.url  = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     # friends
     keys-natter = { url = "https://github.com/Naterjack.keys"; flake = false; };
@@ -119,6 +120,7 @@
               nixpkgs-tailscale
               nixpkgs-aesprite
               nixpkgs-trilium
+              nixpkgs-nvidia
               ;
           };
         in

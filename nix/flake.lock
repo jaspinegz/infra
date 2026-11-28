@@ -23,7 +23,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-TCrV2hRjG3Q6HBwq60uR05TrxB+N5Q0EuulxnPCINWE=",
+        "narHash": "sha256-snAK4pyGnSZ3hJQomEr/suXQFO7D9DOW6xcoDphI8Yg=",
         "path": "./agenix-secrets",
         "type": "path"
       },
@@ -736,7 +736,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-78kN4397qLSkvp8IpNE/XJKzaRHqXTJXB2jdpE93COc=",
+        "narHash": "sha256-/eQBDlWUWMQqR9ctYRABZMjMxhQQvNw02jiyY0yqTlc=",
         "path": "./vendor/mandoc",
         "type": "path"
       },
@@ -819,7 +819,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-bn45r6ry064KM6lJnY/oEdid38eejAdqOR/d3Hw6D2c=",
+        "narHash": "sha256-hfrRwxtHW9N+r/Lm2PENytTs+T4kTzsY8l70xcz0JHI=",
         "path": "./vendor/neoforge-1-21-1",
         "type": "path"
       },
@@ -1022,7 +1022,7 @@
     "nix-time": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-B3hdQtg/9/DFeYxl3SEjA5qqmKBmFnk6yBU3GlaH23k=",
+        "narHash": "sha256-CmwZKPlhcySy0lxLyW/c7exgDb4evrzFyRrbERPAdDY=",
         "path": "./vendor/flockenzeit",
         "type": "path"
       },
@@ -1190,6 +1190,22 @@
         "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "c7ab75210cb8cb16ddd8f290755d9558edde7ee1",
+        "type": "github"
+      }
+    },
+    "nixpkgs-nvidia": {
+      "locked": {
+        "lastModified": 1795371335,
+        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -1578,6 +1594,7 @@
         "nixpkgs-aseprite": "nixpkgs-aseprite",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-immich": "nixpkgs-immich",
+        "nixpkgs-nvidia": "nixpkgs-nvidia",
         "nixpkgs-ollama": "nixpkgs-ollama",
         "nixpkgs-tailscale": "nixpkgs-tailscale",
         "nixpkgs-trilium": "nixpkgs-trilium",
@@ -2025,7 +2042,7 @@
       },
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-Ol7GfuqSsH1T4isIAK6tM9/ghI4e9yKZQfvepXFkXNg=",
+        "narHash": "sha256-8RSR6bwh8L6pcyQC1fvU2ooDF9wJ+7nlcv6AOjgt+Qs=",
         "path": "./vendor/weirdfish-server",
         "type": "path"
       },

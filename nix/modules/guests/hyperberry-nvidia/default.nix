@@ -3,6 +3,7 @@
   lib,
   globals,
   prebuiltPackages,
+  prebuiltPackageBranches,
   ...
 } @args:
 
@@ -37,7 +38,7 @@ let
 
      let
        secrets = config.by.git-secrets;
-       nvidia = config.boot.kernelPackages.nvidiaPackages.stable;
+       nvidia = config.boot.kernelPackages.nvidiaPackages.latest;
      in
      {
        microvm.vcpu = 4;
@@ -75,6 +76,8 @@ let
          ];
 
        boot = {
+         kernelPackages = lib.mkForce pkgs.linuxPackages_latest;    
+
          kernelModules = [
            "nvidia"
            "nvidia_modeset"
@@ -148,9 +151,10 @@ let
      writableNixStore = true;
    };
 
-   microvmArgs = {
+   microvmArgs = rec {
     enable = true;
     system = "x86_64-linux";
+    pkgs = prebuiltPackageBranches.nixpkgs-nvidia.${system};
     tags = with flake.tags; [ ];
     extraModules = guestModules;
     inherit hostName microvmConfig;
@@ -162,7 +166,7 @@ in
   flake.nixosConfigurations.${hostName} = flake.lib.mkNixOS rec {
     system = "x86_64-linux";
     specialArgs = {
-      pkgs = prebuiltPackages.${system};
+      pkgs = prebuiltPackageBranches.nixpkgs-nvidia.${system};
     };
     modules = with flake.modules; guestModules ++ [
       # We need to apply MicroVM defaults for this explicit NixOS configuration.

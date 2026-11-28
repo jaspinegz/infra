@@ -33,6 +33,7 @@ in
           checkReversePath = "loose";
           allowedTCPPorts = [
             22
+            8000
           ];
           interfaces."br0".allowedTCPPorts = [
             11434 # ollama
