@@ -66,6 +66,14 @@ in
               type filter hook forward priority -1; policy accept;
               # Block br1 from reaching ethernet directly (must use WireGuard)
               iifname "br1" oifname "${by.hardware.interfaces.ethernet}" drop
+              # Allow br1 <-> wg0
+              iifname "br1" oifname "wg0" accept
+              iifname "wg0" oifname "br1" ct state established,related accept
+            }
+
+            chain postrouting {
+              type nat hook postrouting priority 100;
+              oifname "wg0" ip saddr 10.0.9.0/24 masquerade
             }
           '';
         };
@@ -90,25 +98,18 @@ in
           privateKeyFile = config.age.secrets.wg0-key.path;
           postUp = ''
             # Policy routing: send br1 subnet traffic via wg0
-            ${ip} route add ${br1-subnet} dev br1 table 51820
-            ${ip} route add default dev wg0 table 51820
+            ${ip} route replace ${br1-subnet} dev br1 table 51820
+            ${ip} route replace default dev wg0 table 51820
             ${ip} rule add from ${br1-subnet} table 51820 priority 100
-
-            # Forward br1 traffic through wg0
-            ${nft} add table inet wg-br1
-            ${nft} add chain inet wg-br1 forward '{ type filter hook forward priority 0; policy accept; }'
-            ${nft} add rule inet wg-br1 forward iifname "br1" oifname "wg0" accept
-            ${nft} add rule inet wg-br1 forward iifname "wg0" oifname "br1" ct state established,related accept
-            ${nft} add chain inet wg-br1 postrouting '{ type nat hook postrouting priority 100; }'
-            ${nft} add rule inet wg-br1 postrouting oifname "wg0" ip saddr ${br1-subnet} masquerade
           '';
           postDown = ''
             ${ip} rule del from ${br1-subnet} table 51820 priority 100 || true
             ${ip} route del default dev wg0 table 51820 || true
             ${ip} route del ${br1-subnet} dev br1 table 51820 || true
-            ${nft} delete table inet wg-br1
           '';
         };
+
+      systemd.services."wg-quick-wg0".after = [ "sys-devices-virtual-net-br1.device" ];
 
       # Configure bridge for MicroVMs
       systemd.network.netdevs."br0" = {
@@ -158,6 +159,7 @@ in
           Address = [ "10.0.9.1/24" ];
           DHCPServer = true;
           IPv6SendRA = true;
+          ConfigureWithoutCarrier = true;
         };
       };
 

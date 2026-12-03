@@ -23,7 +23,7 @@
     "agenix-secrets": {
       "locked": {
         "lastModified": 1,
-        "narHash": "sha256-snAK4pyGnSZ3hJQomEr/suXQFO7D9DOW6xcoDphI8Yg=",
+        "narHash": "sha256-sKNhzw/WM5fyz3slGD4/PrzfSDAetangKKqZ8Ha9ABg=",
         "path": "./agenix-secrets",
         "type": "path"
       },
@@ -690,7 +690,7 @@
     "keys-natter": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=",
+        "narHash": "sha256-Ly7IZ912wGN2PuSavCq/jPtrqgSitSP2+SNa0Gg1GZk=",
         "type": "file",
         "url": "https://github.com/Naterjack.keys"
       },
