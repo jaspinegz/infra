@@ -53,6 +53,7 @@ in
       nixos.vm-jellyfin
       nixos.vm-trilium
       nixos.vx-jupiter
+      nixos.vx-jupiter-forward
       nixos.vm-gos-update-server
       nixos.vm-nvidia
       # Services

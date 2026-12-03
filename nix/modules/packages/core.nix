@@ -13,6 +13,7 @@ let
     bzip2
     coreutils
     curl
+    axel
     diffutils
     file
     findutils

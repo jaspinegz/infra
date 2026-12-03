@@ -33,13 +33,14 @@ in
           checkReversePath = "loose";
           allowedTCPPorts = [
             22
-            8000
           ];
           interfaces."br0".allowedTCPPorts = [
             11434 # ollama
           ];
           interfaces."tailscale0".allowedTCPPorts = [
             8080 # jenkins
+            80
+            443
           ];
         };
         interfaces."${by.hardware.interfaces.ethernet}" = {

@@ -38,6 +38,7 @@ with keys.ssh.hosts;
   "agenix/hyperberry/restic-envvars.age".publicKeys  = (withDefault hyperberry.keys);
   "agenix/hyperberry/jenkins-gpg-key.age".publicKeys = (withDefault hyperberry.keys);
   "agenix/hyperberry/jjb-token.age".publicKeys       = (withDefault hyperberry.keys);
+  "agenix/hyperberry/cloudflare-key.age".publicKeys  = (withDefault hyperberry.keys);
   # piberry
   "agenix/piberry/cloudflare-key.age".publicKeys     = (withDefault wg.keys);
   # tauberry
