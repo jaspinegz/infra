@@ -47,7 +47,6 @@ in
         xwayland-satellite
         #bar
         i3status-rust
-        i3bar-river
       ];
 
       programs.niri.enable = true;
@@ -100,7 +99,6 @@ in
       };
 
       programs.niri.settings.spawn-at-startup = [
-        { argv = ["i3bar-river"]; }
         { argv = ["nfsm"]; }
         { argv = ["awww-daemon"]; }
         { argv = ["way-displays"]; }
