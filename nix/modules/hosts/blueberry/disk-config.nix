@@ -31,13 +31,13 @@ in
           device = mkLabel "NIXOS_ROOT";
         };
         "/mnt/shared" = {
-          fsType = "ext4";
+          fsType = "ntfs";
           device = mkLabel "BBY_SHARED";
-	};
-	"/home" = {
+        };
+        "/home" = {
           fsType = "ext4";
           device = mkLabel "NIXOS_HOME";
-	};
+        };
         "/media" = {
           depends = [ "/mnt/shared" ];
           fsType = "none";
