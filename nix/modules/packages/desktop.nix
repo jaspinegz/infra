@@ -35,7 +35,6 @@ let
     llm
   ] ++ (lib.optionals pkgs.stdenv.isLinux [
     # Linux-specific packages
-    bitwarden-desktop
     isd
     socat
   ]) ++ (lib.optionals pkgs.stdenv.isDarwin [

@@ -2,6 +2,7 @@
   inputs,
   lib,
   prebuiltPackages,
+  prebuiltPackageBranches,
   ...
 } @args:
 
@@ -183,10 +184,9 @@ in
     in
     {
       home.stateVersion = "26.05";
-      home.packages = with pkgs; [
+      home.packages = (with pkgs; [
         # Socials
-        vesktop
-        signal-desktop
+        obs-studio
         # Editors
         pkgs-aseprite.aseprite
         darktable
@@ -200,7 +200,6 @@ in
         chromium
         # Music
         feishin
-        tidal-hifi
         # Virtualization
         qemu
         #TODO: pin 
@@ -210,9 +209,13 @@ in
         vlc
         # Utilities
         wootility
-        bitwarden-desktop
         keylight
-      ];
+      ]) ++ (with prebuiltPackageBranches.nixpkgs-unstable.${pkgs.system}; [
+        vesktop
+        signal-desktop
+        bitwarden-desktop
+        tidal-hifi
+      ]);
     });
 
   flake.deploy.nodes.blueberry = {
