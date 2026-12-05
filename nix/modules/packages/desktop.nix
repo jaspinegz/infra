@@ -36,6 +36,7 @@ let
     deploy-rs
     # AI stuff
     pkgs-unstable.${system}.llm
+    pkgs-unstable.${system}.opencode
   ] ++ (lib.optionals pkgs.stdenv.isLinux [
     # Linux-specific packages
     isd
