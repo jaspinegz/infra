@@ -1,11 +1,14 @@
 {
   inputs,
   lib,
+  prebuiltPackageBranches,
   ...
 } @args:
 
 let
   inherit (args.config) flake;
+  
+  pkgs-unstable = prebuiltPackageBranches.nixpkgs-unstable;
 
   mkPackages = system: pkgs: with pkgs; [
     # Terminal
@@ -32,7 +35,7 @@ let
     # System management
     deploy-rs
     # AI stuff
-    llm
+    pkgs-unstable.${system}.llm
   ] ++ (lib.optionals pkgs.stdenv.isLinux [
     # Linux-specific packages
     isd
