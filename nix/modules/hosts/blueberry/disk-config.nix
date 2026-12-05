@@ -33,6 +33,7 @@ in
         "/mnt/shared" = {
           fsType = "ntfs";
           device = mkLabel "BBY_SHARED";
+          options = [ "nofail" ];
         };
         "/home" = {
           fsType = "ext4";
@@ -42,7 +43,7 @@ in
           depends = [ "/mnt/shared" ];
           fsType = "none";
           device = "/mnt/shared/nixos/media";
-          options = [ "bind" ];
+          options = [ "bind" "nofail" ];
         };
       };
     });
