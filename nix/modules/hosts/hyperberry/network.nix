@@ -33,6 +33,7 @@ in
           checkReversePath = "loose";
           allowedTCPPorts = [
             22
+            8000
           ];
           interfaces."br0".allowedTCPPorts = [
             11434 # ollama
@@ -44,10 +45,10 @@ in
           ];
         };
         interfaces."${by.hardware.interfaces.ethernet}" = {
-          #ipv4.addresses = [{
-          #  address = "192.168.1.10";
-          #  prefixLength = 24;
-          #}];
+          ipv4.addresses = [{
+            address = "192.168.1.10";
+            prefixLength = 24;
+          }];
         };
         defaultGateway = {
           address = "192.168.1.1";
