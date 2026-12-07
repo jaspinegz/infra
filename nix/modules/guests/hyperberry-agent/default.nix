@@ -53,7 +53,13 @@ let
 
        programs.firejail.enable = true;
 
-       environment.systemPackages = with pkgs; [ by.bin' claude-code opencode ];
+       environment.systemPackages = with pkgs; [
+         by.bin'
+         claude-code
+         opencode
+         dolt
+         beads
+       ];
      })
    ];
 
