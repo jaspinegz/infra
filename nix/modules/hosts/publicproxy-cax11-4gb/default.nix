@@ -19,6 +19,7 @@ in
       (with flake.tags; flake.lib.use [
         flake-default
         nixos-base
+        nixos-host
       ])
       nixos.publicproxy-cax11-4gb
       nixos.publicproxy-cax11-4gb-hardware

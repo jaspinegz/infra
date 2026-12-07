@@ -7,7 +7,7 @@ let
 in
 
 {
-  flake.modules.nixos.___ = flake.lib.nixos.mkAspect (with flake.tags; [ nixos-base ])
+  flake.modules.nixos.___ = flake.lib.nixos.mkAspect (with flake.tags; [ nixos-host ])
     ({
       lib,
       config,

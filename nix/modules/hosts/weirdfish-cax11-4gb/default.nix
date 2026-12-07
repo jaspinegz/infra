@@ -26,6 +26,7 @@ in
       (with flake.tags; flake.lib.use [
         flake-default
         nixos-base
+        nixos-host
       ])
       nixos.weirdfish-cax11-4gb
       nixos.weirdfish-cax11-4gb-hardware

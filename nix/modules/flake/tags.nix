@@ -26,6 +26,7 @@ with lib;
     nixos-desktop      = lib'.mkTag "nixos-desktop";
     nixos-privileged   = lib'.mkTag "nixos-privileged";
     nixos-workstation  = lib'.mkTag "nixos-workstation";
+    nixos-host         = lib'.mkTag "nixos-host";
     raspberry-pi       = lib'.mkTag "raspberry-pi";
   };
 }

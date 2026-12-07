@@ -33,6 +33,7 @@ in
           checkReversePath = "loose";
           allowedTCPPorts = [
             22
+            3022
             8000
           ];
           interfaces."br0".allowedTCPPorts = [

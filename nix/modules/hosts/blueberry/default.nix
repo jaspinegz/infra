@@ -20,6 +20,7 @@ in
         (with flake.tags; flake.lib.use [
           flake-default
           nixos-base
+          nixos-host
           nixos-workstation
           nixos-desktop
         ])

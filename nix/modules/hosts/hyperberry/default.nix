@@ -24,6 +24,7 @@ in
       (with flake.tags; flake.lib.use [
         flake-default
         nixos-base
+        nixos-host
         nixos-workstation
         nixos-privileged
       ])
@@ -56,6 +57,7 @@ in
       nixos.vx-jupiter-forward
       nixos.vm-gos-update-server
       nixos.vm-nvidia
+      nixos.vm-agent
       # Services
       nixos.hyperberry-jenkins
       nixos.daily-discord-bio
