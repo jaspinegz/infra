@@ -33,6 +33,8 @@ in
 
           echo "plant-based computer enthusiast (v$DAYS)"
           echo ""
+          echo "100% grass-fed organic & free-range produce"
+          echo ""
           echo "Usage: jasper [OPTIONS]"
           echo ""
           echo "Options:"
@@ -40,8 +42,6 @@ in
           echo "    https://weirdfi.sh"
           echo "  -C, --code   Self-hosted code repository for myself and friends."
           echo "    https://git.weirdfi.sh"
-          echo ""
-          echo "${gitrev}"
         '';
       };
     });
