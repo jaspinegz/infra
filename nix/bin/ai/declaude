@@ -1,26 +1,42 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+BWRAP_NIX_STORE="--ro-bind /nix /nix"
+BWRAP_NIX_DAEMON="--ro-bind /nix/var/nix/daemon-socket /nix/var/nix/daemon-socket"
+if [ "${1:-}" == "--rw-store" ]; then
+    shift;
+    BWRAP_NIX_STORE="--bind /nix /nix"
+    BWRAP_NIX_DAEMON=
+fi
+
+BWRAP_SRV=
+if [ "${1:-}" == "--srv" ]; then
+    shift;
+    BWRAP_SRV="--bind /srv /srv"
+fi
+
 USER_PWD="$(pwd)"
 SANDBOX_HOME="$HOME/.claude-sandbox"
 mkdir -p "$SANDBOX_HOME"
 
 exec bwrap \
   --ro-bind /etc /etc \
-  --ro-bind /nix /nix \
   --ro-bind /run /run \
   --ro-bind /usr /usr \
+  ${BWRAP_NIX_STORE} \
+  ${BWRAP_NIX_DAEMON} \
+  ${BWRAP_SRV} \
+  --bind "$USER_PWD" /workspace \
+  --bind "$SANDBOX_HOME" "$SANDBOX_HOME" \
   --proc /proc \
   --dev /dev \
   --symlink /usr/lib64 /lib64 \
   --tmpfs /tmp \
   --unshare-all \
+  --cap-drop ALL \
+  --new-session \
   --share-net \
   --die-with-parent \
-  --new-session \
-  --cap-drop ALL \
-  --bind "$USER_PWD" /workspace \
-  --bind "$SANDBOX_HOME" "$SANDBOX_HOME" \
   --setenv HOME "$SANDBOX_HOME" \
   --setenv IS_SANDBOX 1 \
   --chdir /workspace \

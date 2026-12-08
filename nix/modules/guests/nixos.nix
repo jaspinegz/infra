@@ -258,6 +258,7 @@ in
                 mountPoint = "/nix/.ro-store";
                 tag = "ro-store";
                 proto = "virtiofs";
+                cache = lib.mkForce "never";
               }
               {
                 source = "/var/lib/microvms/${hostName}/journal";
@@ -289,6 +290,7 @@ in
                 mountPoint = "/nix/.rw-store";
                 tag = "rw-store";
                 proto = "virtiofs";
+                cache = lib.mkForce "never";
               }
             ];
 

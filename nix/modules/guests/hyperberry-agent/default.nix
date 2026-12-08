@@ -46,9 +46,23 @@ let
        nvidia = config.boot.kernelPackages.nvidiaPackages.latest;
      in
      {
-       microvm.vcpu = 6;
-       microvm.mem = 1024 * 6 + 1;
+       microvm.vcpu = 10;
+       microvm.mem = 1024 * 8 + 1;
        microvm.shares = [
+         {
+           proto = "virtiofs";
+           tag = "srv-git";
+           source = "${dataDir}/git";
+           mountPoint = "/srv/git";
+           cache = "never";
+         }
+         {
+           proto = "virtiofs";
+           tag = "srv-releases";
+           source = "${dataDir}/releases";
+           mountPoint = "/srv/releases";
+           cache = "never";
+         }
        ];
 
        programs.firejail.enable = true;
