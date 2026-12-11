@@ -46,15 +46,15 @@ in
           ];
         };
         interfaces."${by.hardware.interfaces.ethernet}" = {
+          useDHCP = lib.mkForce true;
           ipv4.addresses = [{
-            address = "192.168.1.10";
+            # Jasmine Rice: 2-20 are safe.
+            # DHCP pool is 21-249.
+            address = "192.168.13.10";
             prefixLength = 24;
           }];
         };
-        defaultGateway = {
-          address = "192.168.1.1";
-          interface = by.hardware.interfaces.ethernet;
-        };
+        # Don't define defaultGateway, we pick it up from DHCP.
       };
 
       systemd.network.enable = true;
