@@ -42,7 +42,11 @@ in
           ];
         };
       }
+      # Home-manager
       darwin.home-manager
+      {
+        by.presets.home-manager.user = "admin";
+      }
       home-manager.foo2berry
       home-manager.foo2berry-hardware
       # MicroVMs
@@ -231,11 +235,6 @@ in
 
   flake.modules.home-manager.foo2berry = flake.lib.v2.home-manager.mkAspect {
     extraModules = with flake.modules; [ 
-      # Home-manager
-      darwin.home-manager
-      {
-        by.presets.home-manager.user = "admin";
-      }
     ];
     module =
       {
