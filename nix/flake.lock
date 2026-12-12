@@ -22,11 +22,11 @@
     },
     "agenix-secrets": {
       "locked": {
-        "path": "./agenix-secrets",
+        "path": "../agenix-secrets",
         "type": "path"
       },
       "original": {
-        "path": "./agenix-secrets",
+        "path": "../agenix-secrets",
         "type": "path"
       },
       "parent": []
