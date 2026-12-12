@@ -13,6 +13,7 @@ in
     }:
 
     let
+      # e2label, fatlabel, ntfslabel
       mkLabel = label: "/dev/disk/by-label/${label}";
     in
     {
@@ -34,10 +35,6 @@ in
           fsType = "ntfs";
           device = mkLabel "BBY_SHARED";
           options = [ "nofail" ];
-        };
-        "/home" = {
-          fsType = "ext4";
-          device = mkLabel "NIXOS_HOME";
         };
         "/media" = {
           depends = [ "/mnt/shared" ];
