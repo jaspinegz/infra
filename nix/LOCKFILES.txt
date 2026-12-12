@@ -1,0 +1,13 @@
+There is an issue with CppNix/Lix lock-file interaction which has been driving
+me insane. I don't know how to fix it yet, but this is what I know.
+
+lix-project #1140 tracks this issue.
+
+cassandracomar: (paraphrased)
+  When using path:./relative/path syntax...
+	CppNix treats it as bare ./relative/path, which isn't supported by Lix.
+	CppNix generates a lock-file that is incompatible with Lix.
+
+	If Lix re-generates that lock-file, CppNix treats it as stale, but can use it.
+
+TODO: Move off of Lix for now.

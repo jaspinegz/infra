@@ -6,7 +6,7 @@ in
 pkgs.mkShellNoCC {
   packages = with pkgs; [ 
     # Repository
-    git git-crypt openssh gnupg pinentry-curses expect
+    nix git git-crypt openssh gnupg pinentry-curses expect
     # Terminal
     ripgrep bat
   ];
