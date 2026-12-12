@@ -220,7 +220,7 @@ in
             boot.loader.systemd-boot.enable = lib.mkForce false;
 
             microvm.hypervisor = lib.mkDefault "cloud-hypervisor";
-            system.stateVersion = lib.mkDefault "24.11";
+            system.stateVersion = lib.mkDefault "26.05";
 
             nix.nixPath = [
               "nixpkgs=${pkgs'.path}"
@@ -258,7 +258,7 @@ in
                 mountPoint = "/nix/.ro-store";
                 tag = "ro-store";
                 proto = "virtiofs";
-                cache = lib.mkForce "never";
+                #cache = lib.mkForce "never";
               }
               {
                 source = "/var/lib/microvms/${hostName}/journal";

@@ -71,23 +71,38 @@ in
 
       services.nginx =
         let
-          destination = "100.124.221.25";
           domain = git-secrets.foo2berry.domain;
-          subdomain = "hyperberry.immich.${domain}";
-
-          locations."/" = {
-            proxyPass = "https://${destination}";
-            proxyWebsockets = true;
-          };
+          immich = "hyperberry.immich.${domain}";
+          jellyfin = "hyperberry.jellyfin.${domain}";
         in
         {
           enable = true;
           recommendedProxySettings = true;
-          virtualHosts."${subdomain}" = {
-            serverName = subdomain;
+          virtualHosts."${immich}" = {
+            serverName = immich;
             forceSSL = true;
             enableACME = true;
-            inherit locations;
+            locations."/" =
+              let
+                destination = "100.124.221.25";
+              in
+              {
+                proxyPass = "https://${destination}";
+                proxyWebsockets = true;
+              };
+          };
+          virtualHosts."${jellyfin}" = {
+            serverName = jellyfin;
+            forceSSL = true;
+            enableACME = true;
+            locations."/" =
+              let
+                destination = "100.91.239.123";
+              in
+              {
+                proxyPass = "https://${destination}";
+                proxyWebsockets = true;
+              };
           };
         };
 

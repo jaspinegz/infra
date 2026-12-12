@@ -58,8 +58,8 @@
     nixpkgs-tailscale.url = "github:nixos/nixpkgs?rev=7aaa00e7cc9be6c316cb5f6617bd740dd435c59d";
     nixpkgs-aseprite.url  = "github:nixos/nixpkgs?rev=49a4bd0573c376468dd7996ddb6f9fa31d8c4d97";
 
-    nixpkgs-trilium.url   = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-nvidia.url    = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-trilium.url   = "github:nixos/nixpkgs?rev=19cfded70b91ca0981373973c5b1efffdd4d6647";
+    nixpkgs-nvidia.url    = "github:nixos/nixpkgs?rev=619c39f6eac5d1ed6b8f073a9414baf7034b2356";
     nixpkgs-unstable.url  = "github:nixos/nixpkgs/nixos-unstable";
 
     # friends

@@ -39,50 +39,50 @@ update-local-inputs:
 	nix flake update agenix-secrets
 
 # Build host-specific configurations
-hyperberry: update-local-inputs update-index
+hyperberry: update-index
 	sudo nixos-rebuild switch --no-reexec --flake .#hyperberry $(NOM) ; \
 
-blueberry: update-local-inputs update-index
+blueberry: update-index
 	# Go!
 	sudo nixos-rebuild switch --flake .#blueberry \
 		$(BUILDER_OPTS) \
 		--builders '$(BUILDERS)' \
 		$(NOM)
 
-piberry: update-local-inputs update-index
+piberry: update-index
 	sudo nixos-rebuild --max-jobs 0 switch --flake .#piberry \
 		$(BUILDER_OPTS) \
 		--builders '$(BUILDERS)' 
 
-piberry-sdcard: update-local-inputs update-index
+piberry-sdcard: update-index
 	sudo $(NIX) build .#nixosConfigurations.piberry.config.system.build.images.sd-card
 
-tauberry: update-local-inputs update-index
+tauberry: update-index
 	sudo nixos-rebuild --max-jobs 0 switch --flake .#tauberry \
 		$(BUILDER_OPTS) \
 		--builders '$(BUILDERS)' \
 		$(NOM)
 
-tauberry-sdcard: update-local-inputs update-index
+tauberry-sdcard: update-index
 	sudo $(NIX) build .#nixosConfigurations.tauberry.config.system.build.images.sd-card
 
-airberry: update-local-inputs update-index
+airberry: update-index
 	sudo darwin-rebuild switch \
 		$(BUILDER_OPTS) \
 		--option builders '$(BUILDERS)' \
 		--flake .#airberry 
 
-miniberry: update-local-inputs update-index
+miniberry: update-index
 	sudo darwin-rebuild switch \
 		--flake .#miniberry \
 		--option builders '$(BUILDERS)'
 		--option builders-use-substitutes true \
 		--option always-allow-substitutes true
 
-bootstrap-weirdfi.sh: update-local-inputs update-index
+bootstrap-weirdfi.sh: update-index
 	$(NIX) run github:nix-community/nixos-anywhere -- --generate-hardware-config nixos-generate-config ./systems/weirdfi.sh-cax11-4gb/hardware-configuration.nix --flake .#weirdfish-cax11-4gb --target-host "root@weirdfi.sh"
 
-bootstrap-publicproxy: update-local-inputs update-index
+bootstrap-publicproxy: update-index
 	$(NIX) run github:nix-community/nixos-anywhere -- --generate-hardware-config nixos-generate-config ./systems/publicproxy-cax11-4gb/hardware-configuration.nix --flake .#publicproxy-cax11-4gb --target-host "root@publicproxy"
 
 deploy: update-index
