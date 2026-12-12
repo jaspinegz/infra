@@ -22,6 +22,10 @@ HOSTNAME := $(shell hostname -s)
 
 .PHONY: hyperberry piberry airberry update
 
+configure-nix:
+	mkdir -p ~/.config/nix
+	echo "extra-experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+
 update-index:
 	git add -A
 
@@ -127,14 +131,16 @@ midnight-release:
 update:
 	$(NIX) flake update
 
-render-flakegraph:
-	nix build .#packages.x86_64-linux.flakegraph || true
-
-show-flakegraph: render-flakegraph
-	qiv ./result/hosts.png
-
 setup-remotes:
 	git remote add github git@github.com:jaspinegz/d1.git || true
 	git remote add weirdfish jaspine@weirdfi.sh:/data/git/jaspine/infra || true
 	git fetch weirdfish
 	git branch -u weirdfish/master
+
+iso-x86_64:
+	nixos-rebuild build-image --image-variant iso --flake .#nixos-minimal-aarch64
+	#nix-shell -p nixos-rebuild --run 'nixos-rebuild build-image --image-variant iso --flake .#nixos-minimal-x86_64'
+
+iso-aarch64:
+	nixos-rebuild build-image --image-variant iso --flake .#nixos-minimal-aarch64
+	#nix-shell -p nixos-rebuild --run 'nixos-rebuild build-image --image-variant iso --flake .#nixos-minimal-aarch64'
