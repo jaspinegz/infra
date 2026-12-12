@@ -37,7 +37,6 @@ in
           ];
         })
         nixos.avahi
-        nixos.desktop-wooting
         nixos.drivers-maccel
         nixos.drivers-nvidia
         nixos.home-manager
@@ -209,7 +208,6 @@ in
         # Media
         vlc
         # Utilities
-        wootility
         keylight
       ]) ++ (with prebuiltPackageBranches.nixpkgs-unstable.${pkgs.system}; [
         vesktop
