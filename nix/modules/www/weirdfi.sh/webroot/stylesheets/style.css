@@ -2,10 +2,11 @@
 /* thanks https://causal.agency for the inspiration <3 */
 :root {
   --bg: #14141c;
+  --bg-dark: black;
   --fg: #fff;
   --c1: #d8b2cd;
   --c2: #bba481;
-  --c3: #879274;
+  --c3: #485e4c;
   /* --c4: #645e72; */
   /* --c5: #453a4f; */
 }
@@ -13,9 +14,11 @@
 html {
   font-family: "EB Garamond", serif;
   line-height: 1.5em;
-  background-color: var(--bg);
+  background: linear-gradient(var(--bg), var(--bg-dark));
   color: var(--fg);
   scroll-behavior: smooth;
+
+  height: 100% !important;
 }
 
 .Pp {
@@ -65,6 +68,10 @@ code.Nm, code.Fl, code.Cm, code.Ic, code.In, code.Fd, code.Fn,
 code.Cd {
   font-weight: bold;
   font-family: inherit;
+}
+
+.header {
+  border-radius: 1em;
 }
 
 div.head, div.foot {
@@ -330,7 +337,4 @@ sup {
   font-family: monospace;
   margin: 0 !important;
   padding: 0 !important;
-}
-
-.directory > ul > li {
 }

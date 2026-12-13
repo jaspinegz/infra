@@ -98,6 +98,14 @@ in
               path = ./resources/marbled-frost.png;
             }
             {
+              name = "merry-go-round.jpg";
+              path = ./resources/headers/001-merry-go-round.jpg;
+            }
+            {
+              name = "victoria-street.jpg";
+              path = ./resources/headers/002-victoria-street.jpg;
+            }
+            {
               name = "under-construction.png";
               path = ./resources/under-construction.png;
             }
