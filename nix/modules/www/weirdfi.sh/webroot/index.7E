@@ -1,0 +1,33 @@
+@header@
+.
+.Sh NAME
+.Nm Jasper
+.Nd plant-based computer enthusiast (they/he)
+.Sh SYNPOSIS
+.Pp
+Hi, I'm Jasper. This is my website, where I overshare on the internet. It's
+good for the soul.
+.Pp
+I'm 25-years-old, and identify as male-leading non-binary. I don't really mind
+about pronouns, lots of friends use they/them, and lots use he/him. Use
+whatever feels natural, just be respectful.
+.Pp 
+I'm interested in video games, linux systems, and sustainable living. I'd like
+to make more art, physical and digital, and maybe make a video game one day.
+I also stream on Twitch
+.Lk https://www.twitch.tv/jaspinegz here ,
+every milennia or so, where I play games like Celeste, Hollow Knight, Valorant,
+and sometimes write code. Feel free to tune in. :)
+.Pp
+I work as a customer support administrator (amongst other things) for a
+health-tech company. It feels good to do something that will help real people
+in their lives. This seems to be increasingly rare for profitable businesses.
+.Pp
+This blog is a declarative NixOS artifact written in mdoc(7)...ish. I was
+infected by the Nix mind virus in late 2024. Unfortunately there is no known
+cure.
+.Pp
+.Im -decorate "aside aside-right-head-1" -src "/marbled-healthy.png" -alt "pixel-art of a marble queen, a pothos plant characterized by marbled white highlights on its leaves."
+My projects are hosted at 
+.Lk https://git.weirdfi.sh git.weirdfi.sh .
+@directory@

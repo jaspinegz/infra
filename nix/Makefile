@@ -97,6 +97,7 @@ ifeq ($(HOSTNAME),hyperberry)
 		$(BUILDER_OPTS) \
 		--builders '$(BUILDERS_HB)' \
 		--max-jobs 16 \
+		--show-trace \
 		$(NOM) 
 else
 # build remotely

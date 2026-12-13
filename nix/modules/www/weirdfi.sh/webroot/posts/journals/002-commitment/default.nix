@@ -24,14 +24,13 @@ in
     {
       config.by.www."weirdfi.sh".pages = [
         rec {
-          title = "002-commitment";
+          title = "on-commitment";
           description = "Understanding my relationship with commitment";
           date = "2026-09-03";
-          slug = "/posts/002-commitment/";
+          slug = "/journals/on-commitment";
           permalink = null;
           src = lib.pipe ./default.7 [
-            (path: replaceOptionalVars path templates)
-            (path: replaceOptionalVars path { inherit title description; })
+            (path: replaceOptionalVars path (templates // { inherit title description; }))
             (path: lib'.renderMdoc "index.html" path)
           ];
         }

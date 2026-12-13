@@ -7,7 +7,7 @@ let
 in
 
 {
-  flake.modules.nixos."weirdfi.sh-songs-001-alexg-new" = flake.lib.nixos.mkAspect (with flake.tags; [ flake-default ])
+  flake.modules.nixos."weirdfi.sh-journals" = flake.lib.nixos.mkAspect (with flake.tags; [ flake-default ])
     ({
       lib,
       config,
@@ -20,17 +20,20 @@ in
       cfg = config.by.www."weirdfi.sh";
       inherit (cfg) templates;
       lib' = cfg.lib;
+
+      directory = lib'.mkDirectory "/journals";
     in
     {
       config.by.www."weirdfi.sh".pages = [
-        {
-          title = "Alex G - New";
-          description = "A song about substance abuse.";
-          date = "2026-10-14";
-          slug = "/songs/001-alex-g-new/";
+        rec {
+          title = "journals";
+          description = "";
+          isIndex = true;
+          date = "2026-07-01";
+          slug = "/journals";
           permalink = null;
           src = lib.pipe ./default.7 [
-            (path: replaceOptionalVars path templates)
+            (path: replaceOptionalVars path (templates // { inherit title description directory; }))
             (path: lib'.renderMdoc "index.html" path)
           ];
         }

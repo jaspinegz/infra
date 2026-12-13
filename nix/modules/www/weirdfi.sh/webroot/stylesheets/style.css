@@ -321,3 +321,17 @@ sup {
     margin-right: 0;
   }
 }
+
+.directory {
+  padding: 1ch !important;
+}
+
+.directory > ul {
+  list-style: none;
+  font-family: monospace;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.directory > ul > li {
+}

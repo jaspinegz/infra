@@ -20,6 +20,8 @@ in
       cfg = config.by.www."weirdfi.sh";
       inherit (cfg) templates;
       lib' = cfg.lib;
+
+      directory = lib'.mkDirectory "/";
     in
     {
       config.by.www."weirdfi.sh".pages = [
@@ -30,7 +32,7 @@ in
           slug = "/";
           permalink = null;
           src = lib.pipe ./index.7 [
-            (path: replaceOptionalVars path templates)
+            (path: replaceOptionalVars path (templates // { inherit directory; }))
             (path: lib'.renderMdoc "index.html" path)
           ];
         }

@@ -21,12 +21,6 @@ in
     in
     {
       config.by.www."weirdfi.sh".templates = {
-        back = ''
-          .Lk / "↩ take me home"
-        '';
-        back-posts = ''
-          .Lk /posts "↩ back to posts"
-        '';
         build-time = ''
           .Pp
           The source code for this website is available:
@@ -41,7 +35,7 @@ in
         '';
         header = ''
           .Dd @color-scheme@
-          .Dt WEIRDFI.SH 7
+          .Dt @site-link@ 7
           .Os @nix-gitrev@
         '';
       };
