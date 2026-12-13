@@ -94,6 +94,10 @@ in
               path = ./resources/marbled-healthy.png;
             }
             {
+              name = "marbled-frost.png";
+              path = ./resources/marbled-frost.png;
+            }
+            {
               name = "under-construction.png";
               path = ./resources/under-construction.png;
             }
