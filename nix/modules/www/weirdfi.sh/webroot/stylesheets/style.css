@@ -169,25 +169,32 @@ sup {
   anchor-name: --anchor-head;
 }
 
+.Im.aside {
+  width: 114px;
+  height: 432px;
+  image-rendering: pixelated;
+}
+
 /* TODO generalize this */
-.Bd.aside-left-head-1,
-.Bd.aside-right-head-1 {
+.aside-left-head-1,
+.aside-right-head-1 {
   position-anchor: --anchor-head;
   position: absolute;
   border: none;
 }
-.Bd.aside-left-head-1 { anchor-name: --anchor-left-head-1; }
-.Bd.aside-right-head-1 { anchor-name: --anchor-right-head-1; }
+.aside-left-head-1 { anchor-name: --anchor-left-head-1; }
+.aside-right-head-1 { anchor-name: --anchor-right-head-1; }
 
-.Bd.aside-left-head-2,
-.Bd.aside-right-head-2 {
+.aside-left-head-2,
+.aside-right-head-2 {
   border: none;
   position: absolute;
 }
-.Bd.aside-left-head-2  { position-anchor: --anchor-left-head-1;  }
-.Bd.aside-right-head-2 { position-anchor: --anchor-right-head-1; }
+.aside-left-head-2  { position-anchor: --anchor-left-head-1;  }
+.aside-right-head-2 { position-anchor: --anchor-right-head-1; }
 
-.Bd.aside-decoration-marble-plant:after {
+/*
+.aside-decoration-marble-plant:after {
   background: url("/marbled-healthy.png");
   width: 114px;
   height: 432px;
@@ -207,6 +214,7 @@ sup {
   image-rendering: pixelated;
   border: 1px solid black;
 }
+*/
 
 .anchor-1 { anchor-name: --anchor-1; }
 .anchor-2 { anchor-name: --anchor-2; }
@@ -218,35 +226,35 @@ sup {
 .anchor-8 { anchor-name: --anchor-8; }
 .anchor-9 { anchor-name: --anchor-9; }
 
-.Bd.aside-1 { position: absolute; position-anchor: --anchor-1; }
-.Bd.aside-2 { position: absolute; position-anchor: --anchor-2; }
-.Bd.aside-3 { position: absolute; position-anchor: --anchor-3; }
-.Bd.aside-4 { position: absolute; position-anchor: --anchor-4; }
-.Bd.aside-5 { position: absolute; position-anchor: --anchor-5; }
-.Bd.aside-6 { position: absolute; position-anchor: --anchor-6; }
-.Bd.aside-7 { position: absolute; position-anchor: --anchor-7; }
-.Bd.aside-8 { position: absolute; position-anchor: --anchor-8; }
-.Bd.aside-9 { position: absolute; position-anchor: --anchor-9; }
+.aside-1 { position: absolute; position-anchor: --anchor-1; }
+.aside-2 { position: absolute; position-anchor: --anchor-2; }
+.aside-3 { position: absolute; position-anchor: --anchor-3; }
+.aside-4 { position: absolute; position-anchor: --anchor-4; }
+.aside-5 { position: absolute; position-anchor: --anchor-5; }
+.aside-6 { position: absolute; position-anchor: --anchor-6; }
+.aside-7 { position: absolute; position-anchor: --anchor-7; }
+.aside-8 { position: absolute; position-anchor: --anchor-8; }
+.aside-9 { position: absolute; position-anchor: --anchor-9; }
 
 /* aside styling */
-.Bd.aside {
+.aside {
   color: var(--fg-lighten);
   font-size: smaller;
   font-style: italic;
 }
 
 /* aside positioning */
-.Bd.aside-left-head-1,
-.Bd.aside-right-head-1,
-.Bd.aside-1,
-.Bd.aside-2,
-.Bd.aside-3,
-.Bd.aside-4,
-.Bd.aside-5,
-.Bd.aside-6,
-.Bd.aside-7,
-.Bd.aside-8,
-.Bd.aside-9 { 
+.aside-left-head-1,
+.aside-right-head-1,
+.aside-1,
+.aside-2,
+.aside-3,
+.aside-4,
+.aside-5,
+.aside-6,
+.aside-7,
+.aside-8,
+.aside-9 { 
   position: absolute;
   position-visibility: always;
   width: 30ch;
@@ -254,21 +262,21 @@ sup {
   left: anchor(right);
 }
 
-.Bd.aside-1,
-.Bd.aside-2,
-.Bd.aside-3,
-.Bd.aside-4,
-.Bd.aside-5,
-.Bd.aside-6,
-.Bd.aside-7,
-.Bd.aside-8,
-.Bd.aside-9 { 
+.aside-1,
+.aside-2,
+.aside-3,
+.aside-4,
+.aside-5,
+.aside-6,
+.aside-7,
+.aside-8,
+.aside-9 { 
   margin-left: 4ch;
 }
 
 /* aside head cascading */
-.Bd.aside-left-head-2,
-.Bd.aside-right-head-2 {
+.aside-left-head-2,
+.aside-right-head-2 {
   position: absolute;
   position-visibility: always;
   width: 30ch;
@@ -277,12 +285,12 @@ sup {
 }
 
 /* alternate side */
-.Bd.aside-left-head-1,
-.Bd.aside-left-head-2,
-.Bd.aside-2,
-.Bd.aside-4,
-.Bd.aside-6,
-.Bd.aside-8 {
+.aside-left-head-1,
+.aside-left-head-2,
+.aside-2,
+.aside-4,
+.aside-6,
+.aside-8 {
   left: 0;
   right: anchor(left);
   margin-left: auto;
@@ -293,20 +301,20 @@ sup {
   border-radius: 10px;
 }
 
-.Bd.aside-left-head-2 {
+.aside-left-head-2 {
   right: anchor(right);
 }
 
-.Bd.aside-2,
-.Bd.aside-4,
-.Bd.aside-6,
-.Bd.aside-8 {
+.aside-2,
+.aside-4,
+.aside-6,
+.aside-8 {
   margin-right: 4ch;
 }
 
 @media only screen and (max-width: 1050px) {
   /* disable aside positioning */
-  .Bd.aside {
+  .aside {
     position: static;
     width: auto;
     margin-left: 0;

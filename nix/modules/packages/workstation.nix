@@ -25,6 +25,7 @@ let
     # Local scripts
     #by.bin-nix'
     by.bin'
+    by.mandoc-fork
   ] ++ (lib.optionals pkgs.stdenv.isLinux [
     # Linux-specific packages
   ]) ++ (lib.optionals pkgs.stdenv.isDarwin [

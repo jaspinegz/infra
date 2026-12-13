@@ -69,7 +69,6 @@
 
     ## local flakes
     agenix-secrets.url = "path:../agenix-secrets";
-    mandoc-forked.url = "path:./vendor/mandoc";
     neoforge-1-21-1.inputs.nixpkgs.follows = "nixpkgs";
     neoforge-1-21-1.url = "path:./vendor/neoforge-1-21-1";
     nix-time.url = "path:./vendor/flockenzeit";
@@ -78,6 +77,7 @@
 
     ## my projects
     keylight.url = "git+https://git.weirdfi.sh/jaspine/keylight.git";
+    mandoc-forked.url = "git+https://git.weirdfi.sh/jaspine/mandoc.git";
 
     ## forks
     vmnet-helper.url = "git+https://git.weirdfi.sh/jaspine/vmnet-helper.git";

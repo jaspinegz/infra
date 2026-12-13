@@ -25,8 +25,8 @@ _final: prev: {
     modpack-leedlemon = prev.callPackage "${vendor}/modpack-leedlemon" { };
     modpack-slime =     prev.callPackage "${vendor}/modpack-slime" { };
     # My projects
-    keylight =          prev.callPackage "${vendor}/keylight" { };
-    mandoc-fork =       prev.callPackage "${vendor}/mandoc" { };
+    keylight =          inputs.keylight.packages.${prev.system}.default;
+    mandoc-fork =       inputs.mandoc-forked.packages.${prev.system}.default;
   
     # Inputs
     neoforge-1-21-1 =  inputs.neoforge-1-21-1.packages.${prev.system}.default;
