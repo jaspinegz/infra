@@ -31,3 +31,16 @@ cure.
 My projects are hosted at 
 .Lk https://git.weirdfi.sh git.weirdfi.sh .
 @directory@
+.Bd -literal
+__HTML
+<canvas id="canvas"></canvas>
+<script type="text/javascript">
+  var canvas = document.getElementById("canvas");
+  var Module = {
+    canvas,
+    webglContextAttributes: { alpha: true },
+  };
+</script>
+<script src="/snowc/index.js"></script>
+__ENDHTML
+.Ed

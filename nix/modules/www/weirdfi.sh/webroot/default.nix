@@ -113,6 +113,10 @@ in
               name = "fishtank";
               path = import _panels/fishc { inherit pkgs; };
             }
+            {
+              name = "snowc";
+              path = import _panels/snowc { inherit pkgs; };
+            }
           ];
         in
         pkgs.linkFarm "webroot" (files ++ permalinks ++ resources);
