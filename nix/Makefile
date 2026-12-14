@@ -5,7 +5,8 @@ BUILDER_OPTS := \
 		--option always-allow-substitutes true
 
 BUILDERS_HB := \
-		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
+		ssh://admin@foo2berry aarch64-darwin - 8 2 ; \
+		ssh://builder@publicproxy aarch64-linux - 8 20 ; \
 
 BUILDERS := \
 		ssh://builder@192.168.13.10 x86_64-linux - 16 2 ; \

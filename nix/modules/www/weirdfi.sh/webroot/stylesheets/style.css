@@ -14,10 +14,12 @@
 html {
   font-family: "EB Garamond", serif;
   line-height: 1.5em;
-  background: linear-gradient(var(--bg), var(--bg-dark));
   color: var(--fg);
   scroll-behavior: smooth;
+}
 
+body {
+  background: linear-gradient(var(--bg), var(--bg-dark)) fixed no-repeat;
   height: 100% !important;
 }
 
@@ -72,6 +74,10 @@ code.Cd {
 
 .header {
   border-radius: 1em;
+  max-width: 100%;
+  /* prevent text-indent */
+  display: block;
+  margin: 0 auto;
 }
 
 div.head, div.foot {
