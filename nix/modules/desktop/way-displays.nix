@@ -21,7 +21,7 @@ in
         settings = {
           ORDER = [
             "HDMI-A-1"
-            "DP-2"
+            "DP-3"
           ];
           ARRANGE = "ROW";
           ALIGN = "TOP";
@@ -37,7 +37,7 @@ in
               HZ = 60; # TODO
             }
             {
-              NAME_DESC = "DP-2";
+              NAME_DESC = "DP-3";
               WIDTH = 2560;
               HEIGHT = 1440;
               HZ = 360;

@@ -48,7 +48,7 @@ in
         extraEntries = ''
           /Windows 11
             protocol: efi
-            path: /EFI/Microsoft/Boot/bootmgfw.efi
+            path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
         '';
         extraConfig = ''
           timeout: no
