@@ -25,7 +25,7 @@ in
 
     let
       # Switch for bootstrapping
-      secureBoot = false;
+      secureBoot = true;
     in
     {
       boot.loader.systemd-boot.enable = lib.mkForce (! secureBoot);

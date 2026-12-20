@@ -9,7 +9,7 @@ BUILDERS_HB := \
 		ssh://builder@publicproxy aarch64-linux - 8 20 ; \
 
 BUILDERS := \
-		ssh://builder@192.168.13.10 x86_64-linux - 16 2 ; \
+		ssh://builder@hyperberry x86_64-linux - 16 2 ; \
 		ssh://builder@hyperberry aarch64-linux - 8 2 ; \
 		ssh://builder@publicproxy aarch64-linux - 8 20 ; \
 		ssh://admin@foo2berry aarch64-darwin - 8 2 ;
@@ -47,8 +47,7 @@ blueberry: update-index
 	# Go!
 	sudo nixos-rebuild switch --flake .#blueberry \
 		$(BUILDER_OPTS) \
-		--builders '$(BUILDERS)' \
-		$(NOM)
+		--builders '$(BUILDERS)'
 
 piberry: update-index
 	sudo nixos-rebuild --max-jobs 0 switch --flake .#piberry \
