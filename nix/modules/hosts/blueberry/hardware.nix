@@ -42,13 +42,13 @@ in
         enable = secureBoot;
         maxGenerations = 5;
         secureBoot.enable = true;
-        # this special entry tells limine to chainboot the ESP partition on the Windows 11 SSD.
+        # this special entry tells limine to chainboot Windows 11.
         # Note, systemd doesn't support this feature. IIRC grub can do it, but
         # limine has special secure boot support for NixOS.
         extraEntries = ''
           /Windows 11
             protocol: efi
-            path: uuid(b40fede0-d20d-4bd4-b1e9-b8aec4ec344b):/EFI/Microsoft/Boot/bootmgfw.efi
+            path: /EFI/Microsoft/Boot/bootmgfw.efi
         '';
         extraConfig = ''
           timeout: no
