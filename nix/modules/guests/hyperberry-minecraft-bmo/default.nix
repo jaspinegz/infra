@@ -9,7 +9,7 @@ let
   inherit (args.config) flake;
 
   hostName = "vm-mc-bmo";
-  port = 25593;
+  port = 25565;
   data = "/data/minecraft_2026-bmo";
 in
 {
