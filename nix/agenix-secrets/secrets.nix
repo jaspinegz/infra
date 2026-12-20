@@ -1,5 +1,5 @@
 let
-  flake = import ../nix/default.nix;
+  flake = import ../default.nix;
   keys  = flake.outputs.flakeModules.berry-keys;
   withDefault = k: (k ++ keys.ssh.groups.privileged.keys);
 in
