@@ -106,7 +106,11 @@
             overlays = import ./overlays {
               inherit inputs globals;
               inherit (inputs.nixpkgs) lib;
-            } ++ [ inputs.nurpkgs.overlays.default ];
+            } ++
+            [
+              inputs.nurpkgs.overlays.default
+              inputs.nix-minecraft.overlay
+            ];
           });
       prebuiltPackages =
         lib.genAttrs systems (system: mkNixpkgs inputs.nixpkgs system);

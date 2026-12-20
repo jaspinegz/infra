@@ -36,7 +36,7 @@ in
       in
       {
         microvm.vcpu = 4;
-        microvm.mem = 1024 * 12 + 1;
+        microvm.mem = 1024 * 6 + 1;
         microvm.shares = [
             # jellyfin media library
             {

@@ -31,6 +31,7 @@ with keys.ssh.hosts;
   "agenix/tailscale/guests/vx-jupiter.age".publicKeys      = (withDefault vx-jupiter.keys);
   "agenix/tailscale/guests/foo2berry-vm-proxy.age".publicKeys  = (withDefault foo2berry-vm-proxy.keys);
   "agenix/tailscale/guests/foo2berry-vm-immich.age".publicKeys = (withDefault foo2berry-vm-immich.keys);
+  "agenix/tailscale/guests/vm-mc-bmo.age".publicKeys = (withDefault vm-mc-bmo.keys);
   # hyperberry
   "agenix/hyperberry/restic-password.age".publicKeys = (withDefault hyperberry.keys);
   "agenix/hyperberry/restic-envvars.age".publicKeys  = (withDefault hyperberry.keys);

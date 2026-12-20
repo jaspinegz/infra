@@ -169,7 +169,7 @@ in
 
       config.microvm.vms.${hostName} = lib.mkIf (enable) {
         pkgs = pkgs';
-        specialArgs = specialArgs // { inherit inputs; };
+        specialArgs = specialArgs // { inherit inputs; pkgs = pkgs'; };
         extraModules = modules;
         config = _: { by.microvm = evaluated.config; };
       };

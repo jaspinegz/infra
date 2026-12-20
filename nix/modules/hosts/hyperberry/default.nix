@@ -58,6 +58,7 @@ in
       nixos.vm-gos-update-server
       nixos.vm-nvidia
       nixos.vm-agent
+      nixos.vm-mc-bmo
       # Services
       nixos.hyperberry-jenkins
       nixos.daily-discord-bio

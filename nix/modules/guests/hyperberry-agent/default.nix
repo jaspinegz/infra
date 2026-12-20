@@ -47,7 +47,7 @@ let
      in
      {
        microvm.vcpu = 10;
-       microvm.mem = 1024 * 8 + 1;
+       microvm.mem = 1024 * 1 + 1;
        microvm.shares = [
          {
            proto = "virtiofs";

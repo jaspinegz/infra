@@ -26,7 +26,7 @@ in
 
       cfg = config.by.presets.home-manager;
     in
-    builtins.break {
+    {
       imports = [
         inputs.home-manager.nixosModules.home-manager
       ];

@@ -16,6 +16,7 @@ GUESTS=(
   'vm-vikunja'
   'vx-jupiter'
   'vm-gos-update-server'
+  'vm-mc-bmo'
 )
 OUT_DIR="./modules/keys/ssh"
 
