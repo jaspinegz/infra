@@ -320,6 +320,28 @@ in
                 ];
                 timerConfig.OnCalendar = "*-*-* 06:00:00";
               };
+            hyperberry-data-vm-mc-bmo =
+              let
+                tag = "hyperberry-data-vm-mc-bmo";
+              in
+              mkBackup {
+                paths = [
+                  "/data/minecraft_2026-bmo"
+                ];
+                extraBackupArgs = [
+                  # Decorate with tag for pruning
+                  "--tag=${tag}"
+                ];
+                pruneOpts = [
+                  # Limit ForgetGroup to this backup
+                  "--tag=${tag}"
+                  # Set keep parameters
+                  "--keep-daily=8"
+                  "--keep-weekly=8"
+                  "--keep-monthly=6"
+                ];
+                timerConfig.OnCalendar = "*-*-* 08:00:00";
+              };
           };
         };
 

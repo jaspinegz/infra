@@ -116,7 +116,7 @@ in
       environment.systemPackages = with pkgs; [
         (writeShellScriptBin "rcon-cmd" ''
           #!${pkgs.bash}/bin/bash
-          ${pkgs.rcon}/bin/rcon -H 127.0.0.1 -P "${secrets.vm-mc-bmo.rcon-password}" "$@"
+          ${pkgs.rcon}/bin/rcon -H 127.0.0.1 -p 25575 -P "${secrets.vm-mc-bmo.rcon-password}" "$@"
         '')
       ];
     });

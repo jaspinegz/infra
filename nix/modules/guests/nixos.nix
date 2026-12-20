@@ -172,6 +172,8 @@ in
         specialArgs = specialArgs // { inherit inputs; pkgs = pkgs'; };
         extraModules = modules;
         config = _: { by.microvm = evaluated.config; };
+        # prevent restarting MicroVMs on every rebuild...just very prone to mistakes and annoyances
+        restartIfChanged = lib.mkForce false;
       };
     };
 
@@ -235,6 +237,8 @@ in
                 mac = microvmConfig.networking.macAddress;
               }
             ];
+
+            microvm.systemSymlink = true;
 
             networking.useNetworkd = lib.mkDefault true;
             systemd.network.enable = lib.mkDefault true;
