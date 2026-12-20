@@ -140,12 +140,12 @@ in
         Unit = {
           Description = "A Wayland-compatible i3bar implementation.";
           After = [ config.wayland.systemd.target ];
-          PartOf = [ config.wayland.systemd.target ];
-          ConditionEnvironment = "WAYLAND_DISPLAY";
         };
-
         Service = {
           ExecStart = "${pkgs.i3bar-river}/bin/i3bar-river --config ${i3bar-river-config}";
+        };
+        Install = {
+          WantedBy = [ config.wayland.systemd.target ];
         };
       };
     });

@@ -140,6 +140,5 @@ in
           clip-to-geometry = true;
         }
       ];
-
     });
 }
