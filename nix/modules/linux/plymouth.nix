@@ -18,10 +18,25 @@ in
       }:
 
       {
-        boot.plymouth = {
-          enable = true;
-          theme = "mac-style";
-          themePackages = [ inputs.mac-style-plymouth.packages.${pkgs.system}.default ];
+        boot = {
+          plymouth = {
+            enable = true;
+            theme = "mac-style";
+            themePackages = [ inputs.mac-style-plymouth.packages.${pkgs.system}.default ];
+            extraConfig = ''
+              [Daemon]
+              DeviceTimeout=8
+            '';
+          };
+          # silent boot
+          consoleLogLevel = 3;
+          kernelParams = [
+            "quiet"
+            "rd.udev.log_level=3"
+            "udev.log_level=3"
+            "rd.systemd.show_status=0"
+            "splash"
+          ];
         };
       });
   };

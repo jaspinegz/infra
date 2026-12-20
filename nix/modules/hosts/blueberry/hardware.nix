@@ -58,9 +58,15 @@ in
       environment.systemPackages = with pkgs; [ sbctl ];
 
       boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "uas" "usbhid" "sd_mod" ];
-      boot.initrd.kernelModules = [ ];
+      boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_drm" "nvidia_uvm" ];
+      boot.blacklistedKernelModules = [ "amdgpu" ];
       boot.kernelModules = [ "kvm-amd" ];
       boot.extraModulePackages = [ ];
+      boot.kernelParams = [
+        "nvidia-drm.fbdev=1"
+      ];
+
+      hardware.enableRedistributableFirmware = true;
 
       # Expose some constants for the main configuration.
       by = {

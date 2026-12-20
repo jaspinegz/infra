@@ -131,6 +131,7 @@ in
         firewall = {
           enable = true;
         };
+        dhcpcd.wait = "background";
       };
     
       # Define users.
