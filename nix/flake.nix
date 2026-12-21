@@ -42,7 +42,12 @@
     sunsetr.url = "github:jaspinegz/sunsetr";
 
     mac-style-plymouth.inputs.nixpkgs.follows = "nixpkgs";
-    mac-style-plymouth.url = "github:SergioRibera/s4rchiso-plymouth-theme";
+    mac-style-plymouth.url = "path:./vendor/s4rchiso-plymouth-theme";
+
+    nixos-splash-plymouth = {
+      url = "github:Nimrodium/nixos-plymouth-theme";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # On macOS, you should use either the `nixpkgs-unstable` or
     # `nixpkgs-YY.MM-darwin` branches of Nixpkgs. These correspond to

@@ -22,7 +22,9 @@ in
           plymouth = {
             enable = true;
             theme = "mac-style";
-            themePackages = [ inputs.mac-style-plymouth.packages.${pkgs.system}.default ];
+            themePackages = [
+              inputs.mac-style-plymouth.packages.${pkgs.system}.default
+            ];
             extraConfig = ''
               [Daemon]
               DeviceTimeout=8
