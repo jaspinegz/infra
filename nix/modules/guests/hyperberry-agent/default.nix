@@ -92,7 +92,7 @@ let
    microvmArgs = rec {
     enable = true;
     system = "x86_64-linux";
-    pkgs = prebuiltPackageBranches.nixpkgs-nvidia.${system};
+    pkgs = prebuiltPackageBranches.nixpkgs-nixpkgs.${system};
     tags = with flake.tags; [ ];
     extraModules = guestModules;
     inherit hostName microvmConfig;
@@ -104,7 +104,7 @@ in
   flake.nixosConfigurations.${hostName} = flake.lib.mkNixOS rec {
     system = "x86_64-linux";
     specialArgs = {
-      pkgs = prebuiltPackageBranches.nixpkgs-nvidia.${system};
+      pkgs = prebuiltPackageBranches.nixpkgs-unstable.${system};
     };
     modules = with flake.modules; guestModules ++ [
       # We need to apply MicroVM defaults for this explicit NixOS configuration.
