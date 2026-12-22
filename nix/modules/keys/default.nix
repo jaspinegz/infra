@@ -70,6 +70,7 @@ let
     (mkGuest "vm-mc-wg-1")
     (mkGuest "vm-mc-bmo")
     (mkGuest "vm-nvidia")
+    (mkGuest "vm-agent")
     (mkGuest "vm-openwebui")
     (mkGuest "vm-teamspeak")
     (mkGuest "vm-trilium")
