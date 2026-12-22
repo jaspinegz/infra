@@ -24,7 +24,7 @@ in
     {
       config.by.www."weirdfi.sh".pages = [
         {
-          title = "alex-g-new";
+          title = "alex_g_new";
           description = "Alex G - New";
           date = "2026-10-14";
           slug = "/songs/001-alex-g-new";

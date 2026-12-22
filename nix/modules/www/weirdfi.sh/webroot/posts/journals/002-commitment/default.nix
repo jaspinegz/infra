@@ -24,7 +24,7 @@ in
     {
       config.by.www."weirdfi.sh".pages = [
         rec {
-          title = "on-commitment";
+          title = "on_commitment";
           description = "Understanding my relationship with commitment";
           date = "2026-09-03";
           slug = "/journals/on-commitment";

@@ -24,7 +24,7 @@ in
     {
       config.by.www."weirdfi.sh".pages = [
         rec {
-          title = "on-weirdfi.sh";
+          title = "on_weirdfi.sh";
           description = "A bit of context for this website.";
           date = "2026-07-01";
           slug = "/journals/on-weirdfi.sh";
