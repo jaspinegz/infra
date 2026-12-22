@@ -26,6 +26,7 @@ with keys.ssh.hosts;
   "agenix/tailscale/guests/vm-immich.age".publicKeys       = (withDefault vm-immich.keys);
   "agenix/tailscale/guests/vm-jellyfin.age".publicKeys     = (withDefault vm-jellyfin.keys);
   "agenix/tailscale/guests/vm-nvidia.age".publicKeys       = (withDefault vm-nvidia.keys);
+  "agenix/tailscale/guests/vm-agent.age".publicKeys        = (withDefault vm-agent.keys);
   "agenix/tailscale/guests/vm-trilium.age".publicKeys      = (withDefault vm-trilium.keys);
   "agenix/tailscale/guests/vm-vikunja.age".publicKeys      = (withDefault vm-vikunja.keys);
   "agenix/tailscale/guests/vx-jupiter.age".publicKeys      = (withDefault vx-jupiter.keys);
