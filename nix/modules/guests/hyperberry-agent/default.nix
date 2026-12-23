@@ -92,7 +92,7 @@ let
    microvmArgs = rec {
     enable = true;
     system = "x86_64-linux";
-    pkgs = prebuiltPackageBranches.nixpkgs-nixpkgs.${system};
+    pkgs = prebuiltPackageBranches.nixpkgs-unstable.${system};
     tags = with flake.tags; [ ];
     extraModules = guestModules;
     inherit hostName microvmConfig;
