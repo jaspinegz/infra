@@ -119,6 +119,9 @@ weirdfi.sh:
 publicproxy:
 	HOST=publicproxy-cax11-4gb make deploy 
 
+foo2berry:
+	HOST=foo2berry make deploy
+
 midnight:
 	nix build .#robotnixConfigurations.midnight.img $(NOM)
 
