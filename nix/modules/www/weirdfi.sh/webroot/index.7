@@ -40,6 +40,10 @@ __HTML
     canvas,
     webglContextAttributes: { alpha: true },
   };
+  setCanvasHeight = () => canvas.height = document.documentElement.scrollHeight;
+  setCanvasHeight();
+  document.addEventListener("DOMContentLoaded", setCanvasHeight);
+  (new ResizeObserver(setCanvasHeight)).observe(document.documentElement);
 </script>
 <script src="/snowc/index.js"></script>
 __ENDHTML

@@ -1,4 +1,6 @@
 #include <emscripten.h>
+#include <emscripten/html5.h>
+#include <emscripten/console.h>
 #include <GLES3/gl3.h>
 #include <GLES3/gl32.h> // GL_GEOMETRY_SHADER
 #include <GLFW/glfw3.h>
@@ -6,6 +8,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 // https://stackoverflow.com/a/6852396
 // Assumes 0 <= max <= RAND_MAX
@@ -84,6 +87,17 @@ static GLuint ubo_uniforms_snow, ubo_uniforms_screen;
 static GLuint shader_snow, vbo_snow, vao_snow;
 static GLuint shader_screen, vbo_quad, vao_quad;
 
+static int ready;
+
+static void console_print(const char *message) {
+    char buf[1024];
+    buf[0] = '\0';
+    strncat(buf, "snow: ", sizeof(buf));
+    strncat(buf, message, sizeof(buf));
+
+    emscripten_console_log(buf);
+}
+
 static void init_glfw() {
     if (! glfwInit()) {
         fprintf(stderr, "ERROR: could not start GLFW3.\n");
@@ -95,8 +109,8 @@ static GLFWwindow* init_window() {
     glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
-    screen_width  = EM_ASM_INT(return window.innerWidth);
-    screen_height = EM_ASM_INT(return window.innerHeight);
+    screen_width  = EM_ASM_INT(return document.documentElement.scrollWidth);
+    screen_height = EM_ASM_INT(return document.documentElement.scrollHeight);
     window = glfwCreateWindow(screen_width, screen_height, "Snow", NULL, NULL);
     if (! window) {
         fprintf(stderr, "ERROR: Could not open window with GLFW3.\n");
@@ -105,6 +119,10 @@ static GLFWwindow* init_window() {
     }
     glfwMakeContextCurrent(window);
     return window;
+}
+
+static void destroy_window() {
+    glfwDestroyWindow(window);
 }
 
 static void init_vscreen_quad() {
@@ -119,6 +137,14 @@ static void init_vscreen_quad() {
     glEnableVertexAttribArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, vbo_quad);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
+}
+
+static void destroy_vscreen_quad() {
+    glDeleteVertexArrays(1, &vao_quad);
+    vao_quad = 0;
+
+    glDeleteBuffers(1, &vbo_quad);
+    vbo_quad = 0;
 }
 
 static void create_snow_shader() {
@@ -147,6 +173,11 @@ static void create_snow_shader() {
     glValidateProgram(shader_snow);
 }
 
+static void destroy_snow_shader() {
+    glDeleteProgram(shader_snow);
+    shader_snow = 0;
+}
+
 static void create_screen_shader() {
     GLuint vs = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vs, 1, &screen_vertex_shader, NULL);
@@ -160,6 +191,11 @@ static void create_screen_shader() {
     glAttachShader(shader_screen, vs);
     glLinkProgram(shader_screen);
     glValidateProgram(shader_screen);
+}
+
+static void destroy_screen_shader() {
+    glDeleteProgram(shader_screen);
+    shader_screen = 0;
 }
 
 static void init_vscreen() {
@@ -179,6 +215,14 @@ static void init_vscreen() {
         fprintf(stderr, "framebuffer failure");
         glfwTerminate();
     }
+}
+
+static void destroy_vscreen() {
+    glDeleteTextures(1, &texture_vscreen);
+    texture_vscreen = 0;
+
+    glDeleteFramebuffers(1, &framebuffer);
+    framebuffer = 0;
 }
 
 static void init_uniforms() {
@@ -223,6 +267,14 @@ static void init_uniforms() {
     glUseProgram(0);
 }
 
+static void destroy_uniforms() {
+    glDeleteBuffers(1, &ubo_uniforms_snow);
+    ubo_uniforms_snow = 0;
+
+    glDeleteBuffers(1, &ubo_uniforms_screen);
+    ubo_uniforms_screen = 0;
+}
+
 static void init_shaders() {
     //TODO: init_vscreen would need to be carefully recalled to support a changing canvas size
     //int x;
@@ -252,6 +304,14 @@ static void init_shaders() {
     create_screen_shader();
 
     init_uniforms();
+}
+
+static void destroy_shaders() {
+    destroy_uniforms();
+    destroy_screen_shader();
+    destroy_snow_shader();
+    destroy_vscreen();
+    destroy_vscreen_quad();
 }
 
 static void draw_snow(snowflake_t snow) {
@@ -345,6 +405,10 @@ static void render() {
         tick();
     }
     tick();
+
+    if (! ready)
+        return;
+
     glfwPollEvents();
     glClearColor(0,0,0,0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -358,12 +422,37 @@ static void render() {
     glfwSwapBuffers(window);
 }
 
-int main(void) {
-    init_glfw();
+void init() {
     init_window();
     init_shaders();
 
+    ready = 1;
+    console_print("ready");
+}
+
+void cleanup() {
+    ready = 0;
+
+    destroy_shaders();   
+    destroy_window();
+}
+
+bool resize(
+    int type,
+    const EmscriptenUiEvent *e,
+    void *userdata
+) {
+    console_print("resize");
+    cleanup();
+    init();
+}
+
+int main(void) {
+    init_glfw();
+    init();
+
     emscripten_set_main_loop(render, 0, 1);
+    emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, 0, 1, resize);
 
     glfwTerminate();
     return 0;
