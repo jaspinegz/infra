@@ -38,39 +38,76 @@ in
         microvm.vcpu = 4;
         microvm.mem = 1024 * 6 + 1;
         microvm.shares = [
-            # jellyfin media library
+          # jellyfin media library
+          {
+            source = jellyfin_library;
+            mountPoint = "/shares/jellyfin/library";
+            tag = "jellyfin-library";
+            proto = "virtiofs";
+            socket = "jellyfin-library.sock";
+          }
+          # jellyfin data directory
+          {
+            source = jellyfin_data;
+            mountPoint = "/shares/jellyfin/data";
+            tag = "jellyfin-data";
+            proto = "virtiofs";
+            socket = "jellyfin-data.sock";
+          }
+          # jellyfin cache directory
+          {
+            source = jellyfin_cache;
+            mountPoint = "/var/cache/jellyfin";
+            tag = "jellyfin-cache";
+            proto = "virtiofs";
+            socket = "jellyfin-cache.sock";
+          }
+          # SSL certificates
+          {
+            source = "/etc/ssl/certs";
+            mountPoint = "/etc/ssl/certs";
+            tag = "ssl-certs";
+            proto = "virtiofs";
+            socket = "ssl-certs.sock";
+          }
+        ];
+
+        by.programs.bindfs = {
+          enable = true;
+          mounts =
+            let
+              policy = {
+                chown = "ignore";
+                chgrp = "ignore";
+                chmod = "ignore";
+                xattr = "none";
+              };
+            in
             {
-              source = jellyfin_library;
-              mountPoint = jellyfin_library;
-              tag = "jellyfin-library";
-              proto = "virtiofs";
-              socket = "jellyfin-library.sock";
-            }
-            # jellyfin data directory
-            {
-              source = jellyfin_data;
-              mountPoint = jellyfin_data;
-              tag = "jellyfin-data";
-              proto = "virtiofs";
-              socket = "jellyfin-data.sock";
-            }
-            # jellyfin cache directory
-            {
-              source = jellyfin_cache;
-              mountPoint = "/var/cache/jellyfin";
-              tag = "jellyfin-cache";
-              proto = "virtiofs";
-              socket = "jellyfin-cache.sock";
-            }
-            # SSL certificates
-            {
-              source = "/etc/ssl/certs";
-              mountPoint = "/etc/ssl/certs";
-              tag = "ssl-certs";
-              proto = "virtiofs";
-              socket = "ssl-certs.sock";
-            }
-          ];
+              library = {
+                source = "/shares/jellyfin/library";
+                target = "/srv/jellyfin/library";
+                service.after = [ "shares-library.mount" ];
+                ownership = {
+                  force-user  = "jellyfin";
+                  force-group = "jellyfin";
+                  perms       = "0700";
+                };
+                inherit policy;
+              };
+              data = {
+                source = "/shares/jellyfin/data";
+                target = "/srv/jellyfin/data";
+                service.after = [ "shares-data.mount" ];
+                ownership = {
+                  force-user  = "jellyfin";
+                  force-group = "jellyfin";
+                  perms       = "0700";
+                };
+                inherit policy;
+              };
+            };
+        };
 
         microvm.virtiofsd.extraArgs = [ "--cache=auto" ];   # or "always" for a read-only store
 
@@ -83,7 +120,7 @@ in
         services.jellyfin = {
           enable = true;
           package = prebuiltPackageBranches.nixpkgs-unstable.${system}.jellyfin;
-          dataDir = jellyfin_data;
+          dataDir = "/srv/jellyfin/data";
         };
 
         systemd.services.jellyfin.environment = {
@@ -124,7 +161,7 @@ in
             443
           ];
         })
-        ];
+      ];
       microvmConfig = {
         networking = {
           macAddress = "02:00:00:00:00:08";

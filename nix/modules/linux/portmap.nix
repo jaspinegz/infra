@@ -31,6 +31,12 @@ in
             lighttpd  = __base + 7;
             weirdfish = __base + 9;
             cgit      = __base + 10;
+            nzb       = __base + 11;
+            snr       = __base + 12;
+            rdr       = __base + 13;
+            ldr       = __base + 14;
+            omb       = __base + 15;
+            trm       = __base + 16;
             # Standards
             git-server = 9418;
           };

@@ -41,6 +41,10 @@ in
           ];
           interfaces."tailscale0".allowedTCPPorts = [
             8080 # jenkins
+            8081
+            8082
+            8083
+            8084
             80
             443
           ];
