@@ -35,7 +35,7 @@ in
         secrets = config.by.git-secrets;
       in
       {
-        microvm.vcpu = 4;
+        microvm.vcpu = 16;
         microvm.mem = 1024 * 6 + 1;
         microvm.shares = [
           # jellyfin media library
