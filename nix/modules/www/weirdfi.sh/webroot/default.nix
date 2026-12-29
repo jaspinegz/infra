@@ -106,6 +106,14 @@ in
               path = ./resources/headers/002-victoria-street.jpg;
             }
             {
+              name = "left-unsaid-1.jpg";
+              path = ./resources/images/left-unsaid-1.jpg;
+            }
+            {
+              name = "left-unsaid-2.jpg";
+              path = ./resources/images/left-unsaid-2.jpg;
+            }
+            {
               name = "under-construction.png";
               path = ./resources/under-construction.png;
             }

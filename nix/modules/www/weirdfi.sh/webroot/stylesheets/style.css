@@ -248,6 +248,9 @@ sup {
 .aside-8 { position: absolute; position-anchor: --anchor-8; }
 .aside-9 { position: absolute; position-anchor: --anchor-9; }
 
+img { width: 100%; }
+img.crop { height: 25ch; object-fit: cover; }
+
 /* aside styling */
 .aside {
   color: var(--fg-lighten);
